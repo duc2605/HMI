@@ -150,9 +150,9 @@ Workflow dưới đây chỉ phản ánh Git, không xác nhận build hoặc k�
 
 > Mục này phản ánh lịch sử Git. Đánh giá hoàn thành và kết quả chạy thử ở các phần bên dưới thuộc mốc đánh giá thủ công, cần được nhóm xác nhận lại khi có thay đổi.
 
-- **Thời điểm commit nguồn mới nhất:** 23/10/2026 09:25 (UTC+7).
-- **Phiên bản nguồn:** [`e080989`](https://github.com/duc2605/HMI/commit/e080989d6f29a68a43387660ecb7ead5eafeb62e).
-- **Nội dung cập nhật:** Cap nhat toan bo du an HMI va bao cao tu dong.
+- **Thời điểm commit nguồn mới nhất:** 19/11/2026 20:27 (UTC+7).
+- **Phiên bản nguồn:** [`6635d50`](https://github.com/duc2605/HMI/commit/6635d506a96e820952d0df08b113e4e892f6be86).
+- **Nội dung cập nhật:** Update WinCC Unified project and S01/S02 documentation.
 
 ### 15 thay đổi gần nhất của người phát triển
 
@@ -160,6 +160,7 @@ Nội dung dưới đây lấy từ thông điệp commit do người thực hi�
 
 | Ngày (UTC+7) | Commit | Nội dung | Ghi chú/kết quả do người thực hiện ghi |
 |---|---|---|---|
+| 19/11/2026 | [`6635d50`](https://github.com/duc2605/HMI/commit/6635d506a96e820952d0df08b113e4e892f6be86) | Update WinCC Unified project and S01/S02 documentation | Replace legacy camera/Advanced instructions with the Unified workflow. Record four S02 timing parameters, recipe draft/apply behavior, timeout limits, and Factory I/O 2.5.10 startup. Mark S03 mode selection as instructed but not yet verified. Include saved native project changes and design assets; exclude local backups, generated Unified runtime context, locks, and private certificates. Documentation checks passed; TIA build/runtime were not rerun for this commit. |
 | 23/10/2026 | [`e080989`](https://github.com/duc2605/HMI/commit/e080989d6f29a68a43387660ecb7ead5eafeb62e) | Cap nhat toan bo du an HMI va bao cao tu dong | Cap nhat du lieu du an TIA, Runtime va script camera hien tai. |
 | 23/10/2026 | [`e51e7e2`](https://github.com/duc2605/HMI/commit/e51e7e220c2b8d4cc9e946160132175802b6aa3c) | Them tu dong cap nhat bao cao tien do | Chưa ghi thêm |
 | 21/10/2026 | [`7f00733`](https://github.com/duc2605/HMI/commit/7f0073394dc999ed2862ca05af9a3c852ab2d10c) | Update HMI project, portable runtime, AutoSync and README | Chưa ghi thêm |
