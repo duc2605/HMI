@@ -5,3 +5,26 @@
 /HMI_Portable/Tools/AutoSync-Status.txt
 /HMI_Portable/Runtime_AutoSync_Backup/
 /HMI_Portable/Runtime_AutoSync_Stage_*/
+
+/HMI-NoCamera-Update/
+
+/HMI_Portable/ChayDuAn.build-*.exe
+
+# Local TIA copies, transient files and generated runtime context.
+/Nhom2_FactoryIO_Template_S7-1200_V20_Version1.backup/
+/Nhom2_FactoryIO_Template_S7-1200_V20_Version1/IM/SearchIndex/
+/Nhom2_FactoryIO_Template_S7-1200_V20_Version1/IM/HMI/I/1/Context/
+/Nhom2_FactoryIO_Template_S7-1200_V20_Version1/IM/HMI/I/1/Saved/
+/Nhom2_FactoryIO_Template_S7-1200_V20_Version1/IM/HMI/C/0/Generates/*.pwx
+*.lock
+*.db-journal
+*.db-wal
+*.db-shm
+~PEData.*
+*.info
+__pycache__/
+
+# Machine-specific private certificates; regenerate on the target machine.
+*.key
+*.p12
+*.pfx

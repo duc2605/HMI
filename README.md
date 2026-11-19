@@ -1,157 +1,94 @@
-# HMI — Phân loại hàng với TIA Portal và Factory I/O
+# HMI — Phân loại thùng cao/thấp với WinCC Unified
 
-Dự án học tập mô phỏng băng tải phân loại thùng theo chiều cao bằng **Siemens S7-1200**, **TIA Portal V20**, **S7-PLCSIM V20** và **Factory I/O**. Phần bổ sung `HMI_Portable` khởi động **WinCC Runtime Advanced**, phát video trực tiếp của cửa sổ Factory I/O vào HMI và đồng bộ dữ liệu HMI sau khi compile.
+**Nhóm 2 · Cập nhật ngày 19/11/2026 · TIA Portal V20**
 
-**Bắt đầu:** tải toàn bộ repo → chạy [PLC và Factory I/O](#2-chạy-plc-và-factory-io) → nếu cần HMI có camera, làm tiếp [phần chuẩn bị HMI](#3-chuẩn-bị-hmi-và-camera-một-lần).
+Dự án mô phỏng băng tải phân loại hàng theo chiều cao, tích hợp PLC S7-1200, Factory I/O và WinCC Unified. Theo logic hiện tại, **thùng cao sang phải**, **thùng thấp sang trái**.
 
-> **Trạng thái bản chia sẻ:** Có dự án TIA, scene và bộ HMI_Portable. Người tải cần cài phần mềm tương thích, tải công cụ video và tạo launcher theo hướng dẫn bên dưới.
+Giao diện đang phát triển là `HMI_2 — MTP700 Unified Comfort`, 800 × 480, chạy thử bằng WinCC Unified PC Runtime trên trình duyệt. `HMI_1 — TP900 Comfort` được giữ để tham khảo. Phương án camera, Runtime Advanced và launcher `HMI_Portable` thuộc giai đoạn cũ, đã bỏ khỏi quy trình hiện tại.
 
-## 1. Yêu cầu và tải dự án
+## Tiến độ
 
-| Thành phần | Mục đích |
+| Màn hình | Tình trạng |
 |---|---|
-| Windows x64 tương thích bộ Siemens và Windows Graphics Capture | Chạy mô phỏng, chụp cửa sổ Factory I/O |
-| TIA Portal V20, có WinCC Comfort/Advanced phù hợp | Mở `.ap20`, sửa và compile PLC/HMI |
-| S7-PLCSIM V20 | Chạy PLC mô phỏng |
-| Factory I/O Siemens Edition hoặc Ultimate Edition | Chạy scene và driver S7-PLCSIM; scene gốc được lưu bằng **2.5.10** |
-| WinCC Runtime Advanced / thành phần mô phỏng tương thích | Chạy HMI TP900 Comfort trên PC; không phải WinCC Unified |
-| FFmpeg Windows có `gfxcapture` và `libx264` | Chụp cửa sổ và mã hóa video H.264 |
-| MediaMTX **1.21.2** | Phát RTSP cục bộ cho Camera view |
-| Windows PowerShell 5.1, .NET Framework 4.x có `csc.exe` | Chạy script, tạo launcher; không cần Python/Node.js/OBS |
+| `S01_Overview` — Tổng quan | Đã chạy thử trạng thái PLC, Start/Stop, cảm biến, bộ đếm, mục tiêu và cảnh báo ưu tiên trên máy phát triển |
+| `S02_RecipeIO` — Công thức & I/O | Đã triển khai bốn tham số thời gian, công thức, áp dụng qua PLC, trạng thái đang dùng/chờ áp dụng và giám sát DI/DQ; người thực hiện đã xác nhận tiếp tục |
+| `S03_Manual` — Bằng tay | Đã có màn hình; vừa hướng dẫn chuyển Auto/Manual, chưa xác nhận triển khai và chạy thử |
+| `S04_StatsAlarm` — Thống kê & cảnh báo | Đã có màn hình; chức năng chi tiết còn cần hoàn thiện |
 
-Cài Siemens, Factory I/O và giấy phép phù hợp trên từng máy. “Portable” là dữ liệu dùng đường dẫn tương đối; các ứng dụng vẫn phải cài riêng.
+Xem [báo cáo tiến độ](README_TIEN_DO.md) để biết mức xác nhận và công việc còn lại. Phản hồi trong quá trình hướng dẫn chưa thay thế biên bản nghiệm thu toàn bộ hệ thống.
 
-Chọn **Code → Download ZIP**, giải nén toàn bộ; hoặc:
+## Phần mềm và cấu hình
 
-```powershell
-git clone https://github.com/duc2605/HMI.git
-```
+- Windows, TIA Portal V20 với STEP 7 và WinCC Unified Engineering phù hợp dự án.
+- S7-PLCSIM V20; `PLC_1 — CPU 1211C DC/DC/DC`.
+- **Factory I/O 2.5.10**: phiên bản người thực hiện đã cài và xác nhận kết nối, vận hành được.
+- WinCC Unified PC Runtime V20 Second Edition để chạy thử HMI trên PC.
+- Giấy phép phù hợp cho các phần mềm trên; kho mã không cung cấp bộ cài hoặc giấy phép.
 
-Có thể đặt ở `C:\Projects\HMI` hoặc thư mục của bạn. Không cần tài khoản Windows cùng tên tác giả. Không chạy trực tiếp trong ZIP; nên dùng đường dẫn ngắn, không dấu, ngoài thư mục đồng bộ đám mây.
+Kết nối HMI đang dùng `HMI_Connection_2` tới `PLC_1`; địa chỉ cấu hình PLC `192.168.0.1`, HMI `192.168.0.3`. Máy khác cần đối chiếu cấu hình mạng/mô phỏng thực tế.
+
+## Nội dung kho mã
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `Nhom2_FactoryIO_Template_S7-1200_V20_Version1/` | **Cả thư mục** dự án TIA, mở file `.ap20` bên trong |
-| `Nhom2_FactoryIO_My Scenes_Version1/` | `Nhom2_IOFactory_Version1.factoryio` |
-| `Nhom2_PLCSIMV20_Version1/` | Dữ liệu PLCSIM đã lưu; cũng có thể tạo phiên mới từ TIA |
-| `HMI_Portable/` | Mã launcher, script chuẩn bị, video và AutoSync |
-| `docs/PUBLISH.md` | Hướng dẫn chủ dự án cập nhật bản native và phát hành |
+| `Nhom2_FactoryIO_Template_S7-1200_V20_Version1/` | Dự án TIA native: `.ap20` và dữ liệu đi kèm |
+| `Nhom2_FactoryIO_My Scenes_Version1/` | Scene `Nhom2_IOFactory_Version1.factoryio` |
+| `Nhom2_PLCSIMV20_Version1/` | Dữ liệu PLCSIM đi kèm |
+| `HMI_ISA101_Redesign/Graphics/` | Bốn ảnh nền sạch 800 × 480 để nhập vào TIA |
+| `HMI_ISA101_Redesign/Preview/` | Ảnh thiết kế có dữ liệu minh họa, không dùng làm nền hoặc bằng chứng chạy thử |
+| `HMI_ISA101_Redesign/Docs/` | Bảng màu, bố cục, Properties và tag đề xuất ban đầu |
+| `docs/` | Ghi chú và lịch sử các giai đoạn trước |
+| `scripts/update_progress.py` | Cập nhật phần lịch sử Git tự động trong báo cáo |
 
-## 2. Chạy PLC và Factory I/O
+Các ghi chú ngày 04–07/11 và bảng thiết kế ban đầu còn nội dung cũ. Khi có khác biệt về tiến độ, cao/thấp hoặc nền tảng Runtime, ưu tiên hai README ngày 19/11 và cấu hình thực tế trong TIA.
 
-### 2.1. Nạp PLC mô phỏng
+## Mở và chạy mô phỏng
 
-1. Mở TIA Portal V20, chọn file:
+1. Clone toàn bộ kho mã:
+
+   ```powershell
+   git clone https://github.com/duc2605/HMI.git
+   ```
+
+2. Trong TIA Portal V20, mở file sau và giữ nguyên thư mục dự án đi kèm:
 
    ```text
    Nhom2_FactoryIO_Template_S7-1200_V20_Version1/
      Nhom2_FactoryIO_Template_S7-1200_V20_Version1.ap20
    ```
 
-2. Chọn `PLC_1` (CPU 1211C DC/DC/DC theo cấu hình gốc), lưu và compile PLC. Xử lý lỗi trước khi nạp.
-3. Chọn **Start simulation**. Khi nạp, chọn loại giao diện **PN/IE**, giao diện **PLCSIM S7-1200/S7-1500** phù hợp trên máy, tìm CPU rồi **Load**.
-4. Trong S7-PLCSIM, chuyển CPU sang **RUN**. Có thể Go online/Monitoring trong TIA để kiểm tra chương trình.
+3. Compile `PLC_1`, xử lý lỗi nếu có, mở mô phỏng và nạp vào S7-PLCSIM. Chuyển CPU sang **RUN**. Giữ khối kết nối `MHJ-PLC-Lab-Function-S71200` tại đầu OB1.
+4. Mở scene `Nhom2_FactoryIO_My Scenes_Version1/Nhom2_IOFactory_Version1.factoryio` bằng Factory I/O 2.5.10. Chọn driver **Siemens S7-PLCSIM**, model tương ứng S7-1200/PLCSIM V20, rồi **CONNECT**.
+5. **Bấm ▶ trên Factory I/O và giữ scene ở Run.** Đây là thao tác khởi động mô phỏng đã chọn; HMI chưa tự bật scene.
+6. Compile `HMI_2`, khởi động simulation bằng WinCC Unified PC Runtime và mở WebRH. Máy phát triển dùng `https://desktop-6mvc4r4/WebRH`; không dùng nguyên tên máy này trên máy khác.
+7. Kiểm tra HMI có dữ liệu PLC, Stop/dừng khẩn ở trạng thái bình thường, rồi bấm **KHỞI ĐỘNG** trên S01. Dùng **DỪNG** trên HMI để dừng dây chuyền; khi kết thúc mô phỏng mới dừng scene.
 
-Giữ phần kết nối Factory I/O có sẵn trong template; không thay bằng OB1 trống. Với template S7-1200 của hãng, Network 1 có vai trò trong kết nối. Xem [hướng dẫn Factory I/O cho S7-PLCSIM V20–21](https://docs.factoryio.com/tutorials/siemens/setting-up-s7-plcsim-v20/).
+`I_Stop (%I1.2)` và `I_EStop (%I1.3)` phải TRUE khi mạch bình thường. `I_FIO_Running (%I1.5)` phản ánh scene đang chạy. Không bỏ liên động hoặc force các đầu vào này để xử lý lỗi kết nối.
 
-### 2.2. Mở scene và kết nối
+## Công thức trên S02
 
-1. Trong Factory I/O, mở `Nhom2_FactoryIO_My Scenes_Version1/Nhom2_IOFactory_Version1.factoryio`.
-2. Nhấn **F4** hoặc **File → Driver Configuration**, chọn **Siemens S7-PLCSIM**.
-3. Vào **Configuration**, chọn CPU S7-1200 tương ứng phiên bản PLCSIM. Bản Factory I/O mới có thể ghi `S7-1200 (V20+)`; tên mục có thể khác trong 2.5.10. Giữ driver mô phỏng phù hợp, không đổi sang driver Ethernet cho PLC thật.
-4. Trở về cửa sổ driver, bấm **CONNECT**, kiểm tra chỉ báo kết nối. Giữ ánh xạ cảm biến/cơ cấu trong scene đã lưu.
-5. Chuyển scene sang chế độ chạy; nhả dừng khẩn, đặt chế độ vận hành thích hợp, dùng Start/Stop/Reset theo logic PLC.
+| Tham số | Đơn vị | Khởi tạo | Giới hạn đang dùng |
+|---|---|---|---|
+| Trễ nạp thùng | s | 1,0 | 0–5 |
+| Giữ chuyển nhánh trái | s | 2,0 | 0,5–5 |
+| Giữ chuyển nhánh phải | s | 2,0 | 0,5–5 |
+| Timeout chu trình | s | 15,0 | 5–60 |
 
-Nếu chưa kết nối: kiểm tra CPU RUN, model driver, phiên bản Factory I/O hỗ trợ PLCSIM đang cài và template PLC. HMI/camera không thay thế kết nối này. Để theo dõi bộ đếm, mở Watch and force tables trong TIA, chọn bảng đã cấu hình và Monitor all.
+Khởi tạo là giá trị cấu hình, có thể khác giá trị đang lưu trong Runtime. Các giới hạn trên là lựa chọn cho dự án mô phỏng.
 
-## 3. Chuẩn bị HMI và camera một lần
+1. Dừng dây chuyền, nhập tham số và nhấn Enter xác nhận từng ô; hoặc mở **CÔNG THỨC**, tạo/chọn bản ghi trong `PS_TransferTiming`.
+2. Trong hộp công thức, **Write to PLC** đưa giá trị vào các biến nháp. Đóng hộp rồi bấm **ÁP DỤNG** trên S02 để PLC kiểm tra và đổi tham số đang dùng.
+3. PLC chỉ chấp nhận khi tự động đang dừng và cả bốn tham số hợp lệ. Kiểm tra giá trị **đang dùng** và trạng thái **ĐANG DÙNG / CHỜ ÁP DỤNG** sau thao tác.
+4. Công thức tạo trong Runtime cần **Export/Import** riêng khi chuyển máy; không giả định bản ghi tự đi theo commit hoặc file TIA. Kiểm tra, bổ sung hai tham số mới và lưu lại các công thức tạo lúc chỉ có trái/phải.
 
-Cần bản native đã có HMI và Camera view. Nếu bản tải về chưa có màn hình đó, xem thông báo ở đầu README và [hướng dẫn xuất bản](docs/PUBLISH.md).
+Một số nhãn hệ thống của Parameter set control còn tiếng Đức/Anh trên phiên bản đang cài; hướng dẫn và tên tham số dùng tiếng Việt. Không yêu cầu nâng cấp chỉ để đổi các nhãn này.
 
-### 3.1. Công cụ video
+**Timeout hiện chỉ phát cảnh báo cho giai đoạn nạp/chuyển**; chưa tự dừng máy hoặc giám sát toàn bộ đường đi tới cuối nhánh.
 
-Repo chứa mã nguồn/cấu hình, **không chứa `ffmpeg.exe`, `mediamtx.exe` hoặc bộ cài Siemens/Factory I/O**.
+## Lưu và bàn giao
 
-1. Tải FFmpeg Windows theo liên kết tại [FFmpeg](https://ffmpeg.org/download.html) → [gyan.dev Windows builds](https://www.gyan.dev/ffmpeg/builds/). Chọn gói static có `gfxcapture` và `libx264`, giải nén và chép `bin/ffmpeg.exe` vào `HMI_Portable/Tools/`. Gói `.7z` cần công cụ giải nén hỗ trợ định dạng đó.
-2. Tải [MediaMTX 1.21.2 chính thức](https://github.com/bluenviron/mediamtx/releases/tag/v1.21.2), gói **Windows amd64**, chép `mediamtx.exe` vào cùng `Tools/`.
-3. Giữ `mediamtx.yml` của repo: RTSP chỉ ở `127.0.0.1:8554`, path `factory`. Không cần thay bằng cấu hình mặc định của gói tải. Giữ giấy phép/thông tin nguồn khi phân phối lại công cụ.
-
-Nếu đã có công cụ chạy được trong `HMI_Video`, script có thể lấy file còn thiếu từ đó. Người tải mới đặt công cụ trực tiếp vào `Tools`, không bắt buộc có `HMI_Video`.
-
-### 3.2. Compile và tạo launcher
-
-1. Chọn thiết bị HMI trong TIA → **Compile → Software (rebuild all)**; đợi **0 errors**. Nếu còn `StartProgram` gọi video cũ bằng đường dẫn tuyệt đối trong **L1 → Events → Loaded**, bỏ riêng lệnh đó để tránh chạy hai bộ video.
-2. Camera view dùng URL:
-
-   ```text
-   rtsp://127.0.0.1:8554/factory
-   ```
-
-3. Đóng WinCC Runtime, nhấp đúp **`HMI_Portable/TaoBoChay.cmd`**. Cửa sổ lệnh chỉ dùng cho lần chuẩn bị.
-4. Script kiểm tra FFmpeg, chép **toàn bộ** `Generates` vào `HMI_Portable/Runtime`, chép scene gốc nếu chưa có scene portable, rồi biên dịch `Source/Launcher.cs` thành **`ChayDuAn.exe`**. Nếu hỏi nguồn, chọn `pdata.fwc` trong `IM/HMI/C/0/Generates` của dự án TIA. Không chỉ chép một file `pdata.fwc`.
-
-| Vị trí | Kết quả cần có |
-|---|---|
-| `HMI_Portable/` | `ChayDuAn.exe` |
-| `HMI_Portable/Runtime/` | `pdata.fwc` và mọi file/thư mục đi kèm từ `Generates` |
-| `HMI_Portable/Tools/` | `ffmpeg.exe`, `mediamtx.exe`, `mediamtx.yml`, `Start-HmiVideo.ps1` |
-| `HMI_Portable/FactoryIO/` | Đúng một scene `.factoryio` cần mở |
-
-Nếu đã có `Runtime/pdata.fwc`, `TaoBoChay.cmd` giữ nguyên snapshot. Sau lần compile tiếp theo, bật AutoSync hoặc chép lại đầy đủ `Generates` khi Runtime đã đóng.
-
-## 4. Chạy hằng ngày
-
-1. Chạy PLC/PLCSIM và kết nối Factory I/O theo phần 2. Nếu dùng scene portable đã cập nhật, mở bản trong `HMI_Portable/FactoryIO` để tránh nhầm scene cũ.
-2. Nhấp đúp **`HMI_Portable/ChayDuAn.exe`**; không mở thêm HMI simulation từ TIA cùng lúc.
-3. Chờ video khởi động rồi kiểm tra L1. Không thu nhỏ Factory I/O. Nếu chưa có hình sau khi scene mở xong, chuyển sang L2 rồi về L1 để thử nạp lại Camera view.
-
-Launcher dùng đường dẫn tương đối. Nếu không tìm được WinCC mặc định, nó hỏi chọn `HmiRTm.exe` và lưu riêng trên máy. Nếu Factory I/O chưa có cửa sổ, nó thử mở scene bằng liên kết file Windows; nếu chưa có liên kết, mở scene thủ công.
-
-MediaMTX và FFmpeg chạy nền; không cần ba terminal mỗi lần. Đóng Runtime sẽ dừng các tiến trình video do supervisor tạo. **Launcher không tự nạp PLC, chọn RUN hoặc cấu hình driver.** Nếu HMI có đăng nhập, dùng tài khoản được cấu hình trong dự án; repo không công bố tài khoản/mật khẩu mặc định.
-
-## 5. AutoSync sau khi compile — tùy chọn
-
-Chỉ bật trên máy **chỉnh sửa/compile**. Máy chỉ chạy bản chia sẻ không cần AutoSync.
-
-1. Chạy **`HMI_Portable/BatTuDongBo.cmd`**.
-2. Chọn **bản nguồn** `pdata.fwc` trong `Generates` của dự án TIA, không chọn `HMI_Portable/Runtime/pdata.fwc`.
-3. Đóng Runtime, đợi khoảng 15 giây, mở **`HMI_Portable/Tools/AutoSync-Status.txt`**. Khi có **`SYNC OK`**, mở lại `ChayDuAn.exe`.
-
-AutoSync kiểm tra đầu ra mỗi 3 giây, đợi danh sách/kích thước/thời gian sửa file ổn định ít nhất 10 giây, sao chép qua thư mục tạm và đối chiếu SHA-256. Khi Runtime đang mở, công cụ chờ đóng rồi mới cập nhật. Giao diện đang chạy không tự thay đổi trong phiên đó.
-
-Công cụ giữ một bản cũ ở `Runtime_AutoSync_Backup`, tự chạy khi tài khoản hiện tại đăng nhập Windows và lưu nguồn trong LocalAppData. Chạy **`TatTuDongBo.cmd`** để dừng và gỡ tự khởi động. Trước khi đổi chỗ/đổi tên `HMI_Portable`, tắt AutoSync ở chỗ cũ rồi bật lại ở chỗ mới.
-
-**AutoSync theo dõi file, không nhận sự kiện “compile thành công” từ TIA.** Luôn kiểm tra **0 errors** và `SYNC OK` trước khi chia sẻ. Nếu compile lỗi, dừng AutoSync và kiểm tra snapshot: dữ liệu trung gian có thể ổn định dù compile chưa thành công. Công cụ chỉ cập nhật HMI; không tự đồng bộ scene, chương trình PLC, tài nguyên ngoài `Generates`, không tự commit/push GitHub.
-
-## 6. Xử lý lỗi
-
-| Hiện tượng | Kiểm tra |
-|---|---|
-| Factory I/O không kết nối PLC | CPU RUN, driver/model, template và mapping; xem phần 2 |
-| Thiếu `ffmpeg.exe`/`mediamtx.exe` | Tải theo phần 3.1, đặt trực tiếp vào `HMI_Portable/Tools` |
-| FFmpeg thiếu `gfxcapture`/`libx264` | Dùng Windows build có đủ thành phần; script chuẩn bị sẽ báo thiếu |
-| Thiếu `pdata.fwc` | Compile HMI native trước và chọn nguồn `Generates`; repo có thể chưa có snapshot mới |
-| `configuration file could not be loaded` | Lỗi nạp HMI xảy ra trước video: kiểm tra đủ dữ liệu, Runtime tương thích, đóng tiến trình cũ và rebuild. Nếu cũng lỗi từ TIA, cần chẩn đoán môi trường mô phỏng; bấm lại nhiều lần chưa phải đã sửa lỗi |
-| Camera không có hình | Factory I/O có cửa sổ, không thu nhỏ, đúng URL; đọc `Tools/video-logs/supervisor.log` và `ffmpeg-error.log` |
-| MediaMTX không chạy | Đọc `Tools/video-logs/mediamtx-error.log`, kiểm tra cổng 8554 và cấu hình cho 1.21.2 |
-| AutoSync `WAITING` | Đóng Runtime, chờ `SYNC OK` trước khi mở lại |
-| AutoSync `RETRY`/`ERROR` | Xem `Tools/AutoSync-Status.txt`; chọn lại nguồn bằng `BatTuDongBo.cmd` |
-| Không có `csc.exe` | Kiểm tra .NET Framework 4.x và công cụ biên dịch; giữ `Source/Launcher.cs` để tạo lại EXE |
-
-## 7. Cập nhật và chia sẻ
-
-Đọc [docs/PUBLISH.md](docs/PUBLISH.md). Giữ **cả thư mục TIA**; chỉ đưa `.ap20` lên sẽ thiếu cơ sở dữ liệu dự án. AutoSync không đưa thay đổi trên ổ đĩa lên GitHub.
-
-Repo nguồn bỏ qua EXE tải từ bên thứ ba, launcher EXE, log, cache mới và backup. Gói ZIP phát hành đầy đủ có thể kèm launcher, Runtime và scene đã thử; nếu kèm FFmpeg/MediaMTX, giữ giấy phép và thông tin nguồn tương ứng. Nếu chưa có ZIP đầy đủ, người tải cần làm phần chuẩn bị ở mục 3.
-
-**Mức kiểm tra:** video đã được vận hành trên máy tác giả trong quá trình dựng dự án. Mã launcher/AutoSync có bài kiểm tra Windows đi kèm; kết quả chỉ được xác nhận khi bài kiểm tra thực sự chạy. Môi trường biên soạn không có TIA/WinCC để thử lại toàn bộ, và chưa xác nhận gói trên máy thứ hai. Tạo EXE thành công không xác nhận dữ liệu HMI nạp thành công.
-
-## Tài liệu tham khảo
-
-- [Factory I/O — thiết lập S7-PLCSIM V20–21](https://docs.factoryio.com/tutorials/siemens/setting-up-s7-plcsim-v20/)
-- [Factory I/O — driver S7-PLCSIM](https://docs.factoryio.com/manual/drivers/s7-plcsim/)
-- [FFmpeg — tải công cụ](https://ffmpeg.org/download.html)
-- [Gyan — Windows builds](https://www.gyan.dev/ffmpeg/builds/)
-- [MediaMTX — cài đặt](https://mediamtx.org/docs/kickoff/install)
-- [MediaMTX — cấu hình](https://mediamtx.org/docs/references/configuration-file)
-- [Siemens V20 — biên dịch và nạp WinCC](https://docs.tia.siemens.cloud/r/en-us/v20/readme-wincc-basic-advanced-professional/important-information/compiling-and-loading)
+- Lưu dự án bằng TIA trước khi commit. File `.ap20` riêng lẻ không thay thế toàn bộ thư mục dự án.
+- Máy nhận cần compile và tạo lại dữ liệu Runtime/chứng chỉ kết nối khi cần. Không đưa chứng chỉ riêng, file khóa và backup cục bộ vào Git.
+- Nhập ảnh nền vào Graphics của dự án; PNG gốc trong repo phục vụ chỉnh sửa/tái tạo.
+- Chưa xác nhận chạy trên máy thứ hai hoặc PLC/HMI vật lý. Cần kiểm tra lại kết nối, phân quyền và toàn bộ chuỗi vận hành trước bàn giao.
+- Workflow GitHub chỉ cập nhật lịch sử commit trong báo cáo; không tự compile TIA hoặc nghiệm thu chức năng.

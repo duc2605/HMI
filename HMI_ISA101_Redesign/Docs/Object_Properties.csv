@@ -1,0 +1,116 @@
+﻿Page,Name,Type,X,Y,Width,Height,Tag,Profile,Text,Preview,Events,Note,BackgroundHEX,TextHEX,BorderHEX,PressedHEX,DisabledHEX,BackgroundRGB,TextRGB,BorderRGB,PressedRGB,DisabledRGB
+1,BTN_Login,Button,610,9,178,32,,BUTTON,ĐĂNG NHẬP,,Mở đăng nhập Unified đã cấu hình,Tái sử dụng popup đăng nhập; không ghi cứng ADMIN,#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+1,IO_Comm,SymbolicIO,54,57,128,24,HMI_CommState,STATE,,ĐÃ KẾT NỐI,,"Mới: 0 không hợp lệ, 1 có dữ liệu; cần logic chất lượng/heartbeat",,,,,,,,,,
+1,IO_Machine,SymbolicIO,236,57,132,24,HMI_StateCode,STATE,,ĐANG CHẠY,,"Mới: 0 dừng,1 chạy,2 lỗi,3 không hợp lệ; không dựa vào nhấn nút",,,,,,,,,,
+1,IO_Mode,SymbolicIO,440,57,122,24,HMI_Mode,STATE,,TỰ ĐỘNG,,"Có tag; đang gán cố định 1 và từng báo 190004, phải sửa trước nghiệm thu",,,,,,,,,,
+1,IO_AlarmCount,IO,646,57,142,24,HMI_ActiveAlarmCount,VALUE,,0 đang tác động,,"Mới: số alarm active, không phải giá trị AlarmWord",,,,,,,,,,
+1,AV_Priority,AlarmView,92,410,556,22,,ALARM,,Không có cảnh báo đang tác động,,Active alarms; nền sạch không có dòng dữ liệu giả,,,,,,,,,,
+1,BTN_Alarms,Button,660,405,128,32,,BUTTON,XEM CẢNH BÁO,,Chuyển screen Unified Trang4,"Chỉ mở trang 4, không acknowledge mọi alarm",#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+1,NAV_1,Button,12,444,182,32,,NAV_ACTIVE,01  TỔNG QUAN,,Chuyển screen Unified Trang1,,#245A77,#FFFFFF,#245A77,#1C465D,#D6DBDF,"36,90,119","255,255,255","36,90,119","28,70,93","214,219,223"
+1,NAV_2,Button,210,444,182,32,,NAV,02  CÔNG THỨC & I/O,,Chuyển screen Unified Trang2,,#E7EBEE,#26333C,#9AA3AA,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","154,163,170","180,183,186","214,219,223"
+1,NAV_3,Button,408,444,182,32,,NAV,03  BẰNG TAY,,Chuyển screen Unified Trang3,,#E7EBEE,#26333C,#9AA3AA,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","154,163,170","180,183,186","214,219,223"
+1,NAV_4,Button,606,444,182,32,,NAV,04  THỐNG KÊ & LỖI,,Chuyển screen Unified Trang4,,#E7EBEE,#26333C,#9AA3AA,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","154,163,170","180,183,186","214,219,223"
+1,LED_High,Circle,36,151,14,14,HMI_DI_High,DI,,0,,,,,,,,,,,,
+1,LED_Low,Circle,124,151,14,14,HMI_DI_Low,DI,,0,,,,,,,,,,,,
+1,LED_Entry,Circle,305,183,14,14,HMI_Q_Entry,DI,,0,,"Đầu ra PLC, không phải phản hồi motor",,,,,,,,,,
+1,LED_Left,Circle,58,234,14,14,HMI_Q_Left,DI,,0,,"Đầu ra PLC, không phải phản hồi motor",,,,,,,,,,
+1,LED_Right,Circle,472,234,14,14,HMI_Q_Right,DI,,0,,"Đầu ra PLC, không phải phản hồi motor",,,,,,,,,,
+1,BTN_Start,Button,26,351,112,32,HMI_Start,BUTTON,KHỞI ĐỘNG,,Press: request1; Release: request0,,#EDF3F7,#245A77,#69889C,#B9BEC1,#D6DBDF,"237,243,247","36,90,119","105,136,156","185,190,193","214,219,223"
+1,BTN_Stop,Button,150,351,112,32,HMI_Stop,STOP,DỪNG,,Press: request1; Release: request0,,#4C5963,#FFFFFF,#394650,#3B454D,#D6DBDF,"76,89,99","255,255,255","57,70,80","59,69,77","214,219,223"
+1,IO_Permissive,SymbolicIO,276,353,242,28,HMI_PermissiveCode,STATE,,SẴN SÀNG VẬN HÀNH,,"PLC tính điều kiện, không đặt chữ cố định",,,,,,,,,,
+1,IO_CountHigh,IO,620,159,68,28,HMI_Count_High,VALUE,,120,,,,,,,,,,,,
+1,IO_TargetHigh,IO,706,159,68,28,HMI_Target_High,VALUE,,200,,"Target active, chỉ đọc trên trang1",,,,,,,,,,
+1,IO_CountLow,IO,620,204,68,28,HMI_Count_Low,VALUE,,95,,,,,,,,,,,,
+1,IO_TargetLow,IO,706,204,68,28,HMI_Target_Low,VALUE,,150,,"Target active, chỉ đọc trên trang1",,,,,,,,,,
+1,IO_CountTotal,IO,620,249,68,28,HMI_Count_Total,VALUE,,215,,,,,,,,,,,,
+1,IO_TargetTotal,IO,706,249,68,28,HMI_Target_Total,VALUE,,350,,"Target active, chỉ đọc trên trang1",,,,,,,,,,
+1,BAR_Completion,Bar,556,337,218,20,HMI_CompletionPct,BAR,,61.4,,215/350; xử lý TargetTotal0,,,,,,,,,,
+2,BTN_Login,Button,610,9,178,32,,BUTTON,ĐĂNG NHẬP,,Mở đăng nhập Unified đã cấu hình,Tái sử dụng popup đăng nhập; không ghi cứng ADMIN,#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+2,IO_Comm,SymbolicIO,54,57,128,24,HMI_CommState,STATE,,ĐÃ KẾT NỐI,,"Mới: 0 không hợp lệ, 1 có dữ liệu; cần logic chất lượng/heartbeat",,,,,,,,,,
+2,IO_Machine,SymbolicIO,236,57,132,24,HMI_StateCode,STATE,,ĐANG CHẠY,,"Mới: 0 dừng,1 chạy,2 lỗi,3 không hợp lệ; không dựa vào nhấn nút",,,,,,,,,,
+2,IO_Mode,SymbolicIO,440,57,122,24,HMI_Mode,STATE,,TỰ ĐỘNG,,"Có tag; đang gán cố định 1 và từng báo 190004, phải sửa trước nghiệm thu",,,,,,,,,,
+2,IO_AlarmCount,IO,646,57,142,24,HMI_ActiveAlarmCount,VALUE,,0 đang tác động,,"Mới: số alarm active, không phải giá trị AlarmWord",,,,,,,,,,
+2,AV_Priority,AlarmView,92,410,556,22,,ALARM,,Không có cảnh báo đang tác động,,Active alarms; nền sạch không có dòng dữ liệu giả,,,,,,,,,,
+2,BTN_Alarms,Button,660,405,128,32,,BUTTON,XEM CẢNH BÁO,,Chuyển screen Unified Trang4,"Chỉ mở trang 4, không acknowledge mọi alarm",#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+2,NAV_1,Button,12,444,182,32,,NAV,01  TỔNG QUAN,,Chuyển screen Unified Trang1,,#E7EBEE,#26333C,#9AA3AA,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","154,163,170","180,183,186","214,219,223"
+2,NAV_2,Button,210,444,182,32,,NAV_ACTIVE,02  CÔNG THỨC & I/O,,Chuyển screen Unified Trang2,,#245A77,#FFFFFF,#245A77,#1C465D,#D6DBDF,"36,90,119","255,255,255","36,90,119","28,70,93","214,219,223"
+2,NAV_3,Button,408,444,182,32,,NAV,03  BẰNG TAY,,Chuyển screen Unified Trang3,,#E7EBEE,#26333C,#9AA3AA,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","154,163,170","180,183,186","214,219,223"
+2,NAV_4,Button,606,444,182,32,,NAV,04  THỐNG KÊ & LỖI,,Chuyển screen Unified Trang4,,#E7EBEE,#26333C,#9AA3AA,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","154,163,170","180,183,186","214,219,223"
+2,BTN_RecipeSelect,Button,124,128,204,32,,BUTTON,CHỌN CÔNG THỨC,,Mở trình quản lý công thức Unified,"Cấu hình bằng đối tượng/system function Unified, không dùng VBS Comfort",#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+2,IN_DelayLoad,IO,228,180,68,28,HMI_Edit_DelayLoad,INPUT,,1.0,,Đề xuất draft PLC; chỉ dùng nếu có logic tham số tương ứng,,,,,,,,,,
+2,IN_DelayLeft,IO,228,216,68,28,HMI_Edit_DelayLeft,INPUT,,1.5,,Đề xuất draft PLC; chỉ dùng nếu có logic tham số tương ứng,,,,,,,,,,
+2,IN_DelayRight,IO,228,252,68,28,HMI_Edit_DelayRight,INPUT,,1.5,,Đề xuất draft PLC; chỉ dùng nếu có logic tham số tương ứng,,,,,,,,,,
+2,IN_CycleTimeout,IO,228,288,68,28,HMI_Edit_CycleTimeout,INPUT,,10.0,,Đề xuất draft PLC; chỉ dùng nếu có logic tham số tương ứng,,,,,,,,,,
+2,BTN_RecipeSave,Button,24,356,146,32,,BUTTON,LƯU CÔNG THỨC,,Lưu bản ghi bằng cấu hình Unified,Chỉ lưu khi đã cấu hình recipe thật,#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+2,BTN_RecipeApply,Button,184,356,146,32,HMI_ReqRecipeApply,BUTTON,NẠP XUỐNG PLC,,Press: request1; Release: request0,Đề xuất mới; cần PLC kiểm tra và áp dụng,#EDF3F7,#245A77,#69889C,#B9BEC1,#D6DBDF,"237,243,247","36,90,119","105,136,156","185,190,193","214,219,223"
+2,LED_DIStart,Circle,370,160,14,14,HMI_DI_Start,DI,,0,,,,,,,,,,,,
+2,LED_DIStop,Circle,370,189,14,14,HMI_DI_Stop,DI,,0,,,,,,,,,,,,
+2,LED_DIHigh,Circle,370,218,14,14,HMI_DI_High,DI,,0,,,,,,,,,,,,
+2,LED_DILow,Circle,370,247,14,14,HMI_DI_Low,DI,,0,,,,,,,,,,,,
+2,LED_DIPallet,Circle,370,276,14,14,HMI_DI_Pallet,DI,,0,,,,,,,,,,,,
+2,LED_DILoaded,Circle,370,305,14,14,HMI_DI_Loaded,DI,,0,,,,,,,,,,,,
+2,LED_DIEStop,Circle,370,334,14,14,HMI_DI_EStop,DI,,0,,,,,,,,,,,,
+2,LED_QEntry,Circle,582,160,14,14,HMI_Q_Entry,DI,,0,,,,,,,,,,,,
+2,LED_QLoad,Circle,582,189,14,14,HMI_Q_Load,DI,,0,,,,,,,,,,,,
+2,LED_QUnload,Circle,582,218,14,14,HMI_Q_Unload,DI,,0,,,,,,,,,,,,
+2,LED_QTransferLeft,Circle,582,247,14,14,HMI_Q_TransferLeft,DI,,0,,,,,,,,,,,,
+2,LED_QTransferRight,Circle,582,276,14,14,HMI_Q_TransferRight,DI,,0,,,,,,,,,,,,
+2,LED_QLeft,Circle,582,305,14,14,HMI_Q_Left,DI,,0,,,,,,,,,,,,
+2,LED_QRight,Circle,582,334,14,14,HMI_Q_Right,DI,,0,,,,,,,,,,,,
+3,BTN_Login,Button,610,9,178,32,,BUTTON,ĐĂNG NHẬP,,Mở đăng nhập Unified đã cấu hình,Tái sử dụng popup đăng nhập; không ghi cứng ADMIN,#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+3,IO_Comm,SymbolicIO,54,57,128,24,HMI_CommState,STATE,,ĐÃ KẾT NỐI,,"Mới: 0 không hợp lệ, 1 có dữ liệu; cần logic chất lượng/heartbeat",,,,,,,,,,
+3,IO_Machine,SymbolicIO,236,57,132,24,HMI_StateCode,STATE,,ĐANG DỪNG,,"Mới: 0 dừng,1 chạy,2 lỗi,3 không hợp lệ; không dựa vào nhấn nút",,,,,,,,,,
+3,IO_Mode,SymbolicIO,440,57,122,24,HMI_Mode,STATE,,BẰNG TAY,,"Có tag; đang gán cố định 1 và từng báo 190004, phải sửa trước nghiệm thu",,,,,,,,,,
+3,IO_AlarmCount,IO,646,57,142,24,HMI_ActiveAlarmCount,VALUE,,0 đang tác động,,"Mới: số alarm active, không phải giá trị AlarmWord",,,,,,,,,,
+3,AV_Priority,AlarmView,92,410,556,22,,ALARM,,Không có cảnh báo đang tác động,,Active alarms; nền sạch không có dòng dữ liệu giả,,,,,,,,,,
+3,BTN_Alarms,Button,660,405,128,32,,BUTTON,XEM CẢNH BÁO,,Chuyển screen Unified Trang4,"Chỉ mở trang 4, không acknowledge mọi alarm",#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+3,NAV_1,Button,12,444,182,32,,NAV,01  TỔNG QUAN,,Chuyển screen Unified Trang1,,#E7EBEE,#26333C,#9AA3AA,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","154,163,170","180,183,186","214,219,223"
+3,NAV_2,Button,210,444,182,32,,NAV,02  CÔNG THỨC & I/O,,Chuyển screen Unified Trang2,,#E7EBEE,#26333C,#9AA3AA,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","154,163,170","180,183,186","214,219,223"
+3,NAV_3,Button,408,444,182,32,,NAV_ACTIVE,03  BẰNG TAY,,Chuyển screen Unified Trang3,,#245A77,#FFFFFF,#245A77,#1C465D,#D6DBDF,"36,90,119","255,255,255","36,90,119","28,70,93","214,219,223"
+3,NAV_4,Button,606,444,182,32,,NAV,04  THỐNG KÊ & LỖI,,Chuyển screen Unified Trang4,,#E7EBEE,#26333C,#9AA3AA,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","154,163,170","180,183,186","214,219,223"
+3,BTN_EntryRun,Button,26,134,106,32,HMI_CmdEntryRun,BUTTON,CHẠY,,Press: request1; Release: request0,"Mới: PLC xét Manual và liên động, không ghi Q trực tiếp",#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+3,BTN_EntryStop,Button,150,134,106,32,HMI_CmdEntryStop,STOP,DỪNG,,Press: request1; Release: request0,"Mới: PLC xét Manual và liên động, không ghi Q trực tiếp",#4C5963,#FFFFFF,#394650,#3B454D,#D6DBDF,"76,89,99","255,255,255","57,70,80","59,69,77","214,219,223"
+3,BTN_EntryJog,Button,274,134,106,32,HMI_CmdEntryJog,BUTTON,JOG (GIỮ),,Press: request1; Release: request0,"Mới: PLC xét Manual và liên động, không ghi Q trực tiếp",#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+3,LED_EntryOutput,Circle,158,186,14,14,HMI_Q_Entry,DI,,0,,"Chỉ báo đầu ra, không gọi là phản hồi motor",,,,,,,,,,
+3,IO_EntryState,SymbolicIO,26,208,354,24,HMI_EntryState,STATE,,ĐANG DỪNG,,Mới: trạng thái do PLC tổng hợp,,,,,,,,,,
+3,BTN_ManualLoad,Button,420,134,172,32,HMI_CmdLoad,BUTTON,NẠP,,Press: request1; Release: request0,Đề xuất mới: PLC xử lý lệnh; không ghi trực tiếp Q,#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+3,BTN_ManualUnload,Button,600,134,172,32,HMI_CmdUnload,BUTTON,XẢ,,Press: request1; Release: request0,Đề xuất mới: PLC xử lý lệnh; không ghi trực tiếp Q,#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+3,BTN_ManualTransferLeft,Button,420,178,172,32,HMI_CmdTransferLeft,BUTTON,CHUYỂN TRÁI,,Press: request1; Release: request0,Đề xuất mới: PLC xử lý lệnh; không ghi trực tiếp Q,#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+3,BTN_ManualTransferRight,Button,600,178,172,32,HMI_CmdTransferRight,BUTTON,CHUYỂN PHẢI,,Press: request1; Release: request0,Đề xuất mới: PLC xử lý lệnh; không ghi trực tiếp Q,#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+3,BTN_LeftRun,Button,26,290,106,32,HMI_CmdLeftRun,BUTTON,CHẠY,,Press: request1; Release: request0,"Mới: PLC xét Manual và liên động, không ghi Q trực tiếp",#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+3,BTN_LeftStop,Button,150,290,106,32,HMI_CmdLeftStop,STOP,DỪNG,,Press: request1; Release: request0,"Mới: PLC xét Manual và liên động, không ghi Q trực tiếp",#4C5963,#FFFFFF,#394650,#3B454D,#D6DBDF,"76,89,99","255,255,255","57,70,80","59,69,77","214,219,223"
+3,BTN_LeftJog,Button,274,290,106,32,HMI_CmdLeftJog,BUTTON,JOG (GIỮ),,Press: request1; Release: request0,"Mới: PLC xét Manual và liên động, không ghi Q trực tiếp",#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+3,LED_LeftOutput,Circle,158,342,14,14,HMI_Q_Left,DI,,0,,"Chỉ báo đầu ra, không gọi là phản hồi motor",,,,,,,,,,
+3,IO_LeftState,SymbolicIO,26,364,354,24,HMI_LeftState,STATE,,ĐANG DỪNG,,Mới: trạng thái do PLC tổng hợp,,,,,,,,,,
+3,BTN_RightRun,Button,420,290,106,32,HMI_CmdRightRun,BUTTON,CHẠY,,Press: request1; Release: request0,"Mới: PLC xét Manual và liên động, không ghi Q trực tiếp",#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+3,BTN_RightStop,Button,544,290,106,32,HMI_CmdRightStop,STOP,DỪNG,,Press: request1; Release: request0,"Mới: PLC xét Manual và liên động, không ghi Q trực tiếp",#4C5963,#FFFFFF,#394650,#3B454D,#D6DBDF,"76,89,99","255,255,255","57,70,80","59,69,77","214,219,223"
+3,BTN_RightJog,Button,668,290,106,32,HMI_CmdRightJog,BUTTON,JOG (GIỮ),,Press: request1; Release: request0,"Mới: PLC xét Manual và liên động, không ghi Q trực tiếp",#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+3,LED_RightOutput,Circle,552,342,14,14,HMI_Q_Right,DI,,0,,"Chỉ báo đầu ra, không gọi là phản hồi motor",,,,,,,,,,
+3,IO_RightState,SymbolicIO,420,364,354,24,HMI_RightState,STATE,,ĐANG DỪNG,,Mới: trạng thái do PLC tổng hợp,,,,,,,,,,
+4,BTN_Login,Button,610,9,178,32,,BUTTON,ĐĂNG NHẬP,,Mở đăng nhập Unified đã cấu hình,Tái sử dụng popup đăng nhập; không ghi cứng ADMIN,#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+4,IO_Comm,SymbolicIO,54,57,128,24,HMI_CommState,STATE,,ĐÃ KẾT NỐI,,"Mới: 0 không hợp lệ, 1 có dữ liệu; cần logic chất lượng/heartbeat",,,,,,,,,,
+4,IO_Machine,SymbolicIO,236,57,132,24,HMI_StateCode,STATE,,ĐANG CHẠY,,"Mới: 0 dừng,1 chạy,2 lỗi,3 không hợp lệ; không dựa vào nhấn nút",,,,,,,,,,
+4,IO_Mode,SymbolicIO,440,57,122,24,HMI_Mode,STATE,,TỰ ĐỘNG,,"Có tag; đang gán cố định 1 và từng báo 190004, phải sửa trước nghiệm thu",,,,,,,,,,
+4,IO_AlarmCount,IO,646,57,142,24,HMI_ActiveAlarmCount,VALUE,,0 đang tác động,,"Mới: số alarm active, không phải giá trị AlarmWord",,,,,,,,,,
+4,AV_Priority,AlarmView,92,410,556,22,,ALARM,,Không có cảnh báo đang tác động,,Active alarms; nền sạch không có dòng dữ liệu giả,,,,,,,,,,
+4,BTN_Alarms,Button,660,405,128,32,,BUTTON,XEM CẢNH BÁO,,Chuyển screen Unified Trang4,"Chỉ mở trang 4, không acknowledge mọi alarm",#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+4,NAV_1,Button,12,444,182,32,,NAV,01  TỔNG QUAN,,Chuyển screen Unified Trang1,,#E7EBEE,#26333C,#9AA3AA,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","154,163,170","180,183,186","214,219,223"
+4,NAV_2,Button,210,444,182,32,,NAV,02  CÔNG THỨC & I/O,,Chuyển screen Unified Trang2,,#E7EBEE,#26333C,#9AA3AA,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","154,163,170","180,183,186","214,219,223"
+4,NAV_3,Button,408,444,182,32,,NAV,03  BẰNG TAY,,Chuyển screen Unified Trang3,,#E7EBEE,#26333C,#9AA3AA,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","154,163,170","180,183,186","214,219,223"
+4,NAV_4,Button,606,444,182,32,,NAV_ACTIVE,04  THỐNG KÊ & LỖI,,Chuyển screen Unified Trang4,,#245A77,#FFFFFF,#245A77,#1C465D,#D6DBDF,"36,90,119","255,255,255","36,90,119","28,70,93","214,219,223"
+4,IO_CountHigh,IO,124,155,66,28,HMI_Count_High,VALUE,,120,,,,,,,,,,,,
+4,IN_TargetHigh,IO,206,155,66,28,HMI_TargetDraft_High,INPUT,,200,,"Draft PLC, chỉ đổi active sau khi áp dụng",,,,,,,,,,
+4,IO_CountLow,IO,124,198,66,28,HMI_Count_Low,VALUE,,95,,,,,,,,,,,,
+4,IN_TargetLow,IO,206,198,66,28,HMI_TargetDraft_Low,INPUT,,150,,"Draft PLC, chỉ đổi active sau khi áp dụng",,,,,,,,,,
+4,BAR_ActualHigh,Bar,298,156,216,10,HMI_Count_High,BAR_ACT,,120,,"Thang chung0..250, đổi cả cặp khi cần",,,,,,,,,,
+4,BAR_TargetHigh,Bar,298,170,216,10,HMI_Target_High,BAR_TGT,,200,,,,,,,,,,,,
+4,BAR_ActualLow,Bar,298,199,216,10,HMI_Count_Low,BAR_ACT,,95,,"Thang chung0..250, đổi cả cặp khi cần",,,,,,,,,,
+4,BAR_TargetLow,Bar,298,213,216,10,HMI_Target_Low,BAR_TGT,,150,,,,,,,,,,,,
+4,IO_Total,IO,542,149,104,28,HMI_Count_Total,VALUE,,215,,,,,,,,,,,,
+4,IO_TotalTarget,IO,660,149,112,28,HMI_Target_Total,VALUE,,350,,,,,,,,,,,,
+4,BTN_ApplyTargets,Button,542,190,112,32,HMI_ReqTargetApply,BUTTON,ÁP DỤNG,,Press: request1; Release: request0,Mới: PLC kiểm tra rồi áp dụng target,#EDF3F7,#245A77,#69889C,#B9BEC1,#D6DBDF,"237,243,247","36,90,119","105,136,156","185,190,193","214,219,223"
+4,BTN_ResetCount,Button,666,190,108,32,HMI_ResetCount,BUTTON,XÓA BỘ ĐẾM,,Mở popup xác nhận Unified; Confirm gửi request,Chỉ khi dừng và có quyền,#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+4,IO_TargetApplyResult,SymbolicIO,542,228,232,18,HMI_TargetApplyState,STATE,,MỤC TIÊU ĐÃ ÁP DỤNG,,,,,,,,,,,,
+4,AV_Main,AlarmView,24,298,604,88,,ALARM,,ALARM_TABLE,,Alarm control Unified thật; lưu dài hạn cần cấu hình logging,,,,,,,,,,
+4,BTN_Ack,Button,642,298,132,32,,BUTTON,XÁC NHẬN (ACK),,ACK alarm được chọn trong alarm control Unified,Không reset PLC hoặc xóa lịch sử,#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
+4,BTN_Filter,Button,642,342,132,32,,BUTTON,BỘ LỌC / LỊCH SỬ,,Mở bộ lọc/history Unified đã cấu hình,,#E7EBEE,#26333C,#8A969F,#B4B7BA,#D6DBDF,"231,235,238","38,51,60","138,150,159","180,183,186","214,219,223"
