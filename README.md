@@ -55,7 +55,6 @@ Các lượt thử đến nay đều trên máy phát triển. Nhóm còn phải
 
 ## Tài liệu tra cứu
 
-- [Mở dự án và chạy mô phỏng](README.md)
 - [Bảng địa chỉ PLC và I/O](Engineering_Docs/01_PLC_Tags/README.md) · [Logic điều khiển, reset và timer](Engineering_Docs/03_PLC_Functions/README.md)
 - [Vận hành và áp dụng công thức](Engineering_Docs/05_Operation_Guide/README.md) · [Các lỗi thường gặp](Engineering_Docs/04_Fault_Analysis/README.md)
 - [Ghi chú thiết kế v4](HMI_Unified_ScreenWindow_2026-11-27/Docs/THAY_DOI_V4.md) · [Vị trí đối tượng trên HMI](HMI_Unified_ScreenWindow_2026-11-27/Docs/Vi_tri_doi_tuong.csv)

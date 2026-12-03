@@ -24,7 +24,7 @@ def cell(value):
 
 
 def main():
-    path = Path("README_TIEN_DO.md")
+    path = Path("README.md")
     report = path.read_text(encoding="utf-8")
     commits = []
     for sha in git("rev-list", "--max-count=150", "HEAD").splitlines():
