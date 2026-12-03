@@ -66,12 +66,13 @@ Các lượt thử đến nay đều trên máy phát triển. Nhóm còn phải
 <!-- AUTO-PROGRESS:START -->
 Các commit tại lần cập nhật tự động gần nhất.
 
-- **Thời điểm commit nguồn mới nhất:** 03/12/2026 19:41 (UTC+7).
-- **Phiên bản nguồn:** [`4f00e5f`](https://github.com/macminhtuan131/HMI_Project/commit/4f00e5fc0e024428fbfcdd829ccdc5e0d4f8a069).
-- **Nội dung cập nhật:** Follow the progress report move to README.md.
+- **Thời điểm commit nguồn mới nhất:** 03/12/2026 19:56 (UTC+7).
+- **Phiên bản nguồn:** [`c8d98c5`](https://github.com/macminhtuan131/HMI_Project/commit/c8d98c5df188681c8adb0741a9dd206f421103d8).
+- **Nội dung cập nhật:** Redesign project README and move progress report.
 
 | Ngày (UTC+7) | Commit | Nội dung | Mô tả commit |
 |---|---|---|---|
+| 03/12/2026 | [`c8d98c5`](https://github.com/macminhtuan131/HMI_Project/commit/c8d98c5df188681c8adb0741a9dd206f421103d8) | Redesign project README and move progress report | Chưa ghi thêm |
 | 03/12/2026 | [`4f00e5f`](https://github.com/macminhtuan131/HMI_Project/commit/4f00e5fc0e024428fbfcdd829ccdc5e0d4f8a069) | Follow the progress report move to README.md | Chưa ghi thêm |
 | 03/12/2026 | [`e88cb1f`](https://github.com/macminhtuan131/HMI_Project/commit/e88cb1f0bda2d78d2e3d5ac1c4e99b524ea9d4cd) | Xóa file README\_TIEN\_DO.md và cập nhật script update\_progress.py để cải thiện định dạng báo cáo tự động từ GitHub. Thêm file SVG mô tả quy trình từ nút Đặt lại đến scene Factory I/O. | Chưa ghi thêm |
 | 03/12/2026 | [`1132218`](https://github.com/macminhtuan131/HMI_Project/commit/1132218b8076e269017230a3277d15a77c4030ca) | Add SVG diagram for height-based classification of boxes | This commit introduces a new SVG file that visually represents the flow of box classification based on height. The diagram illustrates the conveyor system where shorter boxes are directed to the left and taller boxes to the right, along with a transfer point for height detection. |
@@ -86,7 +87,6 @@ Các commit tại lần cập nhật tự động gần nhất.
 | 07/10/2026 | [`1c8c3f7`](https://github.com/macminhtuan131/HMI_Project/commit/1c8c3f70d177834d332e3389013822d5ffe482e3) | Clean up README content | Removed inappropriate text and cleaned up the README. |
 | 07/10/2026 | [`ed9cb5d`](https://github.com/macminhtuan131/HMI_Project/commit/ed9cb5deed55f8835219773946f842be6e6cceb9) | Update README.md | Chưa ghi thêm |
 | 29/09/2026 | [`304e817`](https://github.com/macminhtuan131/HMI_Project/commit/304e81744a6f8f9e0454962cbddc9d4b80932d59) | Update README.md | Chưa ghi thêm |
-| 29/09/2026 | [`eb07dc5`](https://github.com/macminhtuan131/HMI_Project/commit/eb07dc5dbff0d3bafab8da869473ff8f0c2857ac) | Format steps in README.md as bullet points | Chưa ghi thêm |
 <!-- AUTO-PROGRESS:END -->
 
 </details>
