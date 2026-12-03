@@ -1,0 +1,263 @@
+{
+  "plc": "PLC_1 (CPU 1211C DC/DC/DC, S7-PLCSIM V20)",
+  "scan_order_ob1": [
+    "1. MHJ-PLC-Lab-Function-S71200 (đồng bộ I/O Factory I/O <-> PLCSIM)",
+    "2. FC_ResetSystem (xử lý ReqResetSystem, đặt ResetSystemActive)",
+    "3. FC_ModeSelect (chuyển chế độ Auto/Manual khi M_Run=FALSE)",
+    "4. FC_ManualEntry (tính ManualPermit và xử lý lệnh điều khiển bằng tay)",
+    "5. FC_ApplyRecipe (kiểm tra và nạp tham số thời gian [v4: kèm 2 hướng ra])",
+    "6. Logic Auto Start/Stop (R_TRIG tách riêng I_Start và DB_HMI.Cmd_Start -> M_Run)",
+    "7. Logic nhận dạng thùng & M_Loading (S_Pallet, S_High, S_Low -> M_HighBox, M_Loading)",
+    "8. FB_CycleTiming / DB_CycleTiming (TON trễ nạp, TON timeout, xung 500 ms Q_FIO_Reset)",
+    "9. [Proposed_V4] FC_RouteSelect (phân luồng M_GoLeft/M_GoRight và đếm theo loại thùng)",
+    "10. Điều khiển đầu ra Q_ConveyorEntry, Q_Load, Q_Unload, Q_TransferLeft/Right, Q_ConveyorLeft/Right (kết hợp Auto + Manual)",
+    "11. Bộ đếm CTU Count_Left (%MW20) và Count_Right (%MW22), chân R nối ResetSystemActive",
+    "12. Cập nhật DB_HMI.Sts_MachineRunning, DB_HMI.AlarmWord (%X0=NOT I_EStop, %X1=CycleTimedOut)",
+    "13. [Proposed_Fault] FC_FaultMonitor (giám sát kẹt kiện, cảm biến, heartbeat HMI, I_FIO_Running)"
+  ],
+  "blocks": [
+    {
+      "name": "OB1 (Main)",
+      "type": "OB",
+      "status": "Verified",
+      "purpose": "Chương trình vòng quét chính điều phối kết nối Factory I/O, đặt lại hệ thống, chọn chế độ, công thức, logic tự động, đầu ra và cảnh báo.",
+      "inputs": [
+        "S_High..I_FIO_Running",
+        "DB_HMI.*"
+      ],
+      "outputs": [
+        "Q_ConveyorEntry..Q_FIO_Reset",
+        "M_Run..M_GoLeft",
+        "Count_Left",
+        "Count_Right",
+        "DB_HMI.*"
+      ],
+      "inouts": [],
+      "interlocks": [
+        "I_Stop (%I1.2) = TRUE và I_EStop (%I1.3) = TRUE",
+        "I_FIO_Running (%I1.5) = TRUE để cho phép tự động",
+        "NOT DB_HMI.ResetSystemActive chặn khởi động và chạy",
+        "Tách R_TRIG cho I_Start và DB_HMI.Cmd_Start để tránh I_Start luôn TRUE chặn HMI"
+      ],
+      "notes": "Giữ MHJ-PLC-Lab-Function-S71200 ở Network 1 đầu OB1."
+    },
+    {
+      "name": "MHJ-PLC-Lab-Function-S71200",
+      "type": "FC",
+      "status": "Verified",
+      "purpose": "Khối giao tiếp chuẩn của Factory I/O cho S7-1200/PLCSIM, đồng bộ vùng nhớ I/Q giữa PLC mô phỏng và driver Factory I/O.",
+      "inputs": [],
+      "outputs": [],
+      "inouts": [],
+      "interlocks": [
+        "Phải gọi ở đầu OB1 trước khi đọc/ghi I/O."
+      ],
+      "notes": "Khối thư viện sẵn có trong template Factory I/O."
+    },
+    {
+      "name": "FC_ResetSystem",
+      "type": "FC",
+      "status": "Verified",
+      "purpose": "Xử lý yêu cầu đặt lại hệ thống từ HMI (DB_HMI.ReqResetSystem) ở đầu vòng quét.",
+      "inputs": [
+        "DB_HMI.ReqResetSystem",
+        "I_Reset"
+      ],
+      "outputs": [
+        "DB_HMI.ResetSystemActive"
+      ],
+      "inouts": [
+        "DB_HMI.ReqResetSystem",
+        "M_Run",
+        "M_Loading",
+        "M_GoLeft",
+        "M_GoRight"
+      ],
+      "interlocks": [
+        "Khi ResetSystemActive = TRUE: dừng M_Run, xóa các cờ chu trình, đưa Count_Left và Count_Right về 0 qua chân R của CTU.",
+        "Giữ nguyên các tham số công thức và mục tiêu sản lượng."
+      ],
+      "notes": "Kết hợp với FB_CycleTiming để phát xung 500 ms ra Q_FIO_Reset (%Q1.2) trả scene về trạng thái ban đầu."
+    },
+    {
+      "name": "FC_ModeSelect",
+      "type": "FC",
+      "status": "Verified",
+      "purpose": "Xử lý yêu cầu chuyển chế độ Auto (1) / Manual (2) từ HMI.",
+      "inputs": [
+        "DB_HMI.ReqManualMode",
+        "M_Run",
+        "DB_HMI.ResetSystemActive"
+      ],
+      "outputs": [
+        "DB_HMI.Sts_Mode"
+      ],
+      "inouts": [],
+      "interlocks": [
+        "Chỉ cho phép chuyển sang Manual khi M_Run = FALSE.",
+        "Khi ResetSystemActive = TRUE, trả chế độ về Auto (Sts_Mode = 1)."
+      ],
+      "notes": "Thay thế logic MOVE cố định 1 của phiên bản cũ."
+    },
+    {
+      "name": "FC_ManualEntry",
+      "type": "FC",
+      "status": "Verified",
+      "purpose": "Tính điều kiện cho phép chạy tay (ManualPermit) và xử lý các lệnh băng tải (Run/Stop/Jog) cùng cụm nạp/xả/chuyển (giữ nút).",
+      "inputs": [
+        "DB_HMI.Sts_Mode",
+        "I_Stop",
+        "I_EStop",
+        "I_FIO_Running",
+        "DB_HMI.ResetSystemActive",
+        "DB_HMI.Cmd_EntryRun..Cmd_TransferRight"
+      ],
+      "outputs": [
+        "DB_HMI.ManualPermit",
+        "Lệnh đầu ra nhánh Manual cho 7 cơ cấu Q0.0..Q0.6"
+      ],
+      "inouts": [],
+      "interlocks": [
+        "ManualPermit = (Sts_Mode = 2) AND I_Stop AND I_EStop AND I_FIO_Running AND NOT ResetSystemActive.",
+        "Bốn lệnh Load / Unload / TransferLeft / TransferRight loại trừ lẫn nhau (mutual exclusion).",
+        "Khi rời S02_Control, sự kiện Cleared trên HMI gửi dừng băng tải và xóa lệnh giữ."
+      ],
+      "notes": "Chưa có cơ chế giám sát mất kết nối HMI độc lập (đề xuất bổ sung trong FC_FaultMonitor)."
+    },
+    {
+      "name": "FC_ApplyRecipe",
+      "type": "FC",
+      "status": "Verified",
+      "purpose": "Nhận và xóa DB_HMI.ReqRecipeApply, kiểm tra toàn bộ tham số nháp và cập nhật đồng thời vào giá trị đang dùng.",
+      "inputs": [
+        "M_Run",
+        "DB_HMI.Edit_DelayLoad_s",
+        "DB_HMI.Edit_DelayLeft_s",
+        "DB_HMI.Edit_DelayRight_s",
+        "DB_HMI.Edit_CycleTimeout_s",
+        "[Proposed_V4] DB_HMI.Edit_LowRoute",
+        "[Proposed_V4] DB_HMI.Edit_HighRoute"
+      ],
+      "outputs": [
+        "DB_HMI.DelayLoad_Active..CycleTimeout_Active",
+        "DB_HMI.DelayLoad_Active_ms..CycleTimeout_Active_ms",
+        "DB_HMI.RecipeApplyState",
+        "[Proposed_V4] DB_HMI.LowRoute_Active, HighRoute_Active"
+      ],
+      "inouts": [
+        "DB_HMI.ReqRecipeApply"
+      ],
+      "interlocks": [
+        "Từ chối (RecipeApplyState = 2) nếu M_Run = TRUE (v4: mở rộng chặn khi Sts_MachineRunning = TRUE hoặc còn kiện đang xử lý).",
+        "Từ chối (RecipeApplyState = 3) nếu bất kỳ tham số nào ngoài giới hạn (DelayLoad 0..5 s, DelayLeft/Right 0.5..5 s, Timeout 5..60 s; v4: Route thuộc {1, 2}).",
+        "Áp dụng nguyên tử (all-or-nothing): không cập nhật một phần."
+      ],
+      "notes": "Chuyển đổi giá trị Real (giây) sang Time và DInt (ms) để cung cấp cho FB_CycleTiming và HMI."
+    },
+    {
+      "name": "FB_CycleTiming",
+      "type": "FB",
+      "instance_db": "DB_CycleTiming",
+      "status": "Verified",
+      "purpose": "Quản lý timer trễ nạp (TON), timer timeout chu trình nạp/chuyển (TON) và xung 500 ms đặt lại scene Factory I/O.",
+      "inputs": [
+        "M_Run",
+        "M_Loading",
+        "M_GoLeft",
+        "M_GoRight",
+        "Q_TransferLeft",
+        "Q_TransferRight",
+        "DB_HMI.ResetSystemActive",
+        "DB_HMI.DelayLoad_Active",
+        "DB_HMI.CycleTimeout_Active"
+      ],
+      "outputs": [
+        "DB_HMI.LoadDelayDone",
+        "DB_HMI.CycleTimedOut",
+        "Q_FIO_Reset"
+      ],
+      "inouts": [],
+      "interlocks": [
+        "TON trễ nạp chạy khi M_Run AND M_Loading -> xuất LoadDelayDone.",
+        "Nhánh tự động của Q_Load dùng M_Loading AND LoadDelayDone.",
+        "Nhánh tự động của Q_ConveyorEntry dùng M_Run AND NOT (S_Loaded OR M_GoLeft OR M_GoRight) AND (NOT M_Loading OR LoadDelayDone).",
+        "TON timeout giám sát trạng thái bận (M_Loading OR M_GoLeft OR M_GoRight OR Q_TransferLeft OR Q_TransferRight) -> ghi CycleTimedOut vào AlarmWord.%X1 (không chốt, không tự dừng máy)."
+      ],
+      "notes": "Gọi sau logic M_Loading và trước điều khiển Q_Load trong OB1."
+    },
+    {
+      "name": "DB_HMI",
+      "type": "DB",
+      "status": "Verified",
+      "purpose": "Khối dữ liệu trung tâm giao tiếp giữa PLC_1 và HMI_2 (lệnh điều khiển, trạng thái, công thức nháp/đang dùng, mục tiêu và cảnh báo).",
+      "inputs": [],
+      "outputs": [],
+      "inouts": [],
+      "interlocks": [
+        "Toàn bộ lệnh ghi từ HMI phải đi qua DB_HMI, không ghi trực tiếp vào vùng %Q."
+      ],
+      "notes": "Xem chi tiết toàn bộ trường tại 01_PLC_Tags/db_hmi_tags.csv."
+    },
+    {
+      "name": "FC_RouteSelect",
+      "type": "FC",
+      "status": "Proposed_V4",
+      "purpose": "Khối đề xuất cho bản v4: quyết định nhánh ra (M_GoLeft/M_GoRight) dựa trên loại thùng (M_HighBox) và cấu hình đang dùng (LowRoute_Active, HighRoute_Active), đồng thời đếm theo loại thùng.",
+      "inputs": [
+        "M_Run",
+        "S_Loaded",
+        "M_HighBox",
+        "DB_HMI.LowRoute_Active",
+        "DB_HMI.HighRoute_Active",
+        "S_LeftExit",
+        "S_RightExit",
+        "DB_HMI.ResetSystemActive"
+      ],
+      "outputs": [
+        "M_GoLeft",
+        "M_GoRight",
+        "DB_HMI.Count_HighBox_Active",
+        "DB_HMI.Count_LowBox_Active"
+      ],
+      "inouts": [],
+      "interlocks": [
+        "Lưu loại thùng vào hàng đợi (FIFO nhỏ cho mỗi nhánh) khi kiện rời cụm chuyển xích để đếm đúng loại thùng tại S_LeftExit/S_RightExit.",
+        "Cho phép cả 4 tổ hợp hướng ra (Trái/Phải, Phải/Trái, cả hai Trái, cả hai Phải)."
+      ],
+      "notes": "Chưa triển khai trong dự án TIA native; cần bổ sung trước khi nghiệm thu tính năng đảo hướng v4."
+    },
+    {
+      "name": "FC_FaultMonitor",
+      "type": "FC",
+      "status": "Proposed_Fault",
+      "purpose": "Khối đề xuất giám sát lỗi hệ thống: kẹt kiện trên nhánh, bất thường cảm biến (S_High AND NOT S_Low), mất tín hiệu I_FIO_Running và mất heartbeat HMI.",
+      "inputs": [
+        "M_Run",
+        "S_High",
+        "S_Low",
+        "S_LeftEntry",
+        "S_LeftExit",
+        "S_RightEntry",
+        "S_RightExit",
+        "I_EStop",
+        "I_FIO_Running",
+        "DB_HMI.CycleTimedOut",
+        "DB_HMI.HMI_Heartbeat"
+      ],
+      "outputs": [
+        "M_FaultActive",
+        "M_JamFault",
+        "M_SensorFault",
+        "M_CommFault",
+        "DB_HMI.FaultWord",
+        "DB_HMI.PLC_Heartbeat"
+      ],
+      "inouts": [],
+      "interlocks": [
+        "Khi M_CommFault = TRUE (mất heartbeat HMI > 3 s): tự động xóa tất cả lệnh giữ Manual (Cmd_Load..Cmd_TransferRight, Cmd_*Jog) để tránh treo cơ cấu.",
+        "Khi M_SensorFault hoặc M_JamFault: bật bit tương ứng trong FaultWord và phát cảnh báo lên S04_Alarms."
+      ],
+      "notes": "Đề xuất bổ sung nhằm khắc phục giới hạn chưa có heartbeat và giám sát hành trình cuối nhánh."
+    }
+  ]
+}

@@ -1,96 +1,92 @@
-# HMI — Phân loại thùng cao/thấp với WinCC Unified
+# HMI phân loại thùng cao/thấp
 
-**Nhóm 2 · Cập nhật ngày 03/12/2026 · TIA Portal V20**
+Đồ án Nhóm 2 mô phỏng dây chuyền băng tải đưa **thùng thấp sang trái**, **thùng cao sang phải**. PLC S7-1200 điều khiển mô hình Factory I/O. Người vận hành dùng WinCC Unified để chạy, dừng, đặt lại dây chuyền và theo dõi sản lượng.
 
-Dự án mô phỏng băng tải phân loại hàng theo chiều cao, tích hợp PLC S7-1200, Factory I/O và WinCC Unified. Theo logic hiện tại, **thùng cao sang phải**, **thùng thấp sang trái**.
+[Chạy mô phỏng](#chạy-mô-phỏng) · [Màn hình và tiến độ](#màn-hình-và-tiến-độ) · [Tài liệu dự án](#tài-liệu-dự-án)
 
-Giao diện `HMI_2` dùng thiết bị MTP700 Unified Comfort, độ phân giải 800 × 480. Nhóm chạy thử giao diện bằng WinCC Unified PC Runtime trên trình duyệt. `S00_Main` giữ thanh trạng thái, cảnh báo ưu tiên và điều hướng. Sáu trang nội dung mở bên trong `Main_Container` (800 × 312), bắt đầu từ trang Giới thiệu.
+<img src="assets/readme/luong-phan-loai.svg" width="100%" alt="Băng tải đầu vào đưa thùng tới cụm nạp và chuyển hướng. Thùng thấp đi sang trái, thùng cao đi sang phải.">
 
-## Tiến độ
+## Giao diện HMI
 
-| Màn hình | Tình trạng |
-|---|---|
-| `S01_Overview` — Tổng quan | Đã thử Khởi động, Dừng, bộ đếm và Đặt lại. Đặt lại dừng dây chuyền, đưa bộ đếm về 0 và trả scene Factory I/O về trạng thái ban đầu. |
-| `S02_Control` — Điều khiển | Đã chạy thử chuyển Tự động/Bằng tay, điều khiển băng tải và cụm nạp/xả/chuyển. Đang kiểm tra độ trễ khoảng 1 giây ở đèn và ô trạng thái băng tải. |
-| `S03_Trends` — Đồ thị | Có trang và bố cục. Đã hướng dẫn gắn hai bộ đếm vào đồ thị trực tiếp, chưa xác nhận đồ thị chạy trong mô phỏng. |
-| `S04_Alarms` — Cảnh báo | Có trang riêng và vùng cảnh báo ưu tiên dùng chung. Còn hoàn thiện danh sách và thử thao tác xác nhận. |
-| `S05_Settings` — Cài đặt | Dùng lại công thức bốn tham số thời gian và giám sát I/O. Chức năng chọn nhánh ra cho từng loại thùng còn trong kế hoạch. |
-| `S06_About` — Giới thiệu | Trang mở đầu, có thông tin đề tài và thiết bị. Danh sách thành viên sẽ bổ sung sau. |
+<a href="HMI_Unified_ScreenWindow_2026-11-27/Previews/S01_Overview_v4_MINH_HOA.png"><img src="HMI_Unified_ScreenWindow_2026-11-27/Previews/S01_Overview_v4_MINH_HOA.png" width="100%" alt="Bố cục trang Tổng quan với sơ đồ băng tải chữ T, đèn cảm biến, các nút vận hành và bảng sản lượng."></a>
 
-Xem [báo cáo tiến độ](README_TIEN_DO.md) để biết mức xác nhận và công việc còn lại. Phản hồi trong quá trình hướng dẫn chưa thay thế biên bản nghiệm thu toàn bộ hệ thống.
+*Bản minh họa thiết kế v4 của trang Tổng quan. Số liệu trên ảnh dùng để minh họa bố cục.*
 
-## Phần mềm và cấu hình
+[Điều khiển bằng tay](HMI_Unified_ScreenWindow_2026-11-27/Previews/S02_Control_v4_MINH_HOA.png) · [Cảnh báo](HMI_Unified_ScreenWindow_2026-11-27/Previews/S04_Alarms_v4_MINH_HOA.png) · [Cài đặt](HMI_Unified_ScreenWindow_2026-11-27/Previews/S05_Settings_v4_MINH_HOA.png)
 
-- Windows, TIA Portal V20 với STEP 7 và WinCC Unified Engineering phù hợp dự án.
-- S7-PLCSIM V20; `PLC_1 — CPU 1211C DC/DC/DC`.
-- **Factory I/O 2.5.10**: phiên bản người thực hiện đã cài và xác nhận kết nối, vận hành được.
-- WinCC Unified PC Runtime V20 Second Edition để chạy thử HMI trên PC.
-- Giấy phép phù hợp cho các phần mềm trên; kho mã không cung cấp bộ cài hoặc giấy phép.
+## Kiến trúc mô phỏng
 
-Kết nối HMI đang dùng `HMI_Connection_2` tới `PLC_1`; địa chỉ cấu hình PLC `192.168.0.1`, HMI `192.168.0.3`. Máy khác cần đối chiếu cấu hình mạng/mô phỏng thực tế.
+- **Factory I/O** mô phỏng cảm biến và cơ cấu chấp hành, trao đổi tín hiệu I/O với `PLC_1` qua driver **Siemens S7-PLCSIM**.
+- **S7-PLCSIM** chạy logic S7-1200 trên CPU mô phỏng. PLC phân loại theo cảm biến chiều cao và đếm tại cuối nhánh vật lý.
+- **WinCC Unified** đọc trạng thái và gửi lệnh qua `HMI_Connection_2`. Thiết bị cấu hình là `HMI_2` (MTP700 Unified Comfort, 800 × 480). Nhóm chạy thử giao diện bằng PC Runtime qua WebRH.
 
-## Nội dung kho mã
+`S00_Main` giữ thanh trạng thái, cảnh báo ưu tiên và điều hướng. Sáu trang nội dung dùng chung `Main_Container` (800 × 312), mở đầu ở trang **Giới thiệu**.
 
-| Đường dẫn | Nội dung |
-|---|---|
-| `Nhom2_FactoryIO_Template_S7-1200_V20_Version1/` | Dự án TIA native: `.ap20` và dữ liệu đi kèm |
-| `Nhom2_FactoryIO_My Scenes_Version1/` | Scene `Nhom2_IOFactory_Version1.factoryio` |
-| `Nhom2_PLCSIMV20_Version1/` | Dữ liệu PLCSIM đi kèm |
-| [`HMI_Unified_ScreenWindow_2026-11-27/Backgrounds/`](HMI_Unified_ScreenWindow_2026-11-27/Backgrounds/) | Bảy ảnh nền sạch để nhập vào Graphics của TIA |
-| [`HMI_Unified_ScreenWindow_2026-11-27/Docs/`](HMI_Unified_ScreenWindow_2026-11-27/Docs/) | Bố cục, vị trí đối tượng và thay đổi trong bản v4 |
-| `HMI_Unified_ScreenWindow_2026-11-27/Guides/` và `Previews/` | Ảnh hướng dẫn đặt đối tượng và ảnh minh họa bố cục |
-| `docs/` | Ghi chú và lịch sử các giai đoạn trước |
-| `scripts/update_progress.py` | Cập nhật phần lịch sử Git tự động trong báo cáo |
+<details>
+<summary>Xem ảnh mô hình Factory I/O</summary>
 
-Bộ nền v4 thay cho `HMI_ISA101_Redesign`. Khi dựng màn hình, đối chiếu [ghi chú v4](HMI_Unified_ScreenWindow_2026-11-27/Docs/THAY_DOI_V4.md) và [bảng vị trí đối tượng](HMI_Unified_ScreenWindow_2026-11-27/Docs/Vi_tri_doi_tuong.csv) với cấu hình đã lưu trong TIA.
+<img src="assets/readme/factory-io-scene.png" width="192" alt="Mô hình Factory I/O nhìn từ đầu băng tải nạp, với hai nhánh ra trái và phải.">
 
-## Mở và chạy mô phỏng
+*Ảnh thu nhỏ được lưu trong file scene.*
 
-1. Clone toàn bộ kho mã:
+</details>
+
+## Chạy mô phỏng
+
+Trên Windows, chuẩn bị **TIA Portal V20** (STEP 7 và WinCC Unified Engineering), **S7-PLCSIM V20**, **Factory I/O 2.5.10** và **WinCC Unified PC Runtime V20 Second Edition** cùng giấy phép phù hợp. Đây là cấu hình nhóm đã dùng để chạy thử.
+
+1. Clone toàn bộ kho và mở [dự án TIA Portal V20][tia-project]. Giữ nguyên thư mục đi kèm file `.ap20`.
 
    ```powershell
-   git clone https://github.com/duc2605/HMI.git
+   git clone https://github.com/macminhtuan131/HMI_Project.git
    ```
 
-2. Trong TIA Portal V20, mở file sau và giữ nguyên thư mục dự án đi kèm:
+2. Biên dịch `PLC_1` (CPU 1211C DC/DC/DC), nạp vào S7-PLCSIM rồi chuyển CPU sang **RUN**. Giữ khối `MHJ-PLC-Lab-Function-S71200` ở đầu `OB1`.
+3. Mở [scene Factory I/O][factory-scene]. Chọn driver **Siemens S7-PLCSIM** cho S7-1200/PLCSIM V20, bấm **CONNECT**, rồi bấm **▶** và giữ scene ở **Run**. Khởi chạy scene trực tiếp từ Factory I/O.
+4. Biên dịch `HMI_2`, khởi động WinCC Unified PC Runtime và mở địa chỉ WebRH của máy chạy Runtime. Nếu mất kết nối, đối chiếu `HMI_Connection_2` và địa chỉ cấu hình của PLC (`192.168.0.1`) và HMI (`192.168.0.3`) với môi trường mô phỏng.
+5. Từ **Giới thiệu**, mở **Tổng quan** và kiểm tra có dữ liệu PLC. Nếu đang ở chế độ Bằng tay, vào **Điều khiển** để chọn **Tự động**, sau đó về **Tổng quan** và bấm **Khởi động**.
 
-   ```text
-   Nhom2_FactoryIO_Template_S7-1200_V20_Version1/
-     Nhom2_FactoryIO_Template_S7-1200_V20_Version1.ap20
-   ```
+**Kết quả cần thấy.** Thùng đi đúng nhánh và bộ đếm tương ứng tăng sau khi thùng qua cảm biến cuối nhánh. Bấm **Đặt lại** để dừng dây chuyền, đưa bộ đếm về 0 và trả scene về trạng thái ban đầu. Dây chuyền chờ lệnh khởi động mới.
 
-3. Compile `PLC_1`, xử lý lỗi nếu có, mở mô phỏng và nạp vào S7-PLCSIM. Chuyển CPU sang **RUN**. Giữ khối kết nối `MHJ-PLC-Lab-Function-S71200` tại đầu OB1.
-4. Mở scene `Nhom2_FactoryIO_My Scenes_Version1/Nhom2_IOFactory_Version1.factoryio` bằng Factory I/O 2.5.10. Chọn driver **Siemens S7-PLCSIM**, model tương ứng S7-1200/PLCSIM V20, rồi **CONNECT**.
-5. **Bấm ▶ trên Factory I/O và giữ scene ở Run.** Đây là thao tác khởi động mô phỏng đã chọn; HMI chưa tự bật scene.
-6. Compile `HMI_2`, khởi động mô phỏng bằng WinCC Unified PC Runtime và mở địa chỉ WebRH của máy đang chạy Runtime. Mô phỏng dùng cấu hình `HMI_2` sẵn có trong dự án.
-7. Từ trang **GIỚI THIỆU**, chuyển sang **01 TỔNG QUAN**. Kiểm tra HMI có dữ liệu PLC, chọn **TỰ ĐỘNG** ở **02 ĐIỀU KHIỂN** nếu đang ở Bằng tay, rồi dùng **KHỞI ĐỘNG** hoặc **DỪNG** trên Tổng quan. Sau khi **ĐẶT LẠI**, dây chuyền chờ lệnh khởi động mới.
+> Khi kiểm tra điều kiện chạy, `I_Stop (%I1.2)` và `I_EStop (%I1.3)` ở mức TRUE khi mạch bình thường. `I_FIO_Running (%I1.5)` phản ánh trạng thái Run của scene. Giữ nguyên các liên động và kiểm tra kết nối tại nguồn tín hiệu.
 
-`I_Stop (%I1.2)` và `I_EStop (%I1.3)` phải TRUE khi mạch bình thường. `I_FIO_Running (%I1.5)` phản ánh scene đang chạy. Không bỏ liên động hoặc force các đầu vào này để xử lý lỗi kết nối.
+## Màn hình và tiến độ
 
-## Công thức trên S05 Cài đặt
+| Màn hình | Kết quả ghi nhận |
+| --- | --- |
+| **S01 · Tổng quan** | Đã thử Khởi động, Dừng, Đặt lại scene và bộ đếm theo nhánh. |
+| **S02 · Điều khiển** | Đã thử chuyển chế độ, điều khiển ba băng tải và các cơ cấu nạp/xả/chuyển. Cần kiểm tra độ trễ khoảng 1 giây ở đèn và ô trạng thái. |
+| **S03 · Đồ thị** | Có bố cục và hướng dẫn gắn hai bộ đếm. Đồ thị trên Runtime còn chờ xác nhận. |
+| **S04 · Cảnh báo** | Có trang riêng và cảnh báo ưu tiên trên khung chung. Danh sách và thao tác xác nhận còn cần hoàn thiện. |
+| **S05 · Cài đặt** | Dùng lại công thức bốn tham số và giám sát I/O. Cần thử lại công thức trên S05. Đổi hướng ra theo loại thùng thuộc thiết kế v4. |
+| **S06 · Giới thiệu** | Trang mở đầu của Runtime, giới thiệu đề tài và thiết bị. |
 
-| Tham số | Đơn vị | Khởi tạo | Giới hạn đang dùng |
-|---|---|---|---|
-| Trễ nạp thùng | s | 1,0 | 0–5 |
-| Giữ chuyển nhánh trái | s | 2,0 | 0,5–5 |
-| Giữ chuyển nhánh phải | s | 2,0 | 0,5–5 |
-| Timeout chu trình | s | 15,0 | 5–60 |
+Các lượt chạy được ghi nhận trên máy phát triển. Việc kiểm tra trên máy thứ hai và trên PLC/HMI vật lý còn bỏ ngỏ. Xem [báo cáo tiến độ](README_TIEN_DO.md) để tra kết quả từng lượt thử. Workflow GitHub chỉ cập nhật lịch sử commit trong báo cáo.
 
-Khởi tạo là giá trị cấu hình, có thể khác giá trị đang lưu trong Runtime. Các giới hạn trên là lựa chọn cho dự án mô phỏng.
+## Công thức thời gian
 
-1. Dừng dây chuyền, nhập tham số và nhấn Enter xác nhận từng ô; hoặc mở **CÔNG THỨC**, tạo/chọn bản ghi trong `PS_TransferTiming`.
-2. Trong hộp công thức, **Write to PLC** đưa giá trị vào các biến nháp. Đóng hộp rồi bấm **ÁP DỤNG** trên S05 để PLC kiểm tra và đổi tham số đang dùng.
-3. PLC kiểm tra `M_Run = FALSE` và cả bốn tham số hợp lệ. Khi thao tác, dừng cả các cơ cấu đang chạy bằng tay. Kiểm tra giá trị **đang dùng** và trạng thái **ĐANG DÙNG / CHỜ ÁP DỤNG** sau khi bấm.
-4. Công thức tạo trong Runtime cần **Export/Import** riêng khi chuyển máy. Với công thức cũ chỉ có thời gian giữ hai nhánh, bổ sung trễ nạp và timeout trước khi lưu lại.
+| Tham số | Giá trị khởi tạo | Giới hạn |
+| --- | ---: | ---: |
+| Trễ nạp thùng | 1,0 s | 0–5 s |
+| Giữ chuyển trái | 2,0 s | 0,5–5 s |
+| Giữ chuyển phải | 2,0 s | 0,5–5 s |
+| Timeout nạp/chuyển | 15,0 s | 5–60 s |
 
-Bản giao diện đang hoàn thiện bằng tiếng Việt. Một số nhãn hệ thống trong hộp công thức vẫn theo ngôn ngữ của phiên bản WinCC đang cài.
+Dừng dây chuyền và các cơ cấu chạy tay trước khi sửa tham số. Trên **S05 · Cài đặt**, nhập giá trị rồi nhấn **Enter** ở từng ô. Nếu dùng bản ghi đã lưu, mở **Công thức** (`PS_TransferTiming`) và chọn **Write to PLC** để ghi bản nháp. Bấm **Áp dụng** để PLC kiểm tra cả bốn giá trị khi tự động đã dừng, sau đó đối chiếu giá trị **Đang dùng**. Khi chuyển máy, dùng **Export/Import** để chuyển bản ghi công thức đã tạo trong Runtime.
 
-**Timeout hiện chỉ phát cảnh báo cho giai đoạn nạp/chuyển**; chưa tự dừng máy hoặc giám sát toàn bộ đường đi tới cuối nhánh.
+Timeout giám sát giai đoạn nạp/chuyển. Khi quá thời gian, PLC phát cảnh báo và giữ nguyên trạng thái vận hành.
 
-## Lưu và bàn giao
+## Tài liệu dự án
 
-- Lưu dự án bằng TIA trước khi commit. File `.ap20` riêng lẻ không thay thế toàn bộ thư mục dự án.
-- Máy nhận cần compile và tạo lại dữ liệu Runtime/chứng chỉ kết nối khi cần. Không đưa chứng chỉ riêng, file khóa và backup cục bộ vào Git.
-- Nhập ảnh nền vào Graphics của dự án; PNG gốc trong repo phục vụ chỉnh sửa/tái tạo.
-- Chưa xác nhận chạy trên máy thứ hai hoặc PLC/HMI vật lý. Cần kiểm tra lại kết nối, phân quyền và toàn bộ chuỗi vận hành trước bàn giao.
-- Workflow GitHub chỉ cập nhật lịch sử commit trong báo cáo; không tự compile TIA hoặc nghiệm thu chức năng.
+| Tài nguyên | Dùng để |
+| --- | --- |
+| [Dự án TIA Portal][tia-project] | Mở cấu hình PLC/HMI và biên dịch trong TIA Portal V20. |
+| [Scene Factory I/O][factory-scene] · [Dữ liệu S7-PLCSIM](Nhom2_PLCSIMV20_Version1/) | Mở mô hình băng tải và tra cấu hình mô phỏng đi kèm. |
+| [Hướng dẫn dựng HMI][hmi-guide] · [Ảnh nền](HMI_Unified_ScreenWindow_2026-11-27/Backgrounds/) | Tái tạo khung, sáu trang con và điều hướng trong WinCC Unified. |
+| [Thiết kế v4][v4-notes] · [Vị trí đối tượng](HMI_Unified_ScreenWindow_2026-11-27/Docs/Vi_tri_doi_tuong.csv) | Tra bố cục và đặc tả đổi nhánh ra, nhãn động và bộ đếm theo loại thùng. |
+| [Báo cáo tiến độ](README_TIEN_DO.md) | Tra I/O, logic PLC, lỗi đã ghi nhận và các lượt thử còn lại. |
+
+[tia-project]: Nhom2_FactoryIO_Template_S7-1200_V20_Version1/Nhom2_FactoryIO_Template_S7-1200_V20_Version1.ap20
+[factory-scene]: Nhom2_FactoryIO_My%20Scenes_Version1/Nhom2_IOFactory_Version1.factoryio
+[hmi-guide]: HMI_Unified_ScreenWindow_2026-11-27/HUONG_DAN_TIA.md
+[v4-notes]: HMI_Unified_ScreenWindow_2026-11-27/Docs/THAY_DOI_V4.md

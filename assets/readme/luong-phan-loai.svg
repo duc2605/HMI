@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Luồng phân loại thùng theo chiều cao</title>
+  <desc id="desc">Băng tải đưa thùng từ dưới lên cụm nạp và chuyển hướng. Thùng thấp đi sang nhánh trái, thùng cao đi sang nhánh phải.</desc>
+
+  <rect width="1200" height="300" rx="20" fill="#EDF1F3"/>
+  <rect x="1" y="1" width="1198" height="298" rx="19" fill="none" stroke="#CDD7DE" stroke-width="2"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="600" y="57" text-anchor="middle" font-size="36" font-weight="700" fill="#23333D">Luồng phân loại</text>
+
+    <g fill="none" stroke="#77909F" stroke-linecap="round">
+      <path d="M355 135H845" stroke-width="4"/>
+      <path d="M600 184V223" stroke-width="4"/>
+    </g>
+
+    <g id="left-conveyor">
+      <rect x="54" y="90" width="330" height="90" rx="12" fill="#FFFFFF" stroke="#B7C7CF" stroke-width="2"/>
+      <path d="M119 135H91m0 0 11-11m-11 11 11 11" fill="none" stroke="#245A77"
+            stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="143" y="128" font-size="35" font-weight="700" fill="#23333D">Thùng thấp</text>
+      <text x="144" y="157" font-size="25" fill="#435A69">Nhánh trái</text>
+    </g>
+
+    <g id="transfer">
+      <rect x="455" y="86" width="290" height="98" rx="12" fill="#245A77"/>
+      <text x="600" y="129" text-anchor="middle" font-size="35" font-weight="700" fill="#FFFFFF">Nạp / chuyển</text>
+      <text x="600" y="157" text-anchor="middle" font-size="25" fill="#E1EDF2">Cảm biến cao/thấp</text>
+    </g>
+
+    <g id="right-conveyor">
+      <rect x="816" y="90" width="330" height="90" rx="12" fill="#FFFFFF" stroke="#B7C7CF" stroke-width="2"/>
+      <text x="870" y="128" font-size="35" font-weight="700" fill="#23333D">Thùng cao</text>
+      <text x="871" y="157" font-size="25" fill="#435A69">Nhánh phải</text>
+      <path d="M1081 135H1109m0 0-11-11m11 11-11 11" fill="none" stroke="#245A77"
+            stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g id="infeed">
+      <rect x="455" y="222" width="290" height="50" rx="12" fill="#D9E4E9"/>
+      <path d="M492 255V239m0 0-7 7m7-7 7 7" fill="none" stroke="#245A77"
+            stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="514" y="255" font-size="25" font-weight="600" fill="#23333D">Băng tải đầu vào</text>
+      <path d="M593 205l7-7 7 7" fill="none" stroke="#77909F"
+            stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
