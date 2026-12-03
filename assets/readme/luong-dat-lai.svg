@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="296" viewBox="0 0 1200 296"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Từ nút Đặt lại đến scene Factory I/O</title>
+  <desc id="desc">HMI gửi yêu cầu. PLC dừng dây chuyền, đưa hai bộ đếm về 0 và phát xung 500 ms để trả scene Factory I/O về trạng thái ban đầu.</desc>
+
+  <rect width="1200" height="296" rx="24" fill="#EEF2F1"/>
+  <rect x="1" y="1" width="1198" height="294" rx="23" fill="none" stroke="#C9D5D2" stroke-width="2"/>
+
+  <g fill="none" stroke="#456663" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M338 120H463m-12-12 12 12-12 12"/>
+    <path d="M737 120h30v-24h48v24h47m-12-12 12 12-12 12"/>
+  </g>
+
+  <g id="hmi" transform="translate(200 120)" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="76" fill="#D5E6E3"/>
+    <rect x="-67" y="-44" width="134" height="81" rx="10" fill="#FBFCFA" stroke="#214642" stroke-width="5"/>
+    <path d="M-22 50H22m-22-13v13" fill="none" stroke="#214642" stroke-width="5"/>
+    <circle cy="-4" r="22" fill="#F1DBC4"/>
+    <path d="M10-11a13 13 0 1 0 2 12M10-20v10H0" fill="none" stroke="#85471E" stroke-width="4"/>
+  </g>
+
+  <g id="plc" transform="translate(600 120)" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="76" fill="#D5E6E3"/>
+    <rect x="-68" y="-48" width="136" height="96" rx="10" fill="#FBFCFA" stroke="#214642" stroke-width="5"/>
+    <path d="M-67-27H67M-67 28H67" stroke="#214642" stroke-width="4"/>
+    <circle cx="-49" cy="-37" r="3.5" fill="#2C7063"/>
+    <circle cx="-35" cy="-37" r="3.5" fill="#2C7063"/>
+    <rect x="-43" y="-16" width="86" height="33" rx="5" fill="#214642"/>
+    <g fill="none" stroke="#D5E6E3" stroke-width="3">
+      <rect x="-21" y="-10" width="14" height="21" rx="4"/>
+      <rect x="7" y="-10" width="14" height="21" rx="4"/>
+    </g>
+    <path d="M-45 38h10m10 0h10m10 0H5m10 0h10m10 0h10" stroke="#456663" stroke-width="3"/>
+  </g>
+
+  <g id="factory-io" transform="translate(1000 120)" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="76" fill="#D5E6E3"/>
+    <path d="M-18 58V4h36v54Z" fill="#FBFCFA" stroke="#214642" stroke-width="4"/>
+    <path d="M-9 46H9M-9 36H9M-9 26H9" stroke="#456663" stroke-width="3"/>
+    <rect x="-73" y="-19" width="146" height="37" rx="7" fill="#FBFCFA" stroke="#214642" stroke-width="4"/>
+    <path d="M-59-10V9m12-19V9m12-19V9m70-19V9m12-19V9m12-19V9" stroke="#456663" stroke-width="3"/>
+    <rect x="-22" y="-23" width="44" height="45" rx="6" fill="#F1DBC4" stroke="#85471E" stroke-width="4"/>
+    <path d="M18-40a22 22 0 0 0-35 0m0-10v10h10" fill="none" stroke="#85471E" stroke-width="4"/>
+  </g>
+
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+     text-anchor="middle" font-weight="700" fill="#203A37">
+    <text x="800" y="78" font-size="28" fill="#85471E">500 ms</text>
+    <g font-size="37">
+      <text x="200" y="252">Bấm Đặt lại</text>
+      <text x="600" y="252">Bộ đếm về 0</text>
+      <text x="1000" y="252">Scene về ban đầu</text>
+    </g>
+  </g>
+</svg>
