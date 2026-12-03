@@ -1,0 +1,106 @@
+﻿ID,Screen,Object,Type,Left,Top,Width,Height,CenterX,CenterY,Radius,HMI_Tag,Action,Note
+01,S00_Main,TXT_CurrentUser,Giữ loại đang dùng,400,9,198,32,,,,@UserName,Giữ lại,Chép từ trang hiện có; giữ script đọc người dùng.
+02,S00_Main,BTN_Login,Button,610,9,86,32,,,,,Giữ lại,ShowLoginDialog hiện có.
+03,S00_Main,BTN_Logout,Button,702,9,86,32,,,,,Giữ lại,LogOff hiện có.
+04,S00_Main,IO_Comm,Giữ loại đang dùng,54,57,128,24,,,,giữ script chất lượng tag,Giữ lại,
+05,S00_Main,IO_Machine,Giữ loại đang dùng,236,57,132,24,,,,giữ script trạng thái máy,Giữ lại,
+06,S00_Main,IO_Mode,Giữ loại đang dùng,440,57,122,24,,,,HMI_Mode,Giữ lại,
+07,S00_Main,TXT_AlarmSummary,Giữ loại đang dùng,646,57,142,24,,,,HMI_AlarmWord,Giữ lại,
+08,S00_Main,Main_Container,Screen window,0,88,800,312,,,,,Thêm mới,Screen = S06_About. Screen window path = ~/Main_Container.
+09,S00_Main,PriorityStatus,Giữ loại đang dùng,92,409,556,22,,,,HMI_AlarmWord,Giữ lại,Chép dòng ưu tiên và script/text list hiện có.
+10,S00_Main,BTN_Alarms,Button,660,405,128,32,,,,,Giữ lại,"SetTagValue HMI_Page=4; cuối cùng ChangeScreen S04_Alarms, ~/Main_Container."
+11,S00_Main,NAV_1,Button,12,444,122,32,,,,HMI_Page,Chép/sửa nút cũ,"Chữ: TỔNG QUAN. SetTagValue HMI_Page=1; ChangeScreen S01_Overview, ~/Main_Container đứng cuối."
+12,S00_Main,NAV_2,Button,142,444,122,32,,,,HMI_Page,Chép/sửa nút cũ,"Chữ: ĐIỀU KHIỂN. SetTagValue HMI_Page=2; ChangeScreen S02_Control, ~/Main_Container đứng cuối."
+13,S00_Main,NAV_3,Button,272,444,122,32,,,,HMI_Page,Chép/sửa nút cũ,"Chữ: ĐỒ THỊ. SetTagValue HMI_Page=3; ChangeScreen S03_Trends, ~/Main_Container đứng cuối."
+14,S00_Main,NAV_4,Button,402,444,122,32,,,,HMI_Page,Chép/sửa nút cũ,"Chữ: CẢNH BÁO. SetTagValue HMI_Page=4; ChangeScreen S04_Alarms, ~/Main_Container đứng cuối."
+15,S00_Main,NAV_5,Button,532,444,122,32,,,,HMI_Page,Thêm mới,"Chữ: CÀI ĐẶT. SetTagValue HMI_Page=5; ChangeScreen S05_Settings, ~/Main_Container đứng cuối."
+16,S00_Main,NAV_6,Button,662,444,122,32,,,,HMI_Page,Thêm mới,"Chữ: GIỚI THIỆU. SetTagValue HMI_Page=6; ChangeScreen S06_About, ~/Main_Container đứng cuối."
+01,S01_Overview,TXT_BranchLeftProduct,Text box,36,40,174,18,,,,HMI_LowRoute_Active; HMI_HighRoute_Active,Thêm mới,"Nhãn loại thùng nhận ở nhánh trái, đọc cấu hình ĐANG DÙNG. Không dùng bản nháp. Có thể nhận thấp, cao, cả hai hoặc không nhận."
+02,S01_Overview,TXT_BranchRightProduct,Text box,330,40,174,18,,,,HMI_LowRoute_Active; HMI_HighRoute_Active,Thêm mới,"Nhãn loại thùng nhận ở nhánh phải, đọc cấu hình ĐANG DÙNG. Không dùng bản nháp. Có thể nhận thấp, cao, cả hai hoặc không nhận."
+03,S01_Overview,LED_High,Circle,,,,,38,195,7,HMI_DI_High,Giữ lại,Giữ quy ước màu của cảm biến.
+04,S01_Overview,LED_Low,Circle,,,,,135,195,7,HMI_DI_Low,Giữ lại,Giữ quy ước màu của cảm biến.
+05,S01_Overview,LED_Entry,Circle,,,,,235,195,7,HMI_Q_Entry,Giữ lại,"Lệnh băng tải đầu vào, không phải cảm biến nạp."
+06,S01_Overview,LED_Left,Circle,,,,,340,195,7,HMI_DI_LeftEntry,Giữ lại,Giữ tín hiệu cảm biến nhánh TRÁI; loại thùng hiển thị theo công thức đang dùng.
+07,S01_Overview,LED_Right,Circle,,,,,443,195,7,HMI_DI_RightEntry,Giữ lại,Giữ tín hiệu cảm biến nhánh PHẢI; loại thùng hiển thị theo công thức đang dùng.
+08,S01_Overview,TXT_LEDLeftProduct,Text box,354,187,76,18,,,,HMI_LowRoute_Active; HMI_HighRoute_Active,Thêm mới,Tên loại thùng theo hướng ra đang dùng; cùng quy tắc với nhãn nhánh trên sơ đồ.
+09,S01_Overview,TXT_LEDRightProduct,Text box,457,187,63,18,,,,HMI_LowRoute_Active; HMI_HighRoute_Active,Thêm mới,Tên loại thùng theo hướng ra đang dùng; cùng quy tắc với nhãn nhánh trên sơ đồ.
+10,S01_Overview,BTN_Start,Button,26,263,90,32,,,,HMI_Start,Giữ lại,Giữ Press=1 / Release=0 và điều kiện cho phép đang có.
+11,S01_Overview,BTN_Stop,Button,124,263,90,32,,,,HMI_Stop,Giữ lại,Giữ sự kiện dừng hiện có.
+12,S01_Overview,BTN_ResetSystem,Button,222,263,90,32,,,,,Thêm mới,Chữ RESET. Chưa có xác nhận logic reset toàn hệ thống; không gán nhầm chỉ Cmd_ResetCount.
+13,S01_Overview,IO_Permissive,Giữ loại đang dùng,320,265,198,28,,,,,Giữ lại,Giữ script/text list. Cho phép xuống dòng nếu nội dung dài.
+14,S01_Overview,IO_CountHigh,Giữ loại đang dùng,620,71,68,28,,,,HMI_Count_High,Giữ lại,Khi đảo hướng phải đếm theo LOẠI THÙNG. Không tiếp tục mặc định Count_Right luôn là thùng cao / Count_Left luôn là thùng thấp.
+15,S01_Overview,IO_TargetHigh,Giữ loại đang dùng,706,71,68,28,,,,HMI_Target_High,Giữ lại,
+16,S01_Overview,IO_CountLow,Giữ loại đang dùng,620,116,68,28,,,,HMI_Count_Low,Giữ lại,Khi đảo hướng phải đếm theo LOẠI THÙNG. Không tiếp tục mặc định Count_Right luôn là thùng cao / Count_Left luôn là thùng thấp.
+17,S01_Overview,IO_TargetLow,Giữ loại đang dùng,706,116,68,28,,,,HMI_Target_Low,Giữ lại,
+18,S01_Overview,IO_CountTotal,Giữ loại đang dùng,620,161,68,28,,,,giữ script tính tổng hiện có,Giữ lại,Khi đảo hướng phải đếm theo LOẠI THÙNG. Không tiếp tục mặc định Count_Right luôn là thùng cao / Count_Left luôn là thùng thấp.
+19,S01_Overview,IO_TargetTotal,Giữ loại đang dùng,706,161,68,28,,,,giữ script tính tổng mục tiêu hiện có,Giữ lại,
+20,S01_Overview,Completion,Giữ loại đang dùng,556,249,218,20,,,,,Giữ lại,Giữ script tính tỷ lệ; mục tiêu 0 phải có thông báo phù hợp.
+21,S01_Overview,BAR_Completion,Bar,556,272,218,8,,,,,Bổ sung,"Thanh tỷ lệ so với mục tiêu: 0..100%. Dùng lại phép tính tỷ lệ, mục tiêu 0 xử lý riêng; màu bình thường trung tính."
+01,S02_Control,BTN_ModeAuto,Button,210,10,120,40,,,,HMI_ReqManualMode,Giữ nếu đã tạo / bổ sung nếu thiếu,Chữ TỰ ĐỘNG; Click SetTagValue=0; chỉ đổi khi đủ điều kiện PLC.
+02,S02_Control,BTN_ModeManual,Button,342,10,120,40,,,,HMI_ReqManualMode,Giữ nếu đã tạo / bổ sung nếu thiếu,Chữ BẰNG TAY; Click SetTagValue=1; chỉ đổi khi đủ điều kiện PLC.
+03,S02_Control,TXT_ManualPermit,Text box,480,18,292,24,,,,,Bổ sung,Thông báo ngắn đủ điều kiện / đang tự động / bị khóa. Không dùng màu làm thông tin duy nhất.
+04,S02_Control,BTN_EntryRun,Button,26,84,106,40,,,,HMI_CmdEntryRun,Giữ nếu đã tạo / bổ sung nếu thiếu,"Chữ CHẠY; giữ logic PLC và sự kiện đã kiểm thử, không ghi Q trực tiếp."
+05,S02_Control,BTN_EntryStop,Button,150,84,106,40,,,,HMI_CmdEntryStop,Giữ nếu đã tạo / bổ sung nếu thiếu,"Chữ DỪNG; giữ logic PLC và sự kiện đã kiểm thử, không ghi Q trực tiếp."
+06,S02_Control,BTN_EntryJog,Button,274,84,106,40,,,,HMI_CmdEntryJog,Giữ nếu đã tạo / bổ sung nếu thiếu,"Chữ JOG (GIỮ); giữ logic PLC và sự kiện đã kiểm thử, không ghi Q trực tiếp."
+07,S02_Control,LED_EntryOutput,Circle,,,,,180,152,7,HMI_Q_Entry,Giữ lại,"Chỉ báo lệnh đầu ra, không phải phản hồi motor."
+08,S02_Control,IO_EntryState,Giữ loại đang dùng,208,140,172,24,,,,,Giữ lại,Giữ đối tượng trạng thái nếu đã có; không đặt chữ chạy/dừng cố định.
+09,S02_Control,BTN_LeftRun,Button,26,216,106,40,,,,HMI_CmdLeftRun,Giữ nếu đã tạo / bổ sung nếu thiếu,"Chữ CHẠY; giữ logic PLC và sự kiện đã kiểm thử, không ghi Q trực tiếp."
+10,S02_Control,BTN_LeftStop,Button,150,216,106,40,,,,HMI_CmdLeftStop,Giữ nếu đã tạo / bổ sung nếu thiếu,"Chữ DỪNG; giữ logic PLC và sự kiện đã kiểm thử, không ghi Q trực tiếp."
+11,S02_Control,BTN_LeftJog,Button,274,216,106,40,,,,HMI_CmdLeftJog,Giữ nếu đã tạo / bổ sung nếu thiếu,"Chữ JOG (GIỮ); giữ logic PLC và sự kiện đã kiểm thử, không ghi Q trực tiếp."
+12,S02_Control,LED_LeftOutput,Circle,,,,,180,284,7,HMI_Q_Left,Giữ lại,"Chỉ báo lệnh đầu ra, không phải phản hồi motor."
+13,S02_Control,IO_LeftState,Giữ loại đang dùng,208,272,172,24,,,,,Giữ lại,Giữ đối tượng trạng thái nếu đã có; không đặt chữ chạy/dừng cố định.
+14,S02_Control,BTN_RightRun,Button,420,216,106,40,,,,HMI_CmdRightRun,Giữ nếu đã tạo / bổ sung nếu thiếu,"Chữ CHẠY; giữ logic PLC và sự kiện đã kiểm thử, không ghi Q trực tiếp."
+15,S02_Control,BTN_RightStop,Button,544,216,106,40,,,,HMI_CmdRightStop,Giữ nếu đã tạo / bổ sung nếu thiếu,"Chữ DỪNG; giữ logic PLC và sự kiện đã kiểm thử, không ghi Q trực tiếp."
+16,S02_Control,BTN_RightJog,Button,668,216,106,40,,,,HMI_CmdRightJog,Giữ nếu đã tạo / bổ sung nếu thiếu,"Chữ JOG (GIỮ); giữ logic PLC và sự kiện đã kiểm thử, không ghi Q trực tiếp."
+17,S02_Control,LED_RightOutput,Circle,,,,,574,284,7,HMI_Q_Right,Giữ lại,"Chỉ báo lệnh đầu ra, không phải phản hồi motor."
+18,S02_Control,IO_RightState,Giữ loại đang dùng,602,272,172,24,,,,,Giữ lại,Giữ đối tượng trạng thái nếu đã có; không đặt chữ chạy/dừng cố định.
+19,S02_Control,BTN_ManualLoad,Button,420,82,172,40,,,,HMI_CmdLoad,Giữ nếu đã tạo / bổ sung nếu thiếu,Chữ NẠP (GIỮ); chỉ cho phép khi Manual và đủ liên động.
+20,S02_Control,BTN_ManualUnload,Button,600,82,172,40,,,,HMI_CmdUnload,Giữ nếu đã tạo / bổ sung nếu thiếu,Chữ XẢ (GIỮ); chỉ cho phép khi Manual và đủ liên động.
+21,S02_Control,BTN_ManualTransferLeft,Button,420,130,172,40,,,,HMI_CmdTransferLeft,Giữ nếu đã tạo / bổ sung nếu thiếu,Chữ CHUYỂN TRÁI (GIỮ); chỉ cho phép khi Manual và đủ liên động.
+22,S02_Control,BTN_ManualTransferRight,Button,600,130,172,40,,,,HMI_CmdTransferRight,Giữ nếu đã tạo / bổ sung nếu thiếu,Chữ CHUYỂN PHẢI (GIỮ); chỉ cho phép khi Manual và đủ liên động.
+01,S03_Trends,Trend_Production,Trend control,24,44,752,194,,,,HMI_Count_High; HMI_Count_Low,Thêm mới,Dùng Trend control thật. Thu thập/logging là phần cần cấu hình thêm; nền không có đường dữ liệu giả.
+02,S03_Trends,IO_TrendsHigh,Giữ loại đang dùng,24,282,240,24,,,,HMI_Count_High,Chép đối tượng thống kê đang có,
+03,S03_Trends,IO_TrendsLow,Giữ loại đang dùng,280,282,240,24,,,,HMI_Count_Low,Chép đối tượng thống kê đang có,
+04,S03_Trends,IO_TrendsTotal,Giữ loại đang dùng,536,282,240,24,,,,giữ script cộng bộ đếm,Chép đối tượng thống kê đang có,
+01,S04_Alarms,AV_Main,Alarm control,24,44,752,200,,,,"HMI_AlarmWord: bit 0, bit 1",Giữ nếu đã có / cấu hình nếu thiếu,"Chữ dễ đọc, cột Thời gian/Nội dung/Trạng thái; chọn nguyên dòng. Không chỉ dựa vào màu. Dùng bộ lọc/chế độ xem của control."
+02,S04_Alarms,BTN_ActiveAlarms,Button,24,266,160,40,,,,,Bổ sung nếu chưa có,Chữ ĐANG TÁC ĐỘNG; liên kết bộ lọc hiện có của Alarm control.
+03,S04_Alarms,BTN_AlarmHistory,Button,200,266,160,40,,,,,Bổ sung nếu chưa có,Chữ LỊCH SỬ; chỉ hoạt động khi đã cấu hình nguồn lịch sử.
+04,S04_Alarms,BTN_Ack,Button,584,266,192,40,,,,,Giữ nếu đã có,ACK cảnh báo được chọn nếu loại cảnh báo yêu cầu; không xóa điều kiện PLC.
+01,S05_Settings,BTN_RecipeSelect,Button,20,40,100,32,,,,,Giữ lại,"Giữ OpenScreenInPopup, POP_RecipeTiming và tên popup hiện có."
+02,S05_Settings,TXT_RecipeActive,Text box,124,40,204,32,,,,,Giữ lại,Bổ sung đọc HƯỚNG RA đang dùng cùng bốn thời gian. Không hiển thị bản nháp như giá trị đã áp dụng.
+03,S05_Settings,IN_DelayLoad,IO field,228,80,68,24,,,,HMI_Edit_DelayLoad,Giữ lại,"Giữ Input/output, {F1}, giới hạn và liên kết tag hiện tại."
+04,S05_Settings,IN_DelayLeft,IO field,228,110,68,24,,,,HMI_Edit_DelayLeft,Giữ lại,"Giữ Input/output, {F1}, giới hạn và liên kết tag hiện tại."
+05,S05_Settings,IN_DelayRight,IO field,228,140,68,24,,,,HMI_Edit_DelayRight,Giữ lại,"Giữ Input/output, {F1}, giới hạn và liên kết tag hiện tại."
+06,S05_Settings,IN_CycleTimeout,IO field,228,170,68,24,,,,HMI_Edit_CycleTimeout,Giữ lại,"Giữ Input/output, {F1}, giới hạn và liên kết tag hiện tại."
+07,S05_Settings,IN_LowRoute,Symbolic IO field,204,210,124,24,,,,HMI_Edit_LowRoute,Đề xuất mới - cần bổ sung PLC,"Miscellaneous Mode Input/output; TL_Route: 1=NHÁNH TRÁI, 2=NHÁNH PHẢI. Chọn độc lập cho từng loại thùng. Thêm vào Parameter set đang dùng."
+08,S05_Settings,IN_HighRoute,Symbolic IO field,204,238,124,24,,,,HMI_Edit_HighRoute,Đề xuất mới - cần bổ sung PLC,"Miscellaneous Mode Input/output; TL_Route: 1=NHÁNH TRÁI, 2=NHÁNH PHẢI. Chọn độc lập cho từng loại thùng. Thêm vào Parameter set đang dùng."
+09,S05_Settings,BTN_Targets,Button,620,280,154,24,,,,,Thêm sau nếu cần,"Mở nhóm/popup mục tiêu, tái sử dụng các ô mục tiêu của S04 cũ; không thêm vào nền."
+10,S05_Settings,TXT_RecipeApplyState,Text box,24,268,146,32,,,,,Giữ lại,Mở rộng so sánh bốn thời gian VÀ hai hướng ra với giá trị đang dùng.
+11,S05_Settings,BTN_RecipeApply,Button,184,268,146,32,,,,HMI_ReqRecipeApply,Giữ lại,"Giữ Click SetTagValue=1; PLC cần kiểm tra, áp dụng đồng thời 4 thời gian+2 hướng ra khi đã dừng và không còn xử lý kiện."
+12,S05_Settings,LED_DIStart,Circle,,,,,377,79,7,HMI_DI_Start,Giữ lại,
+13,S05_Settings,LED_DIStop,Circle,,,,,377,108,7,HMI_DI_Stop,Giữ lại,
+14,S05_Settings,LED_DIHigh,Circle,,,,,377,137,7,HMI_DI_High,Giữ lại,
+15,S05_Settings,LED_DILow,Circle,,,,,377,166,7,HMI_DI_Low,Giữ lại,
+16,S05_Settings,LED_DIPallet,Circle,,,,,377,195,7,HMI_DI_Pallet,Giữ lại,
+17,S05_Settings,LED_DILoaded,Circle,,,,,377,224,7,HMI_DI_Loaded,Giữ lại,
+18,S05_Settings,LED_DIEStop,Circle,,,,,377,253,7,HMI_DI_EStop,Giữ lại,
+19,S05_Settings,LED_QEntry,Circle,,,,,589,79,7,HMI_Q_Entry,Giữ lại,
+20,S05_Settings,LED_QLoad,Circle,,,,,589,108,7,HMI_Q_Load,Giữ lại,
+21,S05_Settings,LED_QUnload,Circle,,,,,589,137,7,HMI_Q_Unload,Giữ lại,
+22,S05_Settings,LED_QTransferLeft,Circle,,,,,589,166,7,HMI_Q_TransferLeft,Giữ lại,
+23,S05_Settings,LED_QTransferRight,Circle,,,,,589,195,7,HMI_Q_TransferRight,Giữ lại,
+24,S05_Settings,LED_QLeft,Circle,,,,,589,224,7,HMI_Q_Left,Giữ lại,
+25,S05_Settings,LED_QRight,Circle,,,,,589,253,7,HMI_Q_Right,Giữ lại,
+01,S06_About,TXT_Member1_Name,Text box,294,80,154,24,,,,,Điền sau,Để trống; người dùng tự nhập. Có thể thêm/bớt hàng theo số thành viên.
+02,S06_About,TXT_Member1_StudentID,Text box,460,80,96,24,,,,,Điền sau,Để trống; người dùng tự nhập. Có thể thêm/bớt hàng theo số thành viên.
+03,S06_About,TXT_Member1_Role,Text box,570,80,194,24,,,,,Điền sau,Để trống; người dùng tự nhập. Có thể thêm/bớt hàng theo số thành viên.
+04,S06_About,TXT_Member2_Name,Text box,294,120,154,24,,,,,Điền sau,Để trống; người dùng tự nhập. Có thể thêm/bớt hàng theo số thành viên.
+05,S06_About,TXT_Member2_StudentID,Text box,460,120,96,24,,,,,Điền sau,Để trống; người dùng tự nhập. Có thể thêm/bớt hàng theo số thành viên.
+06,S06_About,TXT_Member2_Role,Text box,570,120,194,24,,,,,Điền sau,Để trống; người dùng tự nhập. Có thể thêm/bớt hàng theo số thành viên.
+07,S06_About,TXT_Member3_Name,Text box,294,160,154,24,,,,,Điền sau,Để trống; người dùng tự nhập. Có thể thêm/bớt hàng theo số thành viên.
+08,S06_About,TXT_Member3_StudentID,Text box,460,160,96,24,,,,,Điền sau,Để trống; người dùng tự nhập. Có thể thêm/bớt hàng theo số thành viên.
+09,S06_About,TXT_Member3_Role,Text box,570,160,194,24,,,,,Điền sau,Để trống; người dùng tự nhập. Có thể thêm/bớt hàng theo số thành viên.
+10,S06_About,TXT_Member4_Name,Text box,294,200,154,24,,,,,Điền sau,Để trống; người dùng tự nhập. Có thể thêm/bớt hàng theo số thành viên.
+11,S06_About,TXT_Member4_StudentID,Text box,460,200,96,24,,,,,Điền sau,Để trống; người dùng tự nhập. Có thể thêm/bớt hàng theo số thành viên.
+12,S06_About,TXT_Member4_Role,Text box,570,200,194,24,,,,,Điền sau,Để trống; người dùng tự nhập. Có thể thêm/bớt hàng theo số thành viên.
+13,S06_About,BTN_EnterOverview,Button,612,266,160,32,,,,,Thêm mới,"Chữ VÀO TỔNG QUAN. SetTagValue HMI_Page=1; ChangeScreen S01_Overview, ~/Main_Container đứng cuối."
