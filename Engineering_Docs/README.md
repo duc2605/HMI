@@ -24,7 +24,7 @@ Luồng kết nối mô phỏng: **Factory I/O 2.5.10 <-> Siemens S7-PLCSIM V20 
 
 ## 3. Tóm tắt tiến độ hiện tại
 
-Theo [báo cáo tiến độ ngày 03/12/2026](../README.md):
+Theo [báo cáo tiến độ ngày 03/12/2026](../README_TIEN_DO.md):
 
 - **Đã thử nghiệm vận hành:** Khung `S00_Main` nạp 6 trang con vào `Main_Container`; `S01_Overview` (Khởi động, Dừng, Đếm, Đặt lại dây chuyền và trả scene Factory I/O); `S02_Control` (chuyển Tự động/Bằng tay, điều khiển 3 băng tải và 4 cơ cấu giữ); công thức 4 tham số thời gian (`DelayLoad`, `DelayLeft`, `DelayRight`, `CycleTimeout`) và giám sát 7 DI / 7 DQ trên `S05_Settings`.
 - **Đang tiếp tục hoàn thiện và kiểm tra:** Xác định nguyên nhân độ trễ hiển thị khoảng 1 giây ở đèn và ô trạng thái băng tải trên `S02_Control`; xác nhận đồ thị chạy thực tế trên `S03_Trends`; hoàn thiện danh sách và thử nghiệm xác nhận cảnh báo trên `S04_Alarms`; bổ sung danh sách thành viên trên `S06_About`; triển khai logic PLC cho tính năng đảo hướng và đếm theo loại thùng bản v4.
@@ -52,6 +52,6 @@ Mọi bảng tra cứu, file CSV và phân tích kỹ thuật trong thư mục `
 
 ## 6. Tài liệu nguồn đối chiếu trong kho mã
 
-- [`README.md`](../README.md): Báo cáo tiến độ, mức xác nhận và danh sách công việc còn lại.
+- [`README_TIEN_DO.md`](../README_TIEN_DO.md): Báo cáo tiến độ, mức xác nhận và danh sách công việc còn lại.
 - [`THAY_DOI_V4.md`](../HMI_Unified_ScreenWindow_2026-11-27/Docs/THAY_DOI_V4.md): Đặc tả thiết kế bản v4 về loại thùng, hướng ra và bố cục HMI.
 - [`HUONG_DAN_TIA.md`](../HMI_Unified_ScreenWindow_2026-11-27/HUONG_DAN_TIA.md): Hướng dẫn cấu trúc 7 màn hình, `Screen window` và điều hướng `Main_Container`.

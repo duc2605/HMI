@@ -12,7 +12,7 @@ Tài liệu này mô tả hệ thống biến PLC (`PLC_1`, CPU 1211C DC/DC/DC, 
 
 | Trạng thái | Ý nghĩa |
 |---|---|
-| `Verified` | Đã đối chiếu trực tiếp từ `Instance_1_Tags.JSON`, [báo cáo tiến độ](../../README.md) hoặc chương trình đang chạy thử. |
+| `Verified` | Đã đối chiếu trực tiếp từ `Instance_1_Tags.JSON`, [báo cáo tiến độ](../../README_TIEN_DO.md) hoặc chương trình đang chạy thử. |
 | `Observed_Scene` | Quan sát trực tiếp trong file scene `Nhom2_IOFactory_Version1.factoryio` nhưng chưa khai báo trong `Instance_1_Tags.JSON`. |
 | `Proposed_V4` | Đề xuất mở rộng cho bản v4 (chọn nhánh ra độc lập và đếm theo loại thùng). |
 | `Proposed_Fault` | Đề xuất mở rộng phục vụ giám sát lỗi cảm biến, kẹt kiện và mất kết nối HMI. |
