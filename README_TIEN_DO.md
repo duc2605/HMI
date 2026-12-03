@@ -1,14 +1,14 @@
 # Báo cáo tiến độ dự án HMI băng tải phân loại
 
 **Nhóm thực hiện:** Nhóm 2
-**Cập nhật thủ công:** 19/11/2026, múi giờ Asia/Saigon
+**Cập nhật thủ công:** 03/12/2026, múi giờ Asia/Saigon
 **Kho mã:** [duc2605/HMI](https://github.com/duc2605/HMI)
 
 ## 1. Phạm vi và mức xác nhận
 
 Dự án hiện dùng **WinCC Unified**, không camera, mô phỏng PLC S7-1200 và scene Factory I/O hai nhánh phân loại thùng cao/thấp. Quy trình Comfort/Advanced, video và launcher trong báo cáo tháng 10 là lịch sử, không còn là hướng triển khai hiện tại.
 
-Báo cáo tổng hợp ảnh Runtime/PLC trong quá trình hướng dẫn và phản hồi của người thực hiện. S01/S02 đã được phản hồi hoạt động để chuyển bước tiếp theo. Chưa có biên bản kiểm thử toàn bộ, chạy dài hạn hoặc nghiệm thu trên thiết bị thật. Lần cập nhật Git này không compile hoặc chạy lại TIA.
+Báo cáo dựa trên ảnh Runtime/PLC và các lượt thử do người thực hiện ghi nhận. Đã thử Tổng quan, Đặt lại scene và điều khiển bằng tay trên máy phát triển. Độ trễ hiển thị ở S02 và đồ thị S03 còn cần xác nhận. Chưa có biên bản thử toàn bộ trên thiết bị thật hoặc chạy dài hạn.
 
 ## 2. Cấu hình hiện tại
 
@@ -17,7 +17,6 @@ Báo cáo tổng hợp ảnh Runtime/PLC trong quá trình hướng dẫn và ph
 | TIA Portal | V20, WinCC Unified Engineering |
 | PLC | `PLC_1 — CPU 1211C DC/DC/DC`, S7-PLCSIM V20 |
 | HMI đang phát triển | `HMI_2 — MTP700 Unified Comfort`, 800 × 480 |
-| HMI giữ tham khảo | `HMI_1 — TP900 Comfort` |
 | HMI chạy thử trên PC | WinCC Unified PC Runtime V20 Second Edition, WebRH trên Edge |
 | Kết nối HMI–PLC | `HMI_Connection_2`; PLC 192.168.0.1, HMI 192.168.0.3 |
 | Mô hình | Factory I/O 2.5.10, scene `Nhom2_IOFactory_Version1.factoryio` |
@@ -29,24 +28,42 @@ Luồng dữ liệu: **Factory I/O ↔ Siemens S7-PLCSIM ↔ PLC mô phỏng ↔
 
 | Màn hình | Kết quả hiện có | Mức xác nhận/phần còn lại |
 |---|---|---|
-| **S01_Overview** | Trạng thái PLC, chạy/dừng, chế độ, cảm biến, Start/Stop, bộ đếm, tổng/mục tiêu, mức hoàn thành, cảnh báo ưu tiên, đăng nhập/đăng xuất và điều hướng | Có ảnh chạy thử và phản hồi chức năng; chuyển Auto/Manual thực sự thuộc phần S03 chưa xác nhận |
-| **S02_RecipeIO** | 7 DI/7 DQ, bốn ô thời gian, giá trị đang dùng, trạng thái nháp/áp dụng, popup công thức | Đã được xác nhận tiếp tục sau các lượt sửa; cần lưu ảnh cuối và bảng kết quả kiểm thử bốn tham số để bàn giao |
-| **S03_Manual** | Có màn hình/bố cục; vừa hướng dẫn `ReqManualMode`, `ManualActive`, `FC_ModeSelect`, liên động `M_Run` và `TL_Mode` | **Chưa xác nhận đã nhập, compile, nạp hoặc chạy thử chuyển chế độ.** Các nút chạy/dừng/jog và phân xử đầu ra chưa hoàn thiện |
-| **S04_StatsAlarm** | Có màn hình và điều hướng | Chưa hoàn thiện thống kê, danh sách cảnh báo, xác nhận và hướng dẫn xử lý |
+| **S00_Main — Khung chung** | Thanh trạng thái PLC/máy/chế độ, đăng nhập, cảnh báo ưu tiên và sáu nút điều hướng. `Main_Container` hiển thị trang con. | Có ảnh chạy thử. S00 là màn hình khởi động, `S06_About` là nội dung mở đầu. |
+| **S01_Overview — Tổng quan** | Sơ đồ phân loại, cảm biến, Khởi động/Dừng/Đặt lại, bộ đếm, mục tiêu và mức hoàn thành. | Đã thử khởi động, dừng và trả scene về ban đầu. Bộ đếm vẫn theo nhánh vật lý. |
+| **S02_Control — Điều khiển** | Tự động/Bằng tay, Chạy/Dừng/Chạy nhấp cho ba băng tải, nút giữ cho nạp/xả/chuyển trái/phải, báo điều kiện và trạng thái đầu ra. | Đã thử chuyển chế độ và điều khiển. Người thực hiện báo đèn và ô trạng thái băng tải cập nhật trễ khoảng 1 giây. |
+| **S03_Trends — Đồ thị** | Có bố cục với chỗ đặt đồ thị và ba ô sản lượng. Đã hướng dẫn gắn `HMI_Count_High` và `HMI_Count_Low` vào Trend control. | Chưa xác nhận đồ thị chạy trong Runtime. Lưu lịch sử cần cấu hình nhật ký nếu có yêu cầu. |
+| **S04_Alarms — Cảnh báo** | Có trang riêng. Cảnh báo ưu tiên xem được từ khung chung. | Cần hoàn thiện danh sách cảnh báo, thao tác xác nhận và kiểm tra phát/hết cảnh báo. |
+| **S05_Settings — Cài đặt** | Tái sử dụng giám sát 7 DI/7 DQ, bốn ô thời gian, giá trị đang dùng và popup công thức. | Đã thử công thức thời gian ở bố cục trước. Cần kiểm tra lại trên S05 sau khi chuyển trang. Chọn nhánh ra cho từng loại thùng còn trong kế hoạch. |
+| **S06_About — Giới thiệu** | Giới thiệu đề tài và thiết bị. | Bảng tên thành viên để trống theo thống nhất, sẽ điền khi có danh sách. |
 
 Màu trung tính là quy ước thiết kế theo hướng ISA-101, không phải bộ RGB bắt buộc của tiêu chuẩn.
 
-## 4. S01 — Chức năng đã triển khai
+## 4. Tổng quan, đặt lại và điều khiển
+
+### S01 — Tổng quan
 
 - Tách hai bộ bắt cạnh Start vật lý và HMI; xử lý trường hợp Start vật lý giữ TRUE khiến HMI không tạo cạnh khởi động.
-- Đọc `M_Run` để hiển thị chạy/dừng; lệnh HMI đi qua `DB_HMI`, PLC xét điều kiện.
+- `M_Run` biểu diễn chạy tự động. Trạng thái **Máy** trên `S00_Main` dùng `DB_HMI.Sts_MachineRunning`, tổng hợp `M_Run` và các đầu ra cơ cấu để hiển thị cả khi có lệnh chạy tay.
 - Cảm biến cao/thấp hiển thị bit thô; thùng cao có thể làm cả hai tác động. Đèn có vật tại nhánh và đèn lệnh đầu ra mang ý nghĩa khác nhau.
 - Thùng cao → phải → `Count_Right (%MW22)`; thùng thấp → trái → `Count_Left (%MW20)`. Bộ đếm kiểu Int, reset qua PLC.
 - Tổng sản lượng/phần trăm lấy từ giá trị thực. Mục tiêu 40/20 từng dùng để thử, không phải số liệu năng suất nghiệm thu.
 - Chất lượng tag dùng cho trạng thái mất/chờ dữ liệu; chưa có heartbeat độc lập xác nhận PLC còn quét.
-- Cảnh báo dừng khẩn/quá thời gian đưa vào nội dung ưu tiên. Đăng nhập dùng chức năng Unified, tên người dùng đọc từ Runtime.
+- Cảnh báo ưu tiên và đăng nhập nằm trên `S00_Main`. Tên người dùng lấy từ Runtime.
 
-## 5. S02 — Tham số, công thức và thời gian
+### Đặt lại dây chuyền và scene
+
+Nút **ĐẶT LẠI** gửi `DB_HMI.ReqResetSystem`. `FC_ResetSystem` xử lý yêu cầu ở đầu vòng quét. `ResetSystemActive` chặn chạy và đưa hai bộ đếm về 0 qua chân `R` của CTU. `FB_CycleTiming` tạo xung 500 ms ở `Q_FIO_Reset (%Q1.2)`, nối tới actuator **FACTORY I/O (Reset)** trong driver.
+
+Nhóm đã thử trả scene và các thùng về trạng thái ban đầu. HMI trở về Tự động, dây chuyền dừng và chờ lệnh khởi động mới. Tham số thời gian và mục tiêu đang dùng được giữ lại.
+
+### S02 — Điều khiển bằng tay và báo trạng thái
+
+- `FC_ModeSelect` xử lý yêu cầu chuyển chế độ khi tự động đang dừng. `FC_ManualEntry` tính `ManualPermit` từ chế độ, điều kiện Stop/dừng khẩn, trạng thái chạy của Factory I/O và yêu cầu đặt lại.
+- Ba băng tải có lệnh Chạy/Dừng và Chạy nhấp. Nạp, Xả, Chuyển trái và Chuyển phải hoạt động khi giữ nút. Khối PLC xử lý bốn lệnh cơ cấu theo nguyên tắc loại trừ nhau.
+- Khi rời S02, sự kiện `Cleared` gửi yêu cầu dừng băng tải và xóa các lệnh giữ. Chưa có cơ chế giám sát mất liên lạc HMI độc lập cho lệnh giữ.
+- Đèn và ô chữ theo dõi lệnh đầu ra PLC. Ba nút Chạy/Dừng/Chạy nhấp dùng màu cố định theo thiết kế. Cần thử lại chu kỳ đọc 100 ms trên các tag đầu ra và kiểm tra trigger của ô chữ trước khi chốt độ trễ.
+
+## 5. S05 — Tham số, công thức và thời gian
 
 | Tham số | Biến nhập Real trong `DB_HMI` | Biến đang dùng Time | Giới hạn (s) |
 |---|---|---|---|
@@ -68,7 +85,7 @@ Các ô nhập là IO field, Mode Input/output, một chữ số thập phân. C
 
 HMI so sánh giá trị nháp/đang dùng để hiện **ĐANG DÙNG / CHỜ ÁP DỤNG / HÃY DỪNG MÁY / THAM SỐ SAI**. Nút ÁP DỤNG có điều kiện chất lượng dữ liệu, máy dừng và tham số hợp lệ; PLC kiểm tra độc lập khi nhận yêu cầu.
 
-Popup `POP_RecipeTiming` chứa `PSC_TransferTiming`, dùng Simple tag `PS_TransferTiming`. Đã hướng dẫn mở rộng từ hai sang bốn tham số. **Write to PLC ghi vào biến nháp**; **ÁP DỤNG trên S02** mới đổi tham số đang dùng. Công thức cũ phải kiểm tra, bổ sung hai tham số và lưu lại. Bản ghi tạo trong Runtime cần Export/Import riêng khi chuyển máy.
+Popup `POP_RecipeTiming` chứa `PSC_TransferTiming`, dùng Simple tag `PS_TransferTiming`. **Write to PLC** ghi vào biến nháp. Nút **ÁP DỤNG** trên S05 yêu cầu PLC kiểm tra và cập nhật giá trị đang dùng. Công thức cũ cần bổ sung trễ nạp và timeout rồi lưu lại. Bản ghi tạo trong Runtime cần Export/Import riêng khi chuyển máy.
 
 Một số nhãn hệ thống còn Đức/Anh do phiên bản đang cài; giữ bản hiện tại, bổ sung tên tham số/hướng dẫn tiếng Việt.
 
@@ -77,11 +94,10 @@ Một số nhãn hệ thống còn Đức/Anh do phiên bản đang cài; giữ 
 `FB_CycleTiming`, instance `DB_CycleTiming`, được gọi sau logic `M_Loading`, trước điều khiển `Q_Load`:
 
 - TON trễ nạp chạy khi `M_Run AND M_Loading`, xuất `LoadDelayDone`.
-- `Q_Load = M_Loading AND DB_HMI.LoadDelayDone`.
-- Sau khi hết trễ, inlet và cơ cấu Load phải chạy để pallet tới vị trí đã nạp. Điều kiện đã sửa sau lần thử bị đứng pallet:
+- Nhánh tự động của `Q_Load` dùng `M_Loading AND DB_HMI.LoadDelayDone`. Kết quả được kết hợp với lệnh nạp bằng tay tại đầu ra.
+- Sau khi hết trễ, băng tải đầu vào và cơ cấu nạp chạy để pallet tới vị trí đã nạp. Điều kiện của nhánh tự động của băng tải đầu vào là:
 
   ```text
-  Q_ConveyorEntry =
       M_Run
       AND NOT (S_Loaded OR M_GoLeft OR M_GoRight)
       AND (NOT M_Loading OR DB_HMI.LoadDelayDone)
@@ -91,7 +107,7 @@ Một số nhãn hệ thống còn Đức/Anh do phiên bản đang cài; giữ 
 - `CycleTimedOut` ghi `AlarmWord.%X1`. Cảnh báo **không chốt**, hết khi điều kiện timer hết; **không tự dừng máy**.
 - Đây là giám sát nạp/chuyển, chưa bao phủ hành trình tới cuối hai nhánh.
 
-Khi triển khai chạy tay, cần rà lại điều kiện áp dụng công thức theo trạng thái cơ cấu tay; hiện `M_Run` biểu diễn chạy tự động.
+Điều kiện áp dụng công thức hiện kiểm tra `M_Run`, nên trước khi áp dụng cần dừng cả các cơ cấu chạy tay. Khi bổ sung chọn nhánh ra, cần kiểm tra thêm cơ cấu đang hoạt động và kiện đang di chuyển trong dây chuyền.
 
 ## 6. I/O và liên động tham chiếu
 
@@ -109,6 +125,7 @@ Khi triển khai chạy tay, cần rà lại điều kiện áp dụng công th�
 | `%Q0.1` / `%Q0.2` | `Q_Load` / `Q_Unload` | Nạp/xả |
 | `%Q0.3` / `%Q0.4` | `Q_TransferLeft` / `Q_TransferRight` | Chuyển trái/phải |
 | `%Q0.5` / `%Q0.6` | `Q_ConveyorLeft` / `Q_ConveyorRight` | Băng tải trái/phải |
+| `%Q1.2` | `Q_FIO_Reset` | Xung đặt lại scene qua actuator của Factory I/O |
 
 `M_Run = %M10.0`, `M_Loading = %M10.1`, `M_HighBox = %M10.2`, `M_GoRight = %M10.3`, `M_GoLeft = %M10.4`.
 
@@ -125,25 +142,25 @@ Khi triển khai chạy tay, cần rà lại điều kiện áp dụng công th�
 | Bảng công thức không nhìn đủ hàng | Đã hướng dẫn tăng vùng hiển thị/popup, chỉnh hàng và cuộn về đầu; người thực hiện chuyển bước tiếp theo |
 | Pallet đứng sau khi thêm trễ | Đã sửa inlet theo `NOT M_Loading OR LoadDelayDone`, người thực hiện xác nhận tiếp tục |
 | Timeout chỉ hiện cảnh báo chung | Đã hướng dẫn ưu tiên bit 1 thành thông báo quá thời gian cụ thể |
-| Chạy tay | Mới hướng dẫn chuyển chế độ; chưa xác nhận chạy thử. Nhãn Auto/Manual không chứng minh phân xử đầu ra đã xong |
+| Trạng thái S02 đổi trễ | Đã ghi nhận khoảng 1 giây ở đèn và ô chữ. Cần phân biệt độ trễ hiển thị với thời điểm PLC tắt đầu ra. |
 
 ## 8. Công việc tiếp theo
 
-1. **S03:** xác nhận khối chọn chế độ, bỏ MOVE cố định, cập nhật text list, thử chỉ đổi chế độ khi tự động dừng. Đây là hướng dẫn mới nhất trước yêu cầu cập nhật GitHub.
-2. Hoàn thiện chạy/dừng/jog băng tải và nạp/xả/chuyển; phân xử Auto/Manual tại PLC, ưu tiên Stop/dừng khẩn, xử lý lệnh còn giữ khi đổi màn hình/mất liên lạc. Xét điều kiện đổi chế độ khi cơ cấu tay đang hoạt động.
-3. **S04:** hoàn thiện cảnh báo, thống kê và xác nhận theo các bit thực tế.
-4. Lưu ảnh cuối S01/S02, bảng thử đủ bốn tham số, từ chối khi chạy/ngoài giới hạn, công thức cũ/mới, trễ nạp/chuyển và phát/hết timeout.
-5. Thử clone sang thư mục/máy khác, tạo lại Runtime/kết nối, xuất công thức Runtime riêng để bàn giao.
+1. Kiểm tra độ trễ đèn và chữ trên S02 với ba băng tải. So sánh thời điểm đầu ra PLC tắt, cơ cấu trong Factory I/O dừng và HMI đổi trạng thái.
+2. Hoàn thiện đồ thị S03 và danh sách cảnh báo S04. Thử hai bộ đếm thay đổi trên đồ thị và thử phát/xác nhận/hết cảnh báo theo tín hiệu PLC.
+3. Kiểm tra lại quy trình áp dụng bốn tham số trên S05. Bổ sung lựa chọn trái/phải cho từng loại thùng, điều kiện đổi công thức và bộ đếm theo loại thùng khi thay hướng.
+4. Điền danh sách thành viên S06, hoàn thiện nhãn tiếng Việt và lưu ảnh chạy thử các trang. Triển khai bản tiếng Anh khi có yêu cầu.
+5. Thử clone sang thư mục hoặc máy khác, tạo lại Runtime và kết nối, xuất công thức Runtime riêng để bàn giao.
 
 Chưa xác nhận máy thứ hai, PLC/HMI vật lý, phân quyền đầy đủ hay ổn định dài hạn. Không đặt tỷ lệ hoàn thành hoặc số liệu năng suất khi chưa đo và thống nhất tiêu chí.
 
 ## 9. Lưu trữ và tài liệu
 
-Kho mã lưu dự án native đã có trên đĩa, scene, dữ liệu PLCSIM, ảnh nền và tài liệu. Cần lưu bằng TIA trước commit; Git không lưu thay đổi chỉ còn trong bộ nhớ ứng dụng. Lần này không sửa trực tiếp cơ sở dữ liệu native bằng công cụ văn bản.
+Kho mã lưu dự án TIA, scene, dữ liệu PLCSIM, ảnh nền và tài liệu. Lưu dự án trong TIA trước khi commit để đưa thay đổi trên đĩa vào Git.
 
-Hai README ngày 19/11 là điểm đọc đầu tiên. Ghi chú `docs/TIEP_TUC_HMI.md`, lịch sử chat và bảng thiết kế cũ được giữ theo thời điểm, không thay thế tiến độ hiện tại.
+Xem [README](README.md) để mở và chạy mô phỏng. [Ghi chú v4](HMI_Unified_ScreenWindow_2026-11-27/Docs/THAY_DOI_V4.md) và [bảng vị trí](HMI_Unified_ScreenWindow_2026-11-27/Docs/Vi_tri_doi_tuong.csv) mô tả bộ nền đã thay thế `HMI_ISA101_Redesign`.
 
-Workflow dưới đây chỉ phản ánh Git, không xác nhận build hoặc kết quả thử nghiệm.
+Phần tự động bên dưới ghi lịch sử Git tại lần chạy workflow gần nhất. Các commit đẩy lên với `[skip ci]` sẽ được ghi nhận vào lần workflow chạy tiếp theo. Kết quả thử nghiệm được cập nhật ở phần thủ công phía trên.
 
 <!-- AUTO-PROGRESS:START -->
 ## Cập nhật tự động từ GitHub
