@@ -28,3 +28,8 @@ __pycache__/
 *.key
 *.p12
 *.pfx
+
+# Local HMI working notes and TIA conversion logs.
+/docs/LICH_SU_CHAT_HMI_*.md
+/docs/TIEP_TUC_HMI.md
+/Nhom2_FactoryIO_Template_S7-1200_V20_Version1/Logs/ConversionLog_*.xml

@@ -1,0 +1,62 @@
+﻿HMI_Tag,DataType,Connection,PLC_Source,Screens,AccessMode,Status,Description
+@UserName,WString,System,WinCC Unified Runtime,S00_Main,Read,Verified,Tên tài khoản đang đăng nhập trên WinCC Unified Runtime.
+HMI_Page,Int,Internal,Internal (1..6),S00_Main; S06_About,ReadWrite,Verified,Chỉ số trang hiện hành trong Main_Container (1=Overview..6=About) để tô sáng nút NAV.
+HMI_Mode,Int,HMI_Connection_2,DB_HMI.Sts_Mode,S00_Main,Read,Verified,"Chế độ vận hành hiện tại (1=Tự động, 2=Bằng tay)."
+HMI_AlarmWord,Word,HMI_Connection_2,DB_HMI.AlarmWord,S00_Main; S04_Alarms,Read,Verified,"Từ cảnh báo 16-bit (Bit 0 = E-Stop, Bit 1 = CycleTimedOut) dùng cho PriorityStatus và AV_Main."
+HMI_Sts_MachineRunning,Bool,HMI_Connection_2,DB_HMI.Sts_MachineRunning,S00_Main,Read,Verified,Trạng thái máy tổng hợp (tự động hoặc chạy tay) cho ô IO_Machine.
+HMI_Start,Bool,HMI_Connection_2,DB_HMI.Cmd_Start,S01_Overview,Write,Verified,"Nút KHỞI ĐỘNG (Press=1, Release=0) kích chế độ tự động."
+HMI_Stop,Bool,HMI_Connection_2,DB_HMI.Cmd_Stop,S01_Overview,Write,Verified,"Nút DỪNG (Press=1, Release=0) dừng chế độ tự động."
+HMI_ReqResetSystem,Bool,HMI_Connection_2,DB_HMI.ReqResetSystem,S01_Overview,Write,Verified,"Nút ĐẶT LẠI gửi yêu cầu đặt lại dây chuyền, bộ đếm và scene Factory I/O."
+HMI_Count_High,Int,HMI_Connection_2,Count_Right (%MW22) [v4: DB_HMI.Count_HighBox_Active],S01_Overview; S03_Trends,Read,Verified,Sản lượng thùng cao (hiện nối Count_Right; bản v4 cần chuyển sang bộ đếm theo loại thùng).
+HMI_Count_Low,Int,HMI_Connection_2,Count_Left (%MW20) [v4: DB_HMI.Count_LowBox_Active],S01_Overview; S03_Trends,Read,Verified,Sản lượng thùng thấp (hiện nối Count_Left; bản v4 cần chuyển sang bộ đếm theo loại thùng).
+HMI_Target_High,Int,HMI_Connection_2,DB_HMI.Target_High,S01_Overview,ReadWrite,Verified,Mục tiêu sản lượng thùng cao.
+HMI_Target_Low,Int,HMI_Connection_2,DB_HMI.Target_Low,S01_Overview,ReadWrite,Verified,Mục tiêu sản lượng thùng thấp.
+HMI_ReqManualMode,Bool,HMI_Connection_2,DB_HMI.ReqManualMode,S02_Control,ReadWrite,Verified,Yêu cầu chọn chế độ Tự động (0) hoặc Bằng tay (1).
+HMI_ManualPermit,Bool,HMI_Connection_2,DB_HMI.ManualPermit,S02_Control,Read,Verified,Trạng thái đủ điều kiện điều khiển bằng tay hiển thị trên TXT_ManualPermit.
+HMI_CmdEntryRun,Bool,HMI_Connection_2,DB_HMI.Cmd_EntryRun,S02_Control,Write,Verified,Lệnh chạy băng tải đầu vào ở chế độ bằng tay.
+HMI_CmdEntryStop,Bool,HMI_Connection_2,DB_HMI.Cmd_EntryStop,S02_Control,Write,Verified,Lệnh dừng băng tải đầu vào ở chế độ bằng tay.
+HMI_CmdEntryJog,Bool,HMI_Connection_2,DB_HMI.Cmd_EntryJog,S02_Control,Write,Verified,Lệnh chạy nhấp (giữ) băng tải đầu vào.
+HMI_CmdLeftRun,Bool,HMI_Connection_2,DB_HMI.Cmd_LeftRun,S02_Control,Write,Verified,Lệnh chạy băng tải nhánh trái ở chế độ bằng tay.
+HMI_CmdLeftStop,Bool,HMI_Connection_2,DB_HMI.Cmd_LeftStop,S02_Control,Write,Verified,Lệnh dừng băng tải nhánh trái ở chế độ bằng tay.
+HMI_CmdLeftJog,Bool,HMI_Connection_2,DB_HMI.Cmd_LeftJog,S02_Control,Write,Verified,Lệnh chạy nhấp (giữ) băng tải nhánh trái.
+HMI_CmdRightRun,Bool,HMI_Connection_2,DB_HMI.Cmd_RightRun,S02_Control,Write,Verified,Lệnh chạy băng tải nhánh phải ở chế độ bằng tay.
+HMI_CmdRightStop,Bool,HMI_Connection_2,DB_HMI.Cmd_RightStop,S02_Control,Write,Verified,Lệnh dừng băng tải nhánh phải ở chế độ bằng tay.
+HMI_CmdRightJog,Bool,HMI_Connection_2,DB_HMI.Cmd_RightJog,S02_Control,Write,Verified,Lệnh chạy nhấp (giữ) băng tải nhánh phải.
+HMI_CmdLoad,Bool,HMI_Connection_2,DB_HMI.Cmd_Load,S02_Control,Write,Verified,Lệnh giữ nạp pallet bằng tay.
+HMI_CmdUnload,Bool,HMI_Connection_2,DB_HMI.Cmd_Unload,S02_Control,Write,Verified,Lệnh giữ xả pallet bằng tay.
+HMI_CmdTransferLeft,Bool,HMI_Connection_2,DB_HMI.Cmd_TransferLeft,S02_Control,Write,Verified,Lệnh giữ chuyển kiện sang trái bằng tay.
+HMI_CmdTransferRight,Bool,HMI_Connection_2,DB_HMI.Cmd_TransferRight,S02_Control,Write,Verified,Lệnh giữ chuyển kiện sang phải bằng tay.
+HMI_Edit_DelayLoad,Real,HMI_Connection_2,DB_HMI.Edit_DelayLoad_s,S05_Settings,ReadWrite,Verified,"Ô nhập nháp trễ nạp thùng (0..5 s), thuộc PS_TransferTiming."
+HMI_Edit_DelayLeft,Real,HMI_Connection_2,DB_HMI.Edit_DelayLeft_s,S05_Settings,ReadWrite,Verified,"Ô nhập nháp giữ chuyển nhánh trái (0.5..5 s), thuộc PS_TransferTiming."
+HMI_Edit_DelayRight,Real,HMI_Connection_2,DB_HMI.Edit_DelayRight_s,S05_Settings,ReadWrite,Verified,"Ô nhập nháp giữ chuyển nhánh phải (0.5..5 s), thuộc PS_TransferTiming."
+HMI_Edit_CycleTimeout,Real,HMI_Connection_2,DB_HMI.Edit_CycleTimeout_s,S05_Settings,ReadWrite,Verified,"Ô nhập nháp timeout chu trình (5..60 s), thuộc PS_TransferTiming."
+HMI_ReqRecipeApply,Bool,HMI_Connection_2,DB_HMI.ReqRecipeApply,S05_Settings,Write,Verified,Nút ÁP DỤNG gửi yêu cầu kiểm tra và nạp công thức vào PLC.
+HMI_RecipeApplyState,Int,HMI_Connection_2,DB_HMI.RecipeApplyState,S05_Settings,Read,Verified,"Mã phản hồi áp dụng công thức (0=Init, 1=OK, 2=Máy đang chạy, 3=Tham số sai)."
+HMI_DelayLoad_Active_ms,DInt,HMI_Connection_2,DB_HMI.DelayLoad_Active_ms,S05_Settings,Read,Verified,Giá trị trễ nạp đang dùng (ms) để hiển thị và so sánh với bản nháp.
+HMI_DelayLeft_Active_ms,DInt,HMI_Connection_2,DB_HMI.DelayLeft_Active_ms,S05_Settings,Read,Verified,Giá trị giữ chuyển trái đang dùng (ms) để hiển thị và so sánh với bản nháp.
+HMI_DelayRight_Active_ms,DInt,HMI_Connection_2,DB_HMI.DelayRight_Active_ms,S05_Settings,Read,Verified,Giá trị giữ chuyển phải đang dùng (ms) để hiển thị và so sánh với bản nháp.
+HMI_CycleTimeout_Active_ms,DInt,HMI_Connection_2,DB_HMI.CycleTimeout_Active_ms,S05_Settings,Read,Verified,Giá trị timeout đang dùng (ms) để hiển thị và so sánh với bản nháp.
+HMI_DI_High,Bool,HMI_Connection_2,S_High (%I0.0),S01_Overview; S05_Settings,Read,Verified,Đèn trạng thái cảm biến thùng cao.
+HMI_DI_Low,Bool,HMI_Connection_2,S_Low (%I0.1),S01_Overview; S05_Settings,Read,Verified,Đèn trạng thái cảm biến thùng thấp.
+HMI_DI_Pallet,Bool,HMI_Connection_2,S_Pallet (%I0.2),S05_Settings,Read,Verified,Đèn trạng thái cảm biến có pallet.
+HMI_DI_Loaded,Bool,HMI_Connection_2,S_Loaded (%I0.3),S05_Settings,Read,Verified,Đèn trạng thái cảm biến pallet đã nạp.
+HMI_DI_LeftEntry,Bool,HMI_Connection_2,S_LeftEntry (%I0.4),S01_Overview,Read,Verified,Đèn trạng thái cảm biến đầu nhánh trái.
+HMI_DI_RightEntry,Bool,HMI_Connection_2,S_RightEntry (%I0.6),S01_Overview,Read,Verified,Đèn trạng thái cảm biến đầu nhánh phải.
+HMI_DI_Start,Bool,HMI_Connection_2,I_Start (%I1.0),S05_Settings,Read,Verified,Đèn trạng thái đầu vào nút Start vật lý.
+HMI_DI_Stop,Bool,HMI_Connection_2,I_Stop (%I1.2),S05_Settings,Read,Verified,Đèn trạng thái đầu vào nút Stop (NC).
+HMI_DI_EStop,Bool,HMI_Connection_2,I_EStop (%I1.3),S05_Settings,Read,Verified,Đèn trạng thái đầu vào nút dừng khẩn E-Stop (NC).
+HMI_DI_FIO_Running,Bool,HMI_Connection_2,I_FIO_Running (%I1.5),S01_Overview; S02_Control,Read,Verified,Trạng thái scene Factory I/O đang Run dùng cho kiểm tra điều kiện cho phép.
+HMI_Q_Entry,Bool,HMI_Connection_2,Q_ConveyorEntry (%Q0.0),S01_Overview; S02_Control; S05_Settings,Read,Verified,Đèn lệnh đầu ra băng tải đầu vào.
+HMI_Q_Load,Bool,HMI_Connection_2,Q_Load (%Q0.1),S05_Settings,Read,Verified,Đèn lệnh đầu ra nạp pallet.
+HMI_Q_Unload,Bool,HMI_Connection_2,Q_Unload (%Q0.2),S05_Settings,Read,Verified,Đèn lệnh đầu ra xả pallet.
+HMI_Q_TransferLeft,Bool,HMI_Connection_2,Q_TransferLeft (%Q0.3),S05_Settings,Read,Verified,Đèn lệnh đầu ra chuyển trái.
+HMI_Q_TransferRight,Bool,HMI_Connection_2,Q_TransferRight (%Q0.4),S05_Settings,Read,Verified,Đèn lệnh đầu ra chuyển phải.
+HMI_Q_Left,Bool,HMI_Connection_2,Q_ConveyorLeft (%Q0.5),S02_Control; S05_Settings,Read,Verified,Đèn lệnh đầu ra băng tải nhánh trái.
+HMI_Q_Right,Bool,HMI_Connection_2,Q_ConveyorRight (%Q0.6),S02_Control; S05_Settings,Read,Verified,Đèn lệnh đầu ra băng tải nhánh phải.
+HMI_Edit_LowRoute,Int,HMI_Connection_2,DB_HMI.Edit_LowRoute,S05_Settings,ReadWrite,Proposed_V4,"Symbolic IO field chọn hướng ra nháp cho thùng thấp (TL_Route: 1=Trái, 2=Phải)."
+HMI_Edit_HighRoute,Int,HMI_Connection_2,DB_HMI.Edit_HighRoute,S05_Settings,ReadWrite,Proposed_V4,"Symbolic IO field chọn hướng ra nháp cho thùng cao (TL_Route: 1=Trái, 2=Phải)."
+HMI_LowRoute_Active,Int,HMI_Connection_2,DB_HMI.LowRoute_Active,S01_Overview; S05_Settings,Read,Proposed_V4,Hướng ra thùng thấp PLC đang dùng để cập nhật nhãn nhánh động trên S01 và S05.
+HMI_HighRoute_Active,Int,HMI_Connection_2,DB_HMI.HighRoute_Active,S01_Overview; S05_Settings,Read,Proposed_V4,Hướng ra thùng cao PLC đang dùng để cập nhật nhãn nhánh động trên S01 và S05.
+HMI_FaultWord,Word,HMI_Connection_2,DB_HMI.FaultWord,S00_Main; S04_Alarms,Read,Proposed_Fault,"Từ lỗi mở rộng cho danh sách cảnh báo chi tiết (kẹt kiện, lỗi cảm biến, mất kết nối)."
+HMI_Heartbeat,Int,HMI_Connection_2,DB_HMI.HMI_Heartbeat,S00_Main,Write,Proposed_Fault,Nhịp sống HMI gửi định kỳ xuống PLC để phát hiện mất kết nối và tự nhả lệnh giữ.
+HMI_PLC_Heartbeat,Int,HMI_Connection_2,DB_HMI.PLC_Heartbeat,S00_Main,Read,Proposed_Fault,Nhịp sống PLC để xác nhận CPU đang ở chế độ RUN và vẫn quét OB1.

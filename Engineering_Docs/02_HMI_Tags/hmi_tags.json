@@ -1,0 +1,1469 @@
+{
+  "hmi_device": "HMI_2 (MTP700 Unified Comfort, 800x480)",
+  "connection": {
+    "name": "HMI_Connection_2",
+    "plc_ip": "192.168.0.1",
+    "hmi_ip": "192.168.0.3"
+  },
+  "text_lists": [
+    {
+      "name": "TL_Route",
+      "status": "Proposed_V4",
+      "entries": [
+        {
+          "value": 1,
+          "text": "NHÁNH TRÁI"
+        },
+        {
+          "value": 2,
+          "text": "NHÁNH PHẢI"
+        }
+      ]
+    }
+  ],
+  "parameter_sets": [
+    {
+      "name": "PS_TransferTiming",
+      "popup_screen": "POP_RecipeTiming",
+      "control": "PSC_TransferTiming",
+      "verified_items": [
+        {
+          "item": "DelayLoad",
+          "hmi_tag": "HMI_Edit_DelayLoad",
+          "data_type": "Real",
+          "unit": "s",
+          "range": "0..5"
+        },
+        {
+          "item": "DelayLeft",
+          "hmi_tag": "HMI_Edit_DelayLeft",
+          "data_type": "Real",
+          "unit": "s",
+          "range": "0.5..5"
+        },
+        {
+          "item": "DelayRight",
+          "hmi_tag": "HMI_Edit_DelayRight",
+          "data_type": "Real",
+          "unit": "s",
+          "range": "0.5..5"
+        },
+        {
+          "item": "CycleTimeout",
+          "hmi_tag": "HMI_Edit_CycleTimeout",
+          "data_type": "Real",
+          "unit": "s",
+          "range": "5..60"
+        }
+      ],
+      "proposed_v4_items": [
+        {
+          "item": "LowRoute",
+          "hmi_tag": "HMI_Edit_LowRoute",
+          "data_type": "Int",
+          "unit": "",
+          "range": "1..2"
+        },
+        {
+          "item": "HighRoute",
+          "hmi_tag": "HMI_Edit_HighRoute",
+          "data_type": "Int",
+          "unit": "",
+          "range": "1..2"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_tags": 61,
+    "by_status_count": {
+      "Verified": 54,
+      "Proposed_V4": 4,
+      "Proposed_Fault": 3
+    }
+  },
+  "by_screen": {
+    "S00_Main": [
+      {
+        "HMI_Tag": "@UserName",
+        "DataType": "WString",
+        "Connection": "System",
+        "PLC_Source": "WinCC Unified Runtime",
+        "Screens": "S00_Main",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Tên tài khoản đang đăng nhập trên WinCC Unified Runtime."
+      },
+      {
+        "HMI_Tag": "HMI_Page",
+        "DataType": "Int",
+        "Connection": "Internal",
+        "PLC_Source": "Internal (1..6)",
+        "Screens": "S00_Main; S06_About",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Chỉ số trang hiện hành trong Main_Container (1=Overview..6=About) để tô sáng nút NAV."
+      },
+      {
+        "HMI_Tag": "HMI_Mode",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Sts_Mode",
+        "Screens": "S00_Main",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Chế độ vận hành hiện tại (1=Tự động, 2=Bằng tay)."
+      },
+      {
+        "HMI_Tag": "HMI_AlarmWord",
+        "DataType": "Word",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.AlarmWord",
+        "Screens": "S00_Main; S04_Alarms",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Từ cảnh báo 16-bit (Bit 0 = E-Stop, Bit 1 = CycleTimedOut) dùng cho PriorityStatus và AV_Main."
+      },
+      {
+        "HMI_Tag": "HMI_Sts_MachineRunning",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Sts_MachineRunning",
+        "Screens": "S00_Main",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Trạng thái máy tổng hợp (tự động hoặc chạy tay) cho ô IO_Machine."
+      },
+      {
+        "HMI_Tag": "HMI_FaultWord",
+        "DataType": "Word",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.FaultWord",
+        "Screens": "S00_Main; S04_Alarms",
+        "AccessMode": "Read",
+        "Status": "Proposed_Fault",
+        "Description": "Từ lỗi mở rộng cho danh sách cảnh báo chi tiết (kẹt kiện, lỗi cảm biến, mất kết nối)."
+      },
+      {
+        "HMI_Tag": "HMI_Heartbeat",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.HMI_Heartbeat",
+        "Screens": "S00_Main",
+        "AccessMode": "Write",
+        "Status": "Proposed_Fault",
+        "Description": "Nhịp sống HMI gửi định kỳ xuống PLC để phát hiện mất kết nối và tự nhả lệnh giữ."
+      },
+      {
+        "HMI_Tag": "HMI_PLC_Heartbeat",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.PLC_Heartbeat",
+        "Screens": "S00_Main",
+        "AccessMode": "Read",
+        "Status": "Proposed_Fault",
+        "Description": "Nhịp sống PLC để xác nhận CPU đang ở chế độ RUN và vẫn quét OB1."
+      }
+    ],
+    "S06_About": [
+      {
+        "HMI_Tag": "HMI_Page",
+        "DataType": "Int",
+        "Connection": "Internal",
+        "PLC_Source": "Internal (1..6)",
+        "Screens": "S00_Main; S06_About",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Chỉ số trang hiện hành trong Main_Container (1=Overview..6=About) để tô sáng nút NAV."
+      }
+    ],
+    "S04_Alarms": [
+      {
+        "HMI_Tag": "HMI_AlarmWord",
+        "DataType": "Word",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.AlarmWord",
+        "Screens": "S00_Main; S04_Alarms",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Từ cảnh báo 16-bit (Bit 0 = E-Stop, Bit 1 = CycleTimedOut) dùng cho PriorityStatus và AV_Main."
+      },
+      {
+        "HMI_Tag": "HMI_FaultWord",
+        "DataType": "Word",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.FaultWord",
+        "Screens": "S00_Main; S04_Alarms",
+        "AccessMode": "Read",
+        "Status": "Proposed_Fault",
+        "Description": "Từ lỗi mở rộng cho danh sách cảnh báo chi tiết (kẹt kiện, lỗi cảm biến, mất kết nối)."
+      }
+    ],
+    "S01_Overview": [
+      {
+        "HMI_Tag": "HMI_Start",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_Start",
+        "Screens": "S01_Overview",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Nút KHỞI ĐỘNG (Press=1, Release=0) kích chế độ tự động."
+      },
+      {
+        "HMI_Tag": "HMI_Stop",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_Stop",
+        "Screens": "S01_Overview",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Nút DỪNG (Press=1, Release=0) dừng chế độ tự động."
+      },
+      {
+        "HMI_Tag": "HMI_ReqResetSystem",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.ReqResetSystem",
+        "Screens": "S01_Overview",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Nút ĐẶT LẠI gửi yêu cầu đặt lại dây chuyền, bộ đếm và scene Factory I/O."
+      },
+      {
+        "HMI_Tag": "HMI_Count_High",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Count_Right (%MW22) [v4: DB_HMI.Count_HighBox_Active]",
+        "Screens": "S01_Overview; S03_Trends",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Sản lượng thùng cao (hiện nối Count_Right; bản v4 cần chuyển sang bộ đếm theo loại thùng)."
+      },
+      {
+        "HMI_Tag": "HMI_Count_Low",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Count_Left (%MW20) [v4: DB_HMI.Count_LowBox_Active]",
+        "Screens": "S01_Overview; S03_Trends",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Sản lượng thùng thấp (hiện nối Count_Left; bản v4 cần chuyển sang bộ đếm theo loại thùng)."
+      },
+      {
+        "HMI_Tag": "HMI_Target_High",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Target_High",
+        "Screens": "S01_Overview",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Mục tiêu sản lượng thùng cao."
+      },
+      {
+        "HMI_Tag": "HMI_Target_Low",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Target_Low",
+        "Screens": "S01_Overview",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Mục tiêu sản lượng thùng thấp."
+      },
+      {
+        "HMI_Tag": "HMI_DI_High",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_High (%I0.0)",
+        "Screens": "S01_Overview; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến thùng cao."
+      },
+      {
+        "HMI_Tag": "HMI_DI_Low",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_Low (%I0.1)",
+        "Screens": "S01_Overview; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến thùng thấp."
+      },
+      {
+        "HMI_Tag": "HMI_DI_LeftEntry",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_LeftEntry (%I0.4)",
+        "Screens": "S01_Overview",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến đầu nhánh trái."
+      },
+      {
+        "HMI_Tag": "HMI_DI_RightEntry",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_RightEntry (%I0.6)",
+        "Screens": "S01_Overview",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến đầu nhánh phải."
+      },
+      {
+        "HMI_Tag": "HMI_DI_FIO_Running",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "I_FIO_Running (%I1.5)",
+        "Screens": "S01_Overview; S02_Control",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Trạng thái scene Factory I/O đang Run dùng cho kiểm tra điều kiện cho phép."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Entry",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_ConveyorEntry (%Q0.0)",
+        "Screens": "S01_Overview; S02_Control; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra băng tải đầu vào."
+      },
+      {
+        "HMI_Tag": "HMI_LowRoute_Active",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.LowRoute_Active",
+        "Screens": "S01_Overview; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Proposed_V4",
+        "Description": "Hướng ra thùng thấp PLC đang dùng để cập nhật nhãn nhánh động trên S01 và S05."
+      },
+      {
+        "HMI_Tag": "HMI_HighRoute_Active",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.HighRoute_Active",
+        "Screens": "S01_Overview; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Proposed_V4",
+        "Description": "Hướng ra thùng cao PLC đang dùng để cập nhật nhãn nhánh động trên S01 và S05."
+      }
+    ],
+    "S03_Trends": [
+      {
+        "HMI_Tag": "HMI_Count_High",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Count_Right (%MW22) [v4: DB_HMI.Count_HighBox_Active]",
+        "Screens": "S01_Overview; S03_Trends",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Sản lượng thùng cao (hiện nối Count_Right; bản v4 cần chuyển sang bộ đếm theo loại thùng)."
+      },
+      {
+        "HMI_Tag": "HMI_Count_Low",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Count_Left (%MW20) [v4: DB_HMI.Count_LowBox_Active]",
+        "Screens": "S01_Overview; S03_Trends",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Sản lượng thùng thấp (hiện nối Count_Left; bản v4 cần chuyển sang bộ đếm theo loại thùng)."
+      }
+    ],
+    "S02_Control": [
+      {
+        "HMI_Tag": "HMI_ReqManualMode",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.ReqManualMode",
+        "Screens": "S02_Control",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Yêu cầu chọn chế độ Tự động (0) hoặc Bằng tay (1)."
+      },
+      {
+        "HMI_Tag": "HMI_ManualPermit",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.ManualPermit",
+        "Screens": "S02_Control",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Trạng thái đủ điều kiện điều khiển bằng tay hiển thị trên TXT_ManualPermit."
+      },
+      {
+        "HMI_Tag": "HMI_CmdEntryRun",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_EntryRun",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh chạy băng tải đầu vào ở chế độ bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdEntryStop",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_EntryStop",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh dừng băng tải đầu vào ở chế độ bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdEntryJog",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_EntryJog",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh chạy nhấp (giữ) băng tải đầu vào."
+      },
+      {
+        "HMI_Tag": "HMI_CmdLeftRun",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_LeftRun",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh chạy băng tải nhánh trái ở chế độ bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdLeftStop",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_LeftStop",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh dừng băng tải nhánh trái ở chế độ bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdLeftJog",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_LeftJog",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh chạy nhấp (giữ) băng tải nhánh trái."
+      },
+      {
+        "HMI_Tag": "HMI_CmdRightRun",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_RightRun",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh chạy băng tải nhánh phải ở chế độ bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdRightStop",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_RightStop",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh dừng băng tải nhánh phải ở chế độ bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdRightJog",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_RightJog",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh chạy nhấp (giữ) băng tải nhánh phải."
+      },
+      {
+        "HMI_Tag": "HMI_CmdLoad",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_Load",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh giữ nạp pallet bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdUnload",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_Unload",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh giữ xả pallet bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdTransferLeft",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_TransferLeft",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh giữ chuyển kiện sang trái bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdTransferRight",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_TransferRight",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh giữ chuyển kiện sang phải bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_DI_FIO_Running",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "I_FIO_Running (%I1.5)",
+        "Screens": "S01_Overview; S02_Control",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Trạng thái scene Factory I/O đang Run dùng cho kiểm tra điều kiện cho phép."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Entry",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_ConveyorEntry (%Q0.0)",
+        "Screens": "S01_Overview; S02_Control; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra băng tải đầu vào."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Left",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_ConveyorLeft (%Q0.5)",
+        "Screens": "S02_Control; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra băng tải nhánh trái."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Right",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_ConveyorRight (%Q0.6)",
+        "Screens": "S02_Control; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra băng tải nhánh phải."
+      }
+    ],
+    "S05_Settings": [
+      {
+        "HMI_Tag": "HMI_Edit_DelayLoad",
+        "DataType": "Real",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Edit_DelayLoad_s",
+        "Screens": "S05_Settings",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Ô nhập nháp trễ nạp thùng (0..5 s), thuộc PS_TransferTiming."
+      },
+      {
+        "HMI_Tag": "HMI_Edit_DelayLeft",
+        "DataType": "Real",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Edit_DelayLeft_s",
+        "Screens": "S05_Settings",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Ô nhập nháp giữ chuyển nhánh trái (0.5..5 s), thuộc PS_TransferTiming."
+      },
+      {
+        "HMI_Tag": "HMI_Edit_DelayRight",
+        "DataType": "Real",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Edit_DelayRight_s",
+        "Screens": "S05_Settings",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Ô nhập nháp giữ chuyển nhánh phải (0.5..5 s), thuộc PS_TransferTiming."
+      },
+      {
+        "HMI_Tag": "HMI_Edit_CycleTimeout",
+        "DataType": "Real",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Edit_CycleTimeout_s",
+        "Screens": "S05_Settings",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Ô nhập nháp timeout chu trình (5..60 s), thuộc PS_TransferTiming."
+      },
+      {
+        "HMI_Tag": "HMI_ReqRecipeApply",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.ReqRecipeApply",
+        "Screens": "S05_Settings",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Nút ÁP DỤNG gửi yêu cầu kiểm tra và nạp công thức vào PLC."
+      },
+      {
+        "HMI_Tag": "HMI_RecipeApplyState",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.RecipeApplyState",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Mã phản hồi áp dụng công thức (0=Init, 1=OK, 2=Máy đang chạy, 3=Tham số sai)."
+      },
+      {
+        "HMI_Tag": "HMI_DelayLoad_Active_ms",
+        "DataType": "DInt",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.DelayLoad_Active_ms",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Giá trị trễ nạp đang dùng (ms) để hiển thị và so sánh với bản nháp."
+      },
+      {
+        "HMI_Tag": "HMI_DelayLeft_Active_ms",
+        "DataType": "DInt",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.DelayLeft_Active_ms",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Giá trị giữ chuyển trái đang dùng (ms) để hiển thị và so sánh với bản nháp."
+      },
+      {
+        "HMI_Tag": "HMI_DelayRight_Active_ms",
+        "DataType": "DInt",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.DelayRight_Active_ms",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Giá trị giữ chuyển phải đang dùng (ms) để hiển thị và so sánh với bản nháp."
+      },
+      {
+        "HMI_Tag": "HMI_CycleTimeout_Active_ms",
+        "DataType": "DInt",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.CycleTimeout_Active_ms",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Giá trị timeout đang dùng (ms) để hiển thị và so sánh với bản nháp."
+      },
+      {
+        "HMI_Tag": "HMI_DI_High",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_High (%I0.0)",
+        "Screens": "S01_Overview; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến thùng cao."
+      },
+      {
+        "HMI_Tag": "HMI_DI_Low",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_Low (%I0.1)",
+        "Screens": "S01_Overview; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến thùng thấp."
+      },
+      {
+        "HMI_Tag": "HMI_DI_Pallet",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_Pallet (%I0.2)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến có pallet."
+      },
+      {
+        "HMI_Tag": "HMI_DI_Loaded",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_Loaded (%I0.3)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến pallet đã nạp."
+      },
+      {
+        "HMI_Tag": "HMI_DI_Start",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "I_Start (%I1.0)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái đầu vào nút Start vật lý."
+      },
+      {
+        "HMI_Tag": "HMI_DI_Stop",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "I_Stop (%I1.2)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái đầu vào nút Stop (NC)."
+      },
+      {
+        "HMI_Tag": "HMI_DI_EStop",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "I_EStop (%I1.3)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái đầu vào nút dừng khẩn E-Stop (NC)."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Entry",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_ConveyorEntry (%Q0.0)",
+        "Screens": "S01_Overview; S02_Control; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra băng tải đầu vào."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Load",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_Load (%Q0.1)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra nạp pallet."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Unload",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_Unload (%Q0.2)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra xả pallet."
+      },
+      {
+        "HMI_Tag": "HMI_Q_TransferLeft",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_TransferLeft (%Q0.3)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra chuyển trái."
+      },
+      {
+        "HMI_Tag": "HMI_Q_TransferRight",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_TransferRight (%Q0.4)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra chuyển phải."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Left",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_ConveyorLeft (%Q0.5)",
+        "Screens": "S02_Control; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra băng tải nhánh trái."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Right",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_ConveyorRight (%Q0.6)",
+        "Screens": "S02_Control; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra băng tải nhánh phải."
+      },
+      {
+        "HMI_Tag": "HMI_Edit_LowRoute",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Edit_LowRoute",
+        "Screens": "S05_Settings",
+        "AccessMode": "ReadWrite",
+        "Status": "Proposed_V4",
+        "Description": "Symbolic IO field chọn hướng ra nháp cho thùng thấp (TL_Route: 1=Trái, 2=Phải)."
+      },
+      {
+        "HMI_Tag": "HMI_Edit_HighRoute",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Edit_HighRoute",
+        "Screens": "S05_Settings",
+        "AccessMode": "ReadWrite",
+        "Status": "Proposed_V4",
+        "Description": "Symbolic IO field chọn hướng ra nháp cho thùng cao (TL_Route: 1=Trái, 2=Phải)."
+      },
+      {
+        "HMI_Tag": "HMI_LowRoute_Active",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.LowRoute_Active",
+        "Screens": "S01_Overview; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Proposed_V4",
+        "Description": "Hướng ra thùng thấp PLC đang dùng để cập nhật nhãn nhánh động trên S01 và S05."
+      },
+      {
+        "HMI_Tag": "HMI_HighRoute_Active",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.HighRoute_Active",
+        "Screens": "S01_Overview; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Proposed_V4",
+        "Description": "Hướng ra thùng cao PLC đang dùng để cập nhật nhãn nhánh động trên S01 và S05."
+      }
+    ]
+  },
+  "by_status": {
+    "Verified": [
+      {
+        "HMI_Tag": "@UserName",
+        "DataType": "WString",
+        "Connection": "System",
+        "PLC_Source": "WinCC Unified Runtime",
+        "Screens": "S00_Main",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Tên tài khoản đang đăng nhập trên WinCC Unified Runtime."
+      },
+      {
+        "HMI_Tag": "HMI_Page",
+        "DataType": "Int",
+        "Connection": "Internal",
+        "PLC_Source": "Internal (1..6)",
+        "Screens": "S00_Main; S06_About",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Chỉ số trang hiện hành trong Main_Container (1=Overview..6=About) để tô sáng nút NAV."
+      },
+      {
+        "HMI_Tag": "HMI_Mode",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Sts_Mode",
+        "Screens": "S00_Main",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Chế độ vận hành hiện tại (1=Tự động, 2=Bằng tay)."
+      },
+      {
+        "HMI_Tag": "HMI_AlarmWord",
+        "DataType": "Word",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.AlarmWord",
+        "Screens": "S00_Main; S04_Alarms",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Từ cảnh báo 16-bit (Bit 0 = E-Stop, Bit 1 = CycleTimedOut) dùng cho PriorityStatus và AV_Main."
+      },
+      {
+        "HMI_Tag": "HMI_Sts_MachineRunning",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Sts_MachineRunning",
+        "Screens": "S00_Main",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Trạng thái máy tổng hợp (tự động hoặc chạy tay) cho ô IO_Machine."
+      },
+      {
+        "HMI_Tag": "HMI_Start",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_Start",
+        "Screens": "S01_Overview",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Nút KHỞI ĐỘNG (Press=1, Release=0) kích chế độ tự động."
+      },
+      {
+        "HMI_Tag": "HMI_Stop",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_Stop",
+        "Screens": "S01_Overview",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Nút DỪNG (Press=1, Release=0) dừng chế độ tự động."
+      },
+      {
+        "HMI_Tag": "HMI_ReqResetSystem",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.ReqResetSystem",
+        "Screens": "S01_Overview",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Nút ĐẶT LẠI gửi yêu cầu đặt lại dây chuyền, bộ đếm và scene Factory I/O."
+      },
+      {
+        "HMI_Tag": "HMI_Count_High",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Count_Right (%MW22) [v4: DB_HMI.Count_HighBox_Active]",
+        "Screens": "S01_Overview; S03_Trends",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Sản lượng thùng cao (hiện nối Count_Right; bản v4 cần chuyển sang bộ đếm theo loại thùng)."
+      },
+      {
+        "HMI_Tag": "HMI_Count_Low",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Count_Left (%MW20) [v4: DB_HMI.Count_LowBox_Active]",
+        "Screens": "S01_Overview; S03_Trends",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Sản lượng thùng thấp (hiện nối Count_Left; bản v4 cần chuyển sang bộ đếm theo loại thùng)."
+      },
+      {
+        "HMI_Tag": "HMI_Target_High",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Target_High",
+        "Screens": "S01_Overview",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Mục tiêu sản lượng thùng cao."
+      },
+      {
+        "HMI_Tag": "HMI_Target_Low",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Target_Low",
+        "Screens": "S01_Overview",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Mục tiêu sản lượng thùng thấp."
+      },
+      {
+        "HMI_Tag": "HMI_ReqManualMode",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.ReqManualMode",
+        "Screens": "S02_Control",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Yêu cầu chọn chế độ Tự động (0) hoặc Bằng tay (1)."
+      },
+      {
+        "HMI_Tag": "HMI_ManualPermit",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.ManualPermit",
+        "Screens": "S02_Control",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Trạng thái đủ điều kiện điều khiển bằng tay hiển thị trên TXT_ManualPermit."
+      },
+      {
+        "HMI_Tag": "HMI_CmdEntryRun",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_EntryRun",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh chạy băng tải đầu vào ở chế độ bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdEntryStop",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_EntryStop",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh dừng băng tải đầu vào ở chế độ bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdEntryJog",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_EntryJog",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh chạy nhấp (giữ) băng tải đầu vào."
+      },
+      {
+        "HMI_Tag": "HMI_CmdLeftRun",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_LeftRun",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh chạy băng tải nhánh trái ở chế độ bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdLeftStop",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_LeftStop",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh dừng băng tải nhánh trái ở chế độ bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdLeftJog",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_LeftJog",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh chạy nhấp (giữ) băng tải nhánh trái."
+      },
+      {
+        "HMI_Tag": "HMI_CmdRightRun",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_RightRun",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh chạy băng tải nhánh phải ở chế độ bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdRightStop",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_RightStop",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh dừng băng tải nhánh phải ở chế độ bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdRightJog",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_RightJog",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh chạy nhấp (giữ) băng tải nhánh phải."
+      },
+      {
+        "HMI_Tag": "HMI_CmdLoad",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_Load",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh giữ nạp pallet bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdUnload",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_Unload",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh giữ xả pallet bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdTransferLeft",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_TransferLeft",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh giữ chuyển kiện sang trái bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_CmdTransferRight",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Cmd_TransferRight",
+        "Screens": "S02_Control",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Lệnh giữ chuyển kiện sang phải bằng tay."
+      },
+      {
+        "HMI_Tag": "HMI_Edit_DelayLoad",
+        "DataType": "Real",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Edit_DelayLoad_s",
+        "Screens": "S05_Settings",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Ô nhập nháp trễ nạp thùng (0..5 s), thuộc PS_TransferTiming."
+      },
+      {
+        "HMI_Tag": "HMI_Edit_DelayLeft",
+        "DataType": "Real",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Edit_DelayLeft_s",
+        "Screens": "S05_Settings",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Ô nhập nháp giữ chuyển nhánh trái (0.5..5 s), thuộc PS_TransferTiming."
+      },
+      {
+        "HMI_Tag": "HMI_Edit_DelayRight",
+        "DataType": "Real",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Edit_DelayRight_s",
+        "Screens": "S05_Settings",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Ô nhập nháp giữ chuyển nhánh phải (0.5..5 s), thuộc PS_TransferTiming."
+      },
+      {
+        "HMI_Tag": "HMI_Edit_CycleTimeout",
+        "DataType": "Real",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Edit_CycleTimeout_s",
+        "Screens": "S05_Settings",
+        "AccessMode": "ReadWrite",
+        "Status": "Verified",
+        "Description": "Ô nhập nháp timeout chu trình (5..60 s), thuộc PS_TransferTiming."
+      },
+      {
+        "HMI_Tag": "HMI_ReqRecipeApply",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.ReqRecipeApply",
+        "Screens": "S05_Settings",
+        "AccessMode": "Write",
+        "Status": "Verified",
+        "Description": "Nút ÁP DỤNG gửi yêu cầu kiểm tra và nạp công thức vào PLC."
+      },
+      {
+        "HMI_Tag": "HMI_RecipeApplyState",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.RecipeApplyState",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Mã phản hồi áp dụng công thức (0=Init, 1=OK, 2=Máy đang chạy, 3=Tham số sai)."
+      },
+      {
+        "HMI_Tag": "HMI_DelayLoad_Active_ms",
+        "DataType": "DInt",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.DelayLoad_Active_ms",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Giá trị trễ nạp đang dùng (ms) để hiển thị và so sánh với bản nháp."
+      },
+      {
+        "HMI_Tag": "HMI_DelayLeft_Active_ms",
+        "DataType": "DInt",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.DelayLeft_Active_ms",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Giá trị giữ chuyển trái đang dùng (ms) để hiển thị và so sánh với bản nháp."
+      },
+      {
+        "HMI_Tag": "HMI_DelayRight_Active_ms",
+        "DataType": "DInt",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.DelayRight_Active_ms",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Giá trị giữ chuyển phải đang dùng (ms) để hiển thị và so sánh với bản nháp."
+      },
+      {
+        "HMI_Tag": "HMI_CycleTimeout_Active_ms",
+        "DataType": "DInt",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.CycleTimeout_Active_ms",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Giá trị timeout đang dùng (ms) để hiển thị và so sánh với bản nháp."
+      },
+      {
+        "HMI_Tag": "HMI_DI_High",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_High (%I0.0)",
+        "Screens": "S01_Overview; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến thùng cao."
+      },
+      {
+        "HMI_Tag": "HMI_DI_Low",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_Low (%I0.1)",
+        "Screens": "S01_Overview; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến thùng thấp."
+      },
+      {
+        "HMI_Tag": "HMI_DI_Pallet",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_Pallet (%I0.2)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến có pallet."
+      },
+      {
+        "HMI_Tag": "HMI_DI_Loaded",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_Loaded (%I0.3)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến pallet đã nạp."
+      },
+      {
+        "HMI_Tag": "HMI_DI_LeftEntry",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_LeftEntry (%I0.4)",
+        "Screens": "S01_Overview",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến đầu nhánh trái."
+      },
+      {
+        "HMI_Tag": "HMI_DI_RightEntry",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "S_RightEntry (%I0.6)",
+        "Screens": "S01_Overview",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái cảm biến đầu nhánh phải."
+      },
+      {
+        "HMI_Tag": "HMI_DI_Start",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "I_Start (%I1.0)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái đầu vào nút Start vật lý."
+      },
+      {
+        "HMI_Tag": "HMI_DI_Stop",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "I_Stop (%I1.2)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái đầu vào nút Stop (NC)."
+      },
+      {
+        "HMI_Tag": "HMI_DI_EStop",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "I_EStop (%I1.3)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn trạng thái đầu vào nút dừng khẩn E-Stop (NC)."
+      },
+      {
+        "HMI_Tag": "HMI_DI_FIO_Running",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "I_FIO_Running (%I1.5)",
+        "Screens": "S01_Overview; S02_Control",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Trạng thái scene Factory I/O đang Run dùng cho kiểm tra điều kiện cho phép."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Entry",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_ConveyorEntry (%Q0.0)",
+        "Screens": "S01_Overview; S02_Control; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra băng tải đầu vào."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Load",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_Load (%Q0.1)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra nạp pallet."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Unload",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_Unload (%Q0.2)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra xả pallet."
+      },
+      {
+        "HMI_Tag": "HMI_Q_TransferLeft",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_TransferLeft (%Q0.3)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra chuyển trái."
+      },
+      {
+        "HMI_Tag": "HMI_Q_TransferRight",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_TransferRight (%Q0.4)",
+        "Screens": "S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra chuyển phải."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Left",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_ConveyorLeft (%Q0.5)",
+        "Screens": "S02_Control; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra băng tải nhánh trái."
+      },
+      {
+        "HMI_Tag": "HMI_Q_Right",
+        "DataType": "Bool",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "Q_ConveyorRight (%Q0.6)",
+        "Screens": "S02_Control; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Verified",
+        "Description": "Đèn lệnh đầu ra băng tải nhánh phải."
+      }
+    ],
+    "Proposed_V4": [
+      {
+        "HMI_Tag": "HMI_Edit_LowRoute",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Edit_LowRoute",
+        "Screens": "S05_Settings",
+        "AccessMode": "ReadWrite",
+        "Status": "Proposed_V4",
+        "Description": "Symbolic IO field chọn hướng ra nháp cho thùng thấp (TL_Route: 1=Trái, 2=Phải)."
+      },
+      {
+        "HMI_Tag": "HMI_Edit_HighRoute",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.Edit_HighRoute",
+        "Screens": "S05_Settings",
+        "AccessMode": "ReadWrite",
+        "Status": "Proposed_V4",
+        "Description": "Symbolic IO field chọn hướng ra nháp cho thùng cao (TL_Route: 1=Trái, 2=Phải)."
+      },
+      {
+        "HMI_Tag": "HMI_LowRoute_Active",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.LowRoute_Active",
+        "Screens": "S01_Overview; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Proposed_V4",
+        "Description": "Hướng ra thùng thấp PLC đang dùng để cập nhật nhãn nhánh động trên S01 và S05."
+      },
+      {
+        "HMI_Tag": "HMI_HighRoute_Active",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.HighRoute_Active",
+        "Screens": "S01_Overview; S05_Settings",
+        "AccessMode": "Read",
+        "Status": "Proposed_V4",
+        "Description": "Hướng ra thùng cao PLC đang dùng để cập nhật nhãn nhánh động trên S01 và S05."
+      }
+    ],
+    "Proposed_Fault": [
+      {
+        "HMI_Tag": "HMI_FaultWord",
+        "DataType": "Word",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.FaultWord",
+        "Screens": "S00_Main; S04_Alarms",
+        "AccessMode": "Read",
+        "Status": "Proposed_Fault",
+        "Description": "Từ lỗi mở rộng cho danh sách cảnh báo chi tiết (kẹt kiện, lỗi cảm biến, mất kết nối)."
+      },
+      {
+        "HMI_Tag": "HMI_Heartbeat",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.HMI_Heartbeat",
+        "Screens": "S00_Main",
+        "AccessMode": "Write",
+        "Status": "Proposed_Fault",
+        "Description": "Nhịp sống HMI gửi định kỳ xuống PLC để phát hiện mất kết nối và tự nhả lệnh giữ."
+      },
+      {
+        "HMI_Tag": "HMI_PLC_Heartbeat",
+        "DataType": "Int",
+        "Connection": "HMI_Connection_2",
+        "PLC_Source": "DB_HMI.PLC_Heartbeat",
+        "Screens": "S00_Main",
+        "AccessMode": "Read",
+        "Status": "Proposed_Fault",
+        "Description": "Nhịp sống PLC để xác nhận CPU đang ở chế độ RUN và vẫn quét OB1."
+      }
+    ]
+  }
+}

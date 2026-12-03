@@ -1,0 +1,50 @@
+﻿DB_Name,FieldName,DataType,InitValue,RangeOrUnits,Status,Description
+DB_HMI,Cmd_Start,Bool,FALSE,0/1,Verified,Lệnh khởi động chế độ tự động từ nút HMI (bắt cạnh riêng với I_Start).
+DB_HMI,Cmd_Stop,Bool,FALSE,0/1,Verified,Lệnh dừng chế độ tự động từ nút HMI.
+DB_HMI,ReqResetSystem,Bool,FALSE,0/1,Verified,Yêu cầu đặt lại toàn hệ thống từ HMI; FC_ResetSystem xử lý ở đầu OB1.
+DB_HMI,ResetSystemActive,Bool,FALSE,0/1,Verified,"Trạng thái đang đặt lại hệ thống, chặn chạy, xóa bộ đếm CTU và kích xung Q_FIO_Reset."
+DB_HMI,Sts_Mode,Int,1,"1=Auto, 2=Manual",Verified,Mã chế độ vận hành hiện tại đọc bởi HMI_Mode.
+DB_HMI,Sts_MachineRunning,Bool,FALSE,0/1,Verified,Trạng thái máy tổng hợp (M_Run OR các đầu ra cơ cấu) hiển thị trên S00_Main.
+DB_HMI,AlarmWord,Word,16#0000,"Bit0=EStop, Bit1=Timeout",Verified,"Từ cảnh báo 16-bit: %X0 = NOT I_EStop, %X1 = CycleTimedOut."
+DB_HMI,ReqManualMode,Bool,FALSE,0/1,Verified,Yêu cầu chuyển chế độ Auto (FALSE) / Manual (TRUE) gửi vào FC_ModeSelect.
+DB_HMI,ManualPermit,Bool,FALSE,0/1,Verified,Điều kiện cho phép điều khiển bằng tay do FC_ManualEntry tính toán.
+DB_HMI,Target_High,Int,20,0..9999 kiện,Verified,Mục tiêu sản lượng thùng cao hiển thị trên S01_Overview.
+DB_HMI,Target_Low,Int,20,0..9999 kiện,Verified,Mục tiêu sản lượng thùng thấp hiển thị trên S01_Overview.
+DB_HMI,Cmd_EntryRun,Bool,FALSE,0/1,Verified,Lệnh chạy băng tải đầu vào ở chế độ bằng tay.
+DB_HMI,Cmd_EntryStop,Bool,FALSE,0/1,Verified,Lệnh dừng băng tải đầu vào ở chế độ bằng tay.
+DB_HMI,Cmd_EntryJog,Bool,FALSE,0/1 (giữ),Verified,Lệnh chạy nhấp (Jog) băng tải đầu vào khi giữ nút.
+DB_HMI,Cmd_LeftRun,Bool,FALSE,0/1,Verified,Lệnh chạy băng tải nhánh trái ở chế độ bằng tay.
+DB_HMI,Cmd_LeftStop,Bool,FALSE,0/1,Verified,Lệnh dừng băng tải nhánh trái ở chế độ bằng tay.
+DB_HMI,Cmd_LeftJog,Bool,FALSE,0/1 (giữ),Verified,Lệnh chạy nhấp (Jog) băng tải nhánh trái khi giữ nút.
+DB_HMI,Cmd_RightRun,Bool,FALSE,0/1,Verified,Lệnh chạy băng tải nhánh phải ở chế độ bằng tay.
+DB_HMI,Cmd_RightStop,Bool,FALSE,0/1,Verified,Lệnh dừng băng tải nhánh phải ở chế độ bằng tay.
+DB_HMI,Cmd_RightJog,Bool,FALSE,0/1 (giữ),Verified,Lệnh chạy nhấp (Jog) băng tải nhánh phải khi giữ nút.
+DB_HMI,Cmd_Load,Bool,FALSE,0/1 (giữ),Verified,Lệnh nạp pallet bằng tay (loại trừ lẫn nhau với Unload/Transfer).
+DB_HMI,Cmd_Unload,Bool,FALSE,0/1 (giữ),Verified,Lệnh xả pallet bằng tay (loại trừ lẫn nhau với Load/Transfer).
+DB_HMI,Cmd_TransferLeft,Bool,FALSE,0/1 (giữ),Verified,Lệnh chuyển trái bằng tay (loại trừ lẫn nhau với Load/Unload/TransferRight).
+DB_HMI,Cmd_TransferRight,Bool,FALSE,0/1 (giữ),Verified,Lệnh chuyển phải bằng tay (loại trừ lẫn nhau với Load/Unload/TransferLeft).
+DB_HMI,Edit_DelayLoad_s,Real,1.0,0.0..5.0 s,Verified,Giá trị nháp trễ nạp thùng trước khi áp dụng.
+DB_HMI,Edit_DelayLeft_s,Real,2.0,0.5..5.0 s,Verified,Giá trị nháp thời gian giữ chuyển nhánh trái trước khi áp dụng.
+DB_HMI,Edit_DelayRight_s,Real,2.0,0.5..5.0 s,Verified,Giá trị nháp thời gian giữ chuyển nhánh phải trước khi áp dụng.
+DB_HMI,Edit_CycleTimeout_s,Real,15.0,5.0..60.0 s,Verified,Giá trị nháp timeout chu trình nạp/chuyển trước khi áp dụng.
+DB_HMI,DelayLoad_Active,Time,T#1s,0..5000 ms,Verified,Thời gian trễ nạp đang dùng trong FB_CycleTiming.
+DB_HMI,DelayLeft_Active,Time,T#2s,500..5000 ms,Verified,Thời gian giữ chuyển trái đang dùng trong PLC.
+DB_HMI,DelayRight_Active,Time,T#2s,500..5000 ms,Verified,Thời gian giữ chuyển phải đang dùng trong PLC.
+DB_HMI,CycleTimeout_Active,Time,T#15s,5000..60000 ms,Verified,Thời gian timeout chu trình đang dùng trong FB_CycleTiming.
+DB_HMI,DelayLoad_Active_ms,DInt,1000,0..5000 ms,Verified,Giá trị trễ nạp đang dùng dạng DInt để HMI đọc và so sánh.
+DB_HMI,DelayLeft_Active_ms,DInt,2000,500..5000 ms,Verified,Giá trị giữ chuyển trái đang dùng dạng DInt để HMI đọc và so sánh.
+DB_HMI,DelayRight_Active_ms,DInt,2000,500..5000 ms,Verified,Giá trị giữ chuyển phải đang dùng dạng DInt để HMI đọc và so sánh.
+DB_HMI,CycleTimeout_Active_ms,DInt,15000,5000..60000 ms,Verified,Giá trị timeout đang dùng dạng DInt để HMI đọc và so sánh.
+DB_HMI,ReqRecipeApply,Bool,FALSE,0/1,Verified,Yêu cầu áp dụng công thức từ S05; FC_ApplyRecipe xử lý và tự xóa.
+DB_HMI,RecipeApplyState,Int,0,"0=Init, 1=OK, 2=Running, 3=Invalid",Verified,Kết quả kiểm tra áp dụng công thức từ FC_ApplyRecipe.
+DB_HMI,LoadDelayDone,Bool,FALSE,0/1,Verified,"Bit hoàn tất trễ nạp từ FB_CycleTiming, cho phép chạy Q_Load và băng tải đầu vào."
+DB_HMI,CycleTimedOut,Bool,FALSE,0/1,Verified,"Bit báo quá thời gian nạp/chuyển từ FB_CycleTiming, ghi vào AlarmWord.%X1."
+DB_HMI,Edit_LowRoute,Int,1,"1=Trái, 2=Phải",Proposed_V4,Hướng ra nháp cho thùng thấp trên S05_Settings (bổ sung vào PS_TransferTiming).
+DB_HMI,Edit_HighRoute,Int,2,"1=Trái, 2=Phải",Proposed_V4,Hướng ra nháp cho thùng cao trên S05_Settings (bổ sung vào PS_TransferTiming).
+DB_HMI,LowRoute_Active,Int,1,"1=Trái, 2=Phải",Proposed_V4,"Hướng ra thùng thấp PLC đang áp dụng, dùng cho FC_RouteSelect và nhãn S01."
+DB_HMI,HighRoute_Active,Int,2,"1=Trái, 2=Phải",Proposed_V4,"Hướng ra thùng cao PLC đang áp dụng, dùng cho FC_RouteSelect và nhãn S01."
+DB_HMI,Count_HighBox_Active,Int,0,0..32767 kiện,Proposed_V4,"Bộ đếm thùng cao theo loại kiện hàng, tránh sai lệch khi đảo nhánh ra."
+DB_HMI,Count_LowBox_Active,Int,0,0..32767 kiện,Proposed_V4,"Bộ đếm thùng thấp theo loại kiện hàng, tránh sai lệch khi đảo nhánh ra."
+DB_HMI,FaultWord,Word,16#0000,Bitmask lỗi mở rộng,Proposed_Fault,"Từ trạng thái lỗi mở rộng: Bit0=EStop, Bit1=Timeout, Bit2=Jam, Bit3=SensorMismatch, Bit4=FIOStop, Bit5=HMI_CommLoss."
+DB_HMI,HMI_Heartbeat,Int,0,0..32767,Proposed_Fault,Biến nhịp sống từ HMI gửi xuống PLC để phát hiện mất kết nối và nhả lệnh giữ.
+DB_HMI,PLC_Heartbeat,Int,0,0..32767,Proposed_Fault,Biến nhịp sống PLC tăng định kỳ để HMI xác nhận CPU đang quét OB1.

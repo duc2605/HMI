@@ -1,0 +1,40 @@
+﻿TagName,Address,DataType,Category,Direction,FactoryIO_Point,Status,Description
+S_High,%I0.0,Bool,Input,IN,BitInput0: High sensor,Verified,Cảm biến phát hiện thùng cao trên băng tải đầu vào (TRUE khi có vật cao).
+S_Low,%I0.1,Bool,Input,IN,BitInput1: Low sensor,Verified,Cảm biến phát hiện thùng thấp trên băng tải đầu vào (thùng cao có thể tác động cả S_High và S_Low).
+S_Pallet,%I0.2,Bool,Input,IN,BitInput2: Pallet sensor,Verified,Cảm biến phát hiện pallet tới vị trí đầu bàn nạp.
+S_Loaded,%I0.3,Bool,Input,IN,BitInput3: Loaded,Verified,Cảm biến xác nhận pallet đã vào đúng vị trí nạp trên cụm chuyển xích.
+S_LeftEntry,%I0.4,Bool,Input,IN,BitInput4: At left entry,Verified,Cảm biến phát hiện kiện hàng tại đầu nhánh trái.
+S_LeftExit,%I0.5,Bool,Input,IN,BitInput5: At left exit,Verified,Cảm biến phát hiện kiện hàng tại cuối nhánh trái (cạnh lên dùng cho bộ đếm Count_Left).
+S_RightEntry,%I0.6,Bool,Input,IN,BitInput6: At right entry,Verified,Cảm biến phát hiện kiện hàng tại đầu nhánh phải.
+S_RightExit,%I0.7,Bool,Input,IN,BitInput7: At right exit,Verified,Cảm biến phát hiện kiện hàng tại cuối nhánh phải (cạnh lên dùng cho bộ đếm Count_Right).
+I_Start,%I1.0,Bool,Input,IN,"BitInput8: Start (ShortCircuit=True, UseForcedValue=True)",Verified,Nút nhấn khởi động vật lý trên tủ điện Factory I/O. Trong scene đã lưu đang có ShortCircuit=True và UseForcedValue=True nên luôn TRUE.
+I_Reset,%I1.1,Bool,Input,IN,BitInput9: Reset,Verified,Nút nhấn đặt lại vật lý trên tủ điện Factory I/O.
+I_Stop,%I1.2,Bool,Input,IN,BitInput10: Stop,Verified,"Nút dừng thường đóng (NC): TRUE khi mạch bình thường, FALSE khi tác động dừng."
+I_EStop,%I1.3,Bool,Input,IN,BitInput11: Emergency stop,Verified,"Nút dừng khẩn thường đóng (NC): TRUE khi mạch an toàn bình thường, FALSE khi nhấn E-Stop."
+I_Auto,%I1.4,Bool,Input,IN,BitInput12: Auto,Verified,Công tắc chọn chế độ tự động vật lý trên tủ điện Factory I/O.
+I_FIO_Running,%I1.5,Bool,Input,IN,BitInput13: FACTORY I/O (RunInput),Verified,Tín hiệu hệ thống Factory I/O báo scene đang ở trạng thái Run (tham gia liên động tự động và bằng tay).
+Q_ConveyorEntry,%Q0.0,Bool,Output,OUT,BitOutput0: Conveyor entry,Verified,Lệnh chạy băng tải đầu vào đưa thùng tới vị trí đo chiều cao và nạp.
+Q_Load,%Q0.1,Bool,Output,OUT,BitOutput1: Load,Verified,Lệnh nạp pallet vào cụm chuyển xích (chạy sau khi hết trễ LoadDelayDone ở chế độ tự động).
+Q_Unload,%Q0.2,Bool,Output,OUT,BitOutput2: Unload,Verified,Lệnh xả/đẩy ngược pallet trên cụm chuyển xích (dùng trong chế độ bằng tay).
+Q_TransferLeft,%Q0.3,Bool,Output,OUT,BitOutput3: Transf. left,Verified,Lệnh chuyển kiện hàng sang nhánh trái trên cụm chuyển xích.
+Q_TransferRight,%Q0.4,Bool,Output,OUT,BitOutput4: Transf. right,Verified,Lệnh chuyển kiện hàng sang nhánh phải trên cụm chuyển xích.
+Q_ConveyorLeft,%Q0.5,Bool,Output,OUT,BitOutput5: Conveyor left,Verified,Lệnh chạy băng tải nhánh trái.
+Q_ConveyorRight,%Q0.6,Bool,Output,OUT,BitOutput6: Conveyor right,Verified,Lệnh chạy băng tải nhánh phải.
+Q_StartLight,%Q0.7,Bool,Output,OUT,BitOutput7: Start light,Verified,Đèn báo trạng thái chạy trên nút Start tủ điện Factory I/O.
+Q_ResetLight,%Q1.0,Bool,Output,OUT,BitOutput8: Reset light,Verified,Đèn báo trên nút Reset tủ điện Factory I/O.
+Q_StopLight,%Q1.1,Bool,Output,OUT,BitOutput9: Stop light,Verified,Đèn báo trạng thái dừng trên nút Stop tủ điện Factory I/O.
+Q_FIO_Reset,%Q1.2,Bool,Output,OUT,BitOutput10: FACTORY I/O (ResetOutput),Verified,Xung 500 ms do FB_CycleTiming tạo để đặt lại scene Factory I/O về trạng thái ban đầu.
+Q_FIO_Counter,%QW30,Int,Output,OUT,"NumericOutput0: Counter (Offset=30, UseWords=True)",Observed_Scene,"Điểm hiển thị bộ đếm số trên tủ điện Factory I/O được ánh xạ tại NumericOutput0 offset 30 (UseWords=True), chưa khai báo trong Instance_1_Tags.JSON."
+M_Run,%M10.0,Bool,Memory,INTERNAL,,Verified,Cờ trạng thái dây chuyền đang chạy chế độ tự động.
+M_Loading,%M10.1,Bool,Memory,INTERNAL,,Verified,Cờ trạng thái đang thực hiện chu trình nạp pallet lên cụm chuyển xích.
+M_HighBox,%M10.2,Bool,Memory,INTERNAL,,Verified,"Cờ chốt kết quả nhận dạng thùng cao cho kiện hàng hiện tại (TRUE = thùng cao, FALSE = thùng thấp)."
+M_GoRight,%M10.3,Bool,Memory,INTERNAL,,Verified,Cờ trạng thái đang chuyển kiện hàng sang nhánh phải.
+M_GoLeft,%M10.4,Bool,Memory,INTERNAL,,Verified,Cờ trạng thái đang chuyển kiện hàng sang nhánh trái.
+Count_Left,%MW20,Int,Memory,INTERNAL,,Verified,Bộ đếm kiện hàng đi qua nhánh trái (hiện ánh xạ sang HMI_Count_Low theo logic cố định).
+Count_Right,%MW22,Int,Memory,INTERNAL,,Verified,Bộ đếm kiện hàng đi qua nhánh phải (hiện ánh xạ sang HMI_Count_High theo logic cố định).
+Count_HighBox,%MW24,Int,Memory,INTERNAL,,Proposed_V4,Bộ đếm đề xuất theo loại thùng cao độc lập với nhánh vật lý khi cho phép đảo hướng v4.
+Count_LowBox,%MW26,Int,Memory,INTERNAL,,Proposed_V4,Bộ đếm đề xuất theo loại thùng thấp độc lập với nhánh vật lý khi cho phép đảo hướng v4.
+M_FaultActive,%M11.0,Bool,Memory,INTERNAL,,Proposed_Fault,Cờ tổng hợp đề xuất báo hệ thống đang có lỗi được phát hiện bởi FC_FaultMonitor.
+M_JamFault,%M11.1,Bool,Memory,INTERNAL,,Proposed_Fault,Cờ đề xuất báo kẹt kiện hàng trên nhánh trái/phải hoặc cụm nạp quá thời gian cho phép.
+M_SensorFault,%M11.2,Bool,Memory,INTERNAL,,Proposed_Fault,Cờ đề xuất báo lỗi logic cảm biến (ví dụ S_High=TRUE khi S_Low=FALSE hoặc cảm biến kẹt TRUE).
+M_CommFault,%M11.3,Bool,Memory,INTERNAL,,Proposed_Fault,Cờ đề xuất báo mất nhịp heartbeat HMI hoặc mất tín hiệu I_FIO_Running khi đang chạy.

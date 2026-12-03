@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-labelledby="title desc">
+  <title id="title">Kết nối mô phỏng băng tải</title>
+  <desc id="desc">Factory I/O trao đổi tín hiệu vào và ra với PLC S7-1200 chạy trong PLCSIM. WinCC Unified gửi lệnh và đọc trạng thái PLC.</desc>
+  <rect width="1200" height="240" rx="20" fill="#102D30"/>
+  <g stroke="#9BD7CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M318 90h168m-12-10 12 10-12 10m-144-20-12 10 12 10"/>
+    <path d="M714 90h168m-12-10 12 10-12 10m-144-20-12 10 12 10"/>
+    <rect x="147" y="72" width="98" height="36" rx="7"/>
+    <path d="M162 81v18m17-18v18m17-18v18m17-18v18m17-18v18"/>
+    <rect x="551" y="56" width="98" height="67" rx="8"/>
+    <path d="M551 79h98m-78 13v15m19-15v15m19-15v15m19-15v15"/>
+    <rect x="954" y="55" width="100" height="63" rx="8"/>
+    <path d="M981 131h46m-23-13v13m-34-40h15l10-15 12 23 10-8h21"/>
+  </g>
+  <g fill="#F1FAF8" text-anchor="middle" font-family="system-ui, sans-serif">
+    <g font-weight="700" font-size="37">
+      <text x="196" y="175">Factory I/O</text>
+      <text x="600" y="175">PLC S7-1200</text>
+      <text x="1004" y="175">WinCC Unified</text>
+    </g>
+    <g font-size="26" fill="#BCD8D3">
+      <text x="196" y="212">Scene băng tải</text>
+      <text x="600" y="212">S7-PLCSIM</text>
+      <text x="1004" y="212">PC Runtime</text>
+    </g>
+  </g>
+</svg>

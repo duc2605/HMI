@@ -43,19 +43,16 @@ def main():
     base = "https://github.com/" + repository
     latest = commits[0]
     local_date = datetime.fromisoformat(latest[1]).astimezone(timezone(timedelta(hours=7)))
-    lines = [START, "## Cập nhật tự động từ GitHub", "",
-             "> Mục này phản ánh lịch sử Git. Đánh giá hoàn thành và kết quả chạy thử ở các phần bên dưới thuộc mốc đánh giá thủ công, cần được nhóm xác nhận lại khi có thay đổi.", "",
+    lines = [START, "Các commit tại lần cập nhật tự động gần nhất.", "",
              "- **Thời điểm commit nguồn mới nhất:** " + local_date.strftime("%d/%m/%Y %H:%M") + " (UTC+7).",
              f"- **Phiên bản nguồn:** [`{latest[0][:7]}`]({base}/commit/{latest[0]}).",
              "- **Nội dung cập nhật:** " + cell(latest[2]) + ".", "",
-             "### 15 thay đổi gần nhất của người phát triển", "",
-             "Nội dung dưới đây lấy từ thông điệp commit do người thực hiện ghi, chưa phải kết quả nghiệm thu tự động.", "",
-             "| Ngày (UTC+7) | Commit | Nội dung | Ghi chú/kết quả do người thực hiện ghi |",
+             "| Ngày (UTC+7) | Commit | Nội dung | Mô tả commit |",
              "|---|---|---|---|"]
     for sha, date, subject, body in commits:
         day = datetime.fromisoformat(date).astimezone(timezone(timedelta(hours=7))).strftime("%d/%m/%Y")
         lines.append(f"| {day} | [`{sha[:7]}`]({base}/commit/{sha}) | {cell(subject)} | {cell(body) or 'Chưa ghi thêm'} |")
-    lines += ["", "Muốn bổ sung kết quả thử nghiệm vào mục này, ghi chúng trong phần mô tả commit. Cập nhật trực tiếp các phần đánh giá bên dưới khi đã xác nhận chức năng.", END]
+    lines.append(END)
     block = "\n".join(lines)
     if report.count(START) != report.count(END) or report.count(START) > 1:
         raise ValueError("Moc AUTO-PROGRESS bi thieu hoac trung")

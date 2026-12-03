@@ -1,196 +1,92 @@
-# Báo cáo tiến độ dự án HMI băng tải phân loại
+# Tiến độ HMI băng tải phân loại
 
-**Nhóm thực hiện:** Nhóm 2
-**Cập nhật thủ công:** 03/12/2026, múi giờ Asia/Saigon
-**Kho mã:** [duc2605/HMI](https://github.com/duc2605/HMI)
+*Nhóm 2 · Ghi nhận ngày 03/12/2026 (UTC+7)*
 
-## 1. Phạm vi và mức xác nhận
+Nhóm đã chạy thử dây chuyền phân loại trên mô phỏng. Thùng thấp đi sang trái, thùng cao đi sang phải. Việc cần kiểm tra trước là độ trễ đèn và ô trạng thái ở trang **Điều khiển**.
 
-Dự án hiện dùng **WinCC Unified**, không camera, mô phỏng PLC S7-1200 và scene Factory I/O hai nhánh phân loại thùng cao/thấp. Quy trình Comfort/Advanced, video và launcher trong báo cáo tháng 10 là lịch sử, không còn là hướng triển khai hiện tại.
+## Tổng quan và đặt lại dây chuyền
 
-Báo cáo dựa trên ảnh Runtime/PLC và các lượt thử do người thực hiện ghi nhận. Đã thử Tổng quan, Đặt lại scene và điều khiển bằng tay trên máy phát triển. Độ trễ hiển thị ở S02 và đồ thị S03 còn cần xác nhận. Chưa có biên bản thử toàn bộ trên thiết bị thật hoặc chạy dài hạn.
+<a href="HMI_Unified_ScreenWindow_2026-11-27/Previews/S01_Overview_v4_MINH_HOA.png"><img src="HMI_Unified_ScreenWindow_2026-11-27/Previews/S01_Overview_v4_MINH_HOA.png" width="100%" alt="Trang Tổng quan với sơ đồ hai nhánh băng tải, các nút vận hành và bảng sản lượng."></a>
 
-## 2. Cấu hình hiện tại
+*Bản xem trước S01 v4. Các con số trong ảnh dùng để minh họa bố cục.*
 
-| Thành phần | Cấu hình/vai trò |
-|---|---|
-| TIA Portal | V20, WinCC Unified Engineering |
-| PLC | `PLC_1 — CPU 1211C DC/DC/DC`, S7-PLCSIM V20 |
-| HMI đang phát triển | `HMI_2 — MTP700 Unified Comfort`, 800 × 480 |
-| HMI chạy thử trên PC | WinCC Unified PC Runtime V20 Second Edition, WebRH trên Edge |
-| Kết nối HMI–PLC | `HMI_Connection_2`; PLC 192.168.0.1, HMI 192.168.0.3 |
-| Mô hình | Factory I/O 2.5.10, scene `Nhom2_IOFactory_Version1.factoryio` |
-| Khởi động mô phỏng | Bấm ▶ trên Factory I/O trước, sau đó Start/Stop trên HMI |
+Trên **Tổng quan (S01)**, nhóm đã thử **Khởi động**, **Dừng** và **Đặt lại**. Khi thùng qua cảm biến cuối nhánh, PLC tăng `Count_Left` ở nhánh trái hoặc `Count_Right` ở nhánh phải. Khi thùng cao đi qua cụm đo, cả hai đèn cảm biến cao/thấp có thể cùng sáng vì HMI hiển thị tín hiệu trực tiếp từ cảm biến.
 
-Luồng dữ liệu: **Factory I/O ↔ Siemens S7-PLCSIM ↔ PLC mô phỏng ↔ WinCC Unified**.
+<img src="assets/readme/luong-dat-lai.svg" width="100%" alt="Bấm Đặt lại trên HMI. PLC dừng dây chuyền, đưa hai bộ đếm về 0 rồi phát xung 500 ms để trả scene Factory I/O về trạng thái ban đầu.">
 
-## 3. Tiến độ theo màn hình
+Khi bấm **Đặt lại**, PLC dừng dây chuyền, đưa hai bộ đếm về 0 và phát xung 500 ms ở `Q_FIO_Reset (%Q1.2)` để trả scene về trạng thái ban đầu. Sau đó HMI về **Tự động** và chờ lệnh khởi động. Tham số thời gian và mục tiêu sản lượng vẫn được giữ.
 
-| Màn hình | Kết quả hiện có | Mức xác nhận/phần còn lại |
-|---|---|---|
-| **S00_Main — Khung chung** | Thanh trạng thái PLC/máy/chế độ, đăng nhập, cảnh báo ưu tiên và sáu nút điều hướng. `Main_Container` hiển thị trang con. | Có ảnh chạy thử. S00 là màn hình khởi động, `S06_About` là nội dung mở đầu. |
-| **S01_Overview — Tổng quan** | Sơ đồ phân loại, cảm biến, Khởi động/Dừng/Đặt lại, bộ đếm, mục tiêu và mức hoàn thành. | Đã thử khởi động, dừng và trả scene về ban đầu. Bộ đếm vẫn theo nhánh vật lý. |
-| **S02_Control — Điều khiển** | Tự động/Bằng tay, Chạy/Dừng/Chạy nhấp cho ba băng tải, nút giữ cho nạp/xả/chuyển trái/phải, báo điều kiện và trạng thái đầu ra. | Đã thử chuyển chế độ và điều khiển. Người thực hiện báo đèn và ô trạng thái băng tải cập nhật trễ khoảng 1 giây. |
-| **S03_Trends — Đồ thị** | Có bố cục với chỗ đặt đồ thị và ba ô sản lượng. Đã hướng dẫn gắn `HMI_Count_High` và `HMI_Count_Low` vào Trend control. | Chưa xác nhận đồ thị chạy trong Runtime. Lưu lịch sử cần cấu hình nhật ký nếu có yêu cầu. |
-| **S04_Alarms — Cảnh báo** | Có trang riêng. Cảnh báo ưu tiên xem được từ khung chung. | Cần hoàn thiện danh sách cảnh báo, thao tác xác nhận và kiểm tra phát/hết cảnh báo. |
-| **S05_Settings — Cài đặt** | Tái sử dụng giám sát 7 DI/7 DQ, bốn ô thời gian, giá trị đang dùng và popup công thức. | Đã thử công thức thời gian ở bố cục trước. Cần kiểm tra lại trên S05 sau khi chuyển trang. Chọn nhánh ra cho từng loại thùng còn trong kế hoạch. |
-| **S06_About — Giới thiệu** | Giới thiệu đề tài và thiết bị. | Bảng tên thành viên để trống theo thống nhất, sẽ điền khi có danh sách. |
+## Điều khiển bằng tay
 
-Màu trung tính là quy ước thiết kế theo hướng ISA-101, không phải bộ RGB bắt buộc của tiêu chuẩn.
+<a href="HMI_Unified_ScreenWindow_2026-11-27/Previews/S02_Control_v4_MINH_HOA.png"><img src="HMI_Unified_ScreenWindow_2026-11-27/Previews/S02_Control_v4_MINH_HOA.png" width="100%" alt="Trang Điều khiển với nút chuyển chế độ, ba cụm điều khiển băng tải và các nút giữ để nạp, xả, chuyển trái hoặc phải."></a>
 
-## 4. Tổng quan, đặt lại và điều khiển
+*Bản xem trước S02 v4.*
 
-### S01 — Tổng quan
+Nhóm đã thử chuyển chế độ và điều khiển ba băng tải. Mỗi băng tải có nút **Chạy**, **Dừng** và **Chạy nhấp**. Các cơ cấu nạp, xả và chuyển trái/phải chạy khi giữ nút. Khi rời S02, HMI gửi lệnh dừng băng tải và xóa lệnh giữ. Lệnh giữ hiện chưa có cơ chế giám sát riêng khi HMI mất kết nối.
 
-- Tách hai bộ bắt cạnh Start vật lý và HMI; xử lý trường hợp Start vật lý giữ TRUE khiến HMI không tạo cạnh khởi động.
-- `M_Run` biểu diễn chạy tự động. Trạng thái **Máy** trên `S00_Main` dùng `DB_HMI.Sts_MachineRunning`, tổng hợp `M_Run` và các đầu ra cơ cấu để hiển thị cả khi có lệnh chạy tay.
-- Cảm biến cao/thấp hiển thị bit thô; thùng cao có thể làm cả hai tác động. Đèn có vật tại nhánh và đèn lệnh đầu ra mang ý nghĩa khác nhau.
-- Thùng cao → phải → `Count_Right (%MW22)`; thùng thấp → trái → `Count_Left (%MW20)`. Bộ đếm kiểu Int, reset qua PLC.
-- Tổng sản lượng/phần trăm lấy từ giá trị thực. Mục tiêu 40/20 từng dùng để thử, không phải số liệu năng suất nghiệm thu.
-- Chất lượng tag dùng cho trạng thái mất/chờ dữ liệu; chưa có heartbeat độc lập xác nhận PLC còn quét.
-- Cảnh báo ưu tiên và đăng nhập nằm trên `S00_Main`. Tên người dùng lấy từ Runtime.
+Đèn và ô chữ theo dõi **lệnh đầu ra PLC**. Trong lượt thử, chúng đổi chậm khoảng 1 giây. Lần thử tiếp theo sẽ đối chiếu thời điểm PLC tắt đầu ra, băng tải trong Factory I/O dừng và HMI đổi trạng thái.
 
-### Đặt lại dây chuyền và scene
+## Các màn hình còn lại
 
-Nút **ĐẶT LẠI** gửi `DB_HMI.ReqResetSystem`. `FC_ResetSystem` xử lý yêu cầu ở đầu vòng quét. `ResetSystemActive` chặn chạy và đưa hai bộ đếm về 0 qua chân `R` của CTU. `FB_CycleTiming` tạo xung 500 ms ở `Q_FIO_Reset (%Q1.2)`, nối tới actuator **FACTORY I/O (Reset)** trong driver.
+| Màn hình | Tình hình hiện tại |
+| --- | --- |
+| **S00 · Khung chung** | Có ảnh chạy thử thanh trạng thái, đăng nhập, cảnh báo ưu tiên và điều hướng. Khi mở Runtime, khung nạp S06 trước. |
+| **S03 · Đồ thị** | Có bố cục và hướng dẫn gắn hai bộ đếm. Cần thử đồ thị trên Runtime. Nếu cần xem lại dữ liệu cũ, phải cấu hình nhật ký. |
+| **S04 · Cảnh báo** | Cảnh báo ưu tiên xem được trên S00. Cần hoàn thiện danh sách S04 rồi thử phát, xác nhận và kiểm tra trạng thái khi hết lỗi. |
+| **S05 · Cài đặt** | Có giám sát 7 đầu vào, 7 đầu ra và bốn ô thời gian. Công thức đã được thử ở bố cục trước, cần kiểm tra lại trên S05. Đổi nhánh ra và đếm theo loại thùng vẫn thuộc kế hoạch v4. |
+| **S06 · Giới thiệu** | Đã có phần giới thiệu đề tài và thiết bị. Còn chờ danh sách thành viên. |
 
-Nhóm đã thử trả scene và các thùng về trạng thái ban đầu. HMI trở về Tự động, dây chuyền dừng và chờ lệnh khởi động mới. Tham số thời gian và mục tiêu đang dùng được giữ lại.
+Trên S05, **Write to PLC** nạp công thức vào các ô nháp. Sau khi dừng dây chuyền và các cơ cấu chạy tay, bấm **Áp dụng** để PLC kiểm tra cả bốn giá trị rồi cập nhật cùng lúc. Timeout chỉ theo dõi công đoạn nạp/chuyển. Khi hết giờ, PLC báo cảnh báo và dây chuyền tiếp tục theo logic đang chạy. Bản ghi công thức trong Runtime cần Export/Import riêng khi chuyển máy.
 
-### S02 — Điều khiển bằng tay và báo trạng thái
+## Máy chạy thử
 
-- `FC_ModeSelect` xử lý yêu cầu chuyển chế độ khi tự động đang dừng. `FC_ManualEntry` tính `ManualPermit` từ chế độ, điều kiện Stop/dừng khẩn, trạng thái chạy của Factory I/O và yêu cầu đặt lại.
-- Ba băng tải có lệnh Chạy/Dừng và Chạy nhấp. Nạp, Xả, Chuyển trái và Chuyển phải hoạt động khi giữ nút. Khối PLC xử lý bốn lệnh cơ cấu theo nguyên tắc loại trừ nhau.
-- Khi rời S02, sự kiện `Cleared` gửi yêu cầu dừng băng tải và xóa các lệnh giữ. Chưa có cơ chế giám sát mất liên lạc HMI độc lập cho lệnh giữ.
-- Đèn và ô chữ theo dõi lệnh đầu ra PLC. Ba nút Chạy/Dừng/Chạy nhấp dùng màu cố định theo thiết kế. Cần thử lại chu kỳ đọc 100 ms trên các tag đầu ra và kiểm tra trigger của ô chữ trước khi chốt độ trễ.
+Nhóm dùng **TIA Portal V20**, **S7-PLCSIM V20** với CPU 1211C DC/DC/DC, **Factory I/O 2.5.10** và **WinCC Unified PC Runtime V20 Second Edition** qua WebRH trên Edge. Dự án cấu hình HMI MTP700 Unified Comfort (800 × 480). Cần bấm ▶ trong Factory I/O trước khi bấm **Khởi động** trên HMI.
 
-## 5. S05 — Tham số, công thức và thời gian
+Driver từng báo đã kết nối nhưng PLC đọc đầu vào toàn FALSE. Sau khi cài Factory I/O 2.5.10, nhóm đã chạy được mô hình. WebRH cũng đã mở được sau lỗi IIS 500.19, nhưng nhóm chưa xác định thao tác nào xử lý dứt điểm.
 
-| Tham số | Biến nhập Real trong `DB_HMI` | Biến đang dùng Time | Giới hạn (s) |
-|---|---|---|---|
-| Trễ nạp | `Edit_DelayLoad_s` | `DelayLoad_Active` | 0–5 |
-| Giữ chuyển trái | `Edit_DelayLeft_s` | `DelayLeft_Active` | 0,5–5 |
-| Giữ chuyển phải | `Edit_DelayRight_s` | `DelayRight_Active` | 0,5–5 |
-| Timeout nạp/chuyển | `Edit_CycleTimeout_s` | `CycleTimeout_Active` | 5–60 |
+Các lượt thử đến nay đều trên máy phát triển. Nhóm còn phải thử trên máy thứ hai, trên PLC/HMI thật, kiểm tra phân quyền và chạy dài hạn.
 
-Các ô nhập là IO field, Mode Input/output, một chữ số thập phân. Các biến DInt `DelayLoad_Active_ms`, `DelayLeft_Active_ms`, `DelayRight_Active_ms`, `CycleTimeout_Active_ms` cung cấp giá trị đọc lại cho HMI.
+## Việc làm tiếp
 
-`FC_ApplyRecipe` nhận rồi xóa `ReqRecipeApply`; kiểm tra cả bốn giá trị trước khi chuyển giây sang Time. Toàn bộ nhóm được áp dụng cùng nhau khi `M_Run = FALSE`.
+1. Đo lại độ trễ S02 trên cả ba băng tải. Kiểm tra chu kỳ đọc tag đầu ra và sự kiện cập nhật ô chữ.
+2. Chạy đồ thị S03 với hai bộ đếm và thử vòng đời cảnh báo trên S04.
+3. Thử lại bốn tham số trên S05. Khi bổ sung đổi nhánh, cần khóa việc đổi lúc cơ cấu còn chạy hoặc thùng còn trên dây chuyền, rồi kiểm tra bộ đếm theo loại thùng.
+4. Điền danh sách nhóm, rà nhãn tiếng Việt và lưu ảnh chạy thử. Clone dự án sang máy khác, dựng lại Runtime và thử chuyển công thức đã lưu.
 
-| `RecipeApplyState` | Ý nghĩa |
-|---|---|
-| 0 | Khởi tạo/chưa có kết quả mới |
-| 1 | PLC đã chấp nhận |
-| 2 | Từ chối vì tự động đang chạy |
-| 3 | Từ chối vì có tham số ngoài giới hạn |
+## Tài liệu tra cứu
 
-HMI so sánh giá trị nháp/đang dùng để hiện **ĐANG DÙNG / CHỜ ÁP DỤNG / HÃY DỪNG MÁY / THAM SỐ SAI**. Nút ÁP DỤNG có điều kiện chất lượng dữ liệu, máy dừng và tham số hợp lệ; PLC kiểm tra độc lập khi nhận yêu cầu.
+- [Giới thiệu dự án và cách chạy mô phỏng](README.md)
+- [Bảng địa chỉ PLC và I/O](Engineering_Docs/01_PLC_Tags/README.md) · [Logic điều khiển, reset và timer](Engineering_Docs/03_PLC_Functions/README.md)
+- [Vận hành và áp dụng công thức](Engineering_Docs/05_Operation_Guide/README.md) · [Các lỗi thường gặp](Engineering_Docs/04_Fault_Analysis/README.md)
+- [Ghi chú thiết kế v4](HMI_Unified_ScreenWindow_2026-11-27/Docs/THAY_DOI_V4.md) · [Vị trí đối tượng trên HMI](HMI_Unified_ScreenWindow_2026-11-27/Docs/Vi_tri_doi_tuong.csv)
 
-Popup `POP_RecipeTiming` chứa `PSC_TransferTiming`, dùng Simple tag `PS_TransferTiming`. **Write to PLC** ghi vào biến nháp. Nút **ÁP DỤNG** trên S05 yêu cầu PLC kiểm tra và cập nhật giá trị đang dùng. Công thức cũ cần bổ sung trễ nạp và timeout rồi lưu lại. Bản ghi tạo trong Runtime cần Export/Import riêng khi chuyển máy.
-
-Một số nhãn hệ thống còn Đức/Anh do phiên bản đang cài; giữ bản hiện tại, bổ sung tên tham số/hướng dẫn tiếng Việt.
-
-### Logic trễ nạp và timeout
-
-`FB_CycleTiming`, instance `DB_CycleTiming`, được gọi sau logic `M_Loading`, trước điều khiển `Q_Load`:
-
-- TON trễ nạp chạy khi `M_Run AND M_Loading`, xuất `LoadDelayDone`.
-- Nhánh tự động của `Q_Load` dùng `M_Loading AND DB_HMI.LoadDelayDone`. Kết quả được kết hợp với lệnh nạp bằng tay tại đầu ra.
-- Sau khi hết trễ, băng tải đầu vào và cơ cấu nạp chạy để pallet tới vị trí đã nạp. Điều kiện của nhánh tự động của băng tải đầu vào là:
-
-  ```text
-      M_Run
-      AND NOT (S_Loaded OR M_GoLeft OR M_GoRight)
-      AND (NOT M_Loading OR DB_HMI.LoadDelayDone)
-  ```
-
-- TON timeout xét trạng thái bận gồm `M_Loading`, `M_GoLeft`, `M_GoRight` và lệnh chuyển trái/phải.
-- `CycleTimedOut` ghi `AlarmWord.%X1`. Cảnh báo **không chốt**, hết khi điều kiện timer hết; **không tự dừng máy**.
-- Đây là giám sát nạp/chuyển, chưa bao phủ hành trình tới cuối hai nhánh.
-
-Điều kiện áp dụng công thức hiện kiểm tra `M_Run`, nên trước khi áp dụng cần dừng cả các cơ cấu chạy tay. Khi bổ sung chọn nhánh ra, cần kiểm tra thêm cơ cấu đang hoạt động và kiện đang di chuyển trong dây chuyền.
-
-## 6. I/O và liên động tham chiếu
-
-| Địa chỉ | PLC tag | Chức năng |
-|---|---|---|
-| `%I0.0` / `%I0.1` | `S_High` / `S_Low` | Cảm biến cao/thấp |
-| `%I0.2` / `%I0.3` | `S_Pallet` / `S_Loaded` | Có pallet/đã nạp |
-| `%I0.4` / `%I0.5` | `S_LeftEntry` / `S_LeftExit` | Đầu/cuối nhánh trái |
-| `%I0.6` / `%I0.7` | `S_RightEntry` / `S_RightExit` | Đầu/cuối nhánh phải |
-| `%I1.0` / `%I1.1` | `I_Start` / `I_Reset` | Khởi động/reset |
-| `%I1.2` | `I_Stop` | TRUE khi mạch Stop bình thường |
-| `%I1.3` | `I_EStop` | TRUE khi mạch dừng khẩn bình thường |
-| `%I1.5` | `I_FIO_Running` | Scene đang Run |
-| `%Q0.0` | `Q_ConveyorEntry` | Băng tải đầu vào |
-| `%Q0.1` / `%Q0.2` | `Q_Load` / `Q_Unload` | Nạp/xả |
-| `%Q0.3` / `%Q0.4` | `Q_TransferLeft` / `Q_TransferRight` | Chuyển trái/phải |
-| `%Q0.5` / `%Q0.6` | `Q_ConveyorLeft` / `Q_ConveyorRight` | Băng tải trái/phải |
-| `%Q1.2` | `Q_FIO_Reset` | Xung đặt lại scene qua actuator của Factory I/O |
-
-`M_Run = %M10.0`, `M_Loading = %M10.1`, `M_HighBox = %M10.2`, `M_GoRight = %M10.3`, `M_GoLeft = %M10.4`.
-
-`AlarmWord.%X0 = NOT I_EStop`; `AlarmWord.%X1 = CycleTimedOut`. Đèn `%Q` là lệnh PLC, không phải phản hồi cơ khí. Không bỏ/force liên động Stop và dừng khẩn để sửa lỗi kết nối.
-
-## 7. Lỗi đã xử lý và giới hạn
-
-| Vấn đề | Kết quả/giới hạn |
-|---|---|
-| WebRH từng lỗi IIS 500.19 | Người thực hiện đã mở được Runtime; chưa xác định chắc thao tác sửa dứt điểm. Script IIS trong repo là tài liệu cũ, không tự chạy lại |
-| Driver có dấu kết nối nhưng input luôn FALSE | Sau khi cài Factory I/O 2.5.10, người thực hiện xác nhận vận hành được |
-| HMI hiện chạy nhưng scene chưa Run | Giữ bấm ▶ thủ công, `I_FIO_Running` tham gia điều kiện tự động; không triển khai tự bật scene |
-| Trễ nạp/Timeout chỉ là dấu “—” | Đã thay bằng IO field và logic PLC tương ứng |
-| Bảng công thức không nhìn đủ hàng | Đã hướng dẫn tăng vùng hiển thị/popup, chỉnh hàng và cuộn về đầu; người thực hiện chuyển bước tiếp theo |
-| Pallet đứng sau khi thêm trễ | Đã sửa inlet theo `NOT M_Loading OR LoadDelayDone`, người thực hiện xác nhận tiếp tục |
-| Timeout chỉ hiện cảnh báo chung | Đã hướng dẫn ưu tiên bit 1 thành thông báo quá thời gian cụ thể |
-| Trạng thái S02 đổi trễ | Đã ghi nhận khoảng 1 giây ở đèn và ô chữ. Cần phân biệt độ trễ hiển thị với thời điểm PLC tắt đầu ra. |
-
-## 8. Công việc tiếp theo
-
-1. Kiểm tra độ trễ đèn và chữ trên S02 với ba băng tải. So sánh thời điểm đầu ra PLC tắt, cơ cấu trong Factory I/O dừng và HMI đổi trạng thái.
-2. Hoàn thiện đồ thị S03 và danh sách cảnh báo S04. Thử hai bộ đếm thay đổi trên đồ thị và thử phát/xác nhận/hết cảnh báo theo tín hiệu PLC.
-3. Kiểm tra lại quy trình áp dụng bốn tham số trên S05. Bổ sung lựa chọn trái/phải cho từng loại thùng, điều kiện đổi công thức và bộ đếm theo loại thùng khi thay hướng.
-4. Điền danh sách thành viên S06, hoàn thiện nhãn tiếng Việt và lưu ảnh chạy thử các trang. Triển khai bản tiếng Anh khi có yêu cầu.
-5. Thử clone sang thư mục hoặc máy khác, tạo lại Runtime và kết nối, xuất công thức Runtime riêng để bàn giao.
-
-Chưa xác nhận máy thứ hai, PLC/HMI vật lý, phân quyền đầy đủ hay ổn định dài hạn. Không đặt tỷ lệ hoàn thành hoặc số liệu năng suất khi chưa đo và thống nhất tiêu chí.
-
-## 9. Lưu trữ và tài liệu
-
-Kho mã lưu dự án TIA, scene, dữ liệu PLCSIM, ảnh nền và tài liệu. Lưu dự án trong TIA trước khi commit để đưa thay đổi trên đĩa vào Git.
-
-Xem [README](README.md) để mở và chạy mô phỏng. [Ghi chú v4](HMI_Unified_ScreenWindow_2026-11-27/Docs/THAY_DOI_V4.md) và [bảng vị trí](HMI_Unified_ScreenWindow_2026-11-27/Docs/Vi_tri_doi_tuong.csv) mô tả bộ nền đã thay thế `HMI_ISA101_Redesign`.
-
-Phần tự động bên dưới ghi lịch sử Git tại lần chạy workflow gần nhất. Các commit đẩy lên với `[skip ci]` sẽ được ghi nhận vào lần workflow chạy tiếp theo. Kết quả thử nghiệm được cập nhật ở phần thủ công phía trên.
+<details>
+<summary>Nhật ký GitHub</summary>
 
 <!-- AUTO-PROGRESS:START -->
-## Cập nhật tự động từ GitHub
+Các commit tại lần cập nhật tự động gần nhất.
 
-> Mục này phản ánh lịch sử Git. Đánh giá hoàn thành và kết quả chạy thử ở các phần bên dưới thuộc mốc đánh giá thủ công, cần được nhóm xác nhận lại khi có thay đổi.
+- **Thời điểm commit nguồn mới nhất:** 03/12/2026 19:56 (UTC+7).
+- **Phiên bản nguồn:** [`c8d98c5`](https://github.com/macminhtuan131/HMI_Project/commit/c8d98c5df188681c8adb0741a9dd206f421103d8).
+- **Nội dung cập nhật:** Redesign project README and move progress report.
 
-- **Thời điểm commit nguồn mới nhất:** 19/11/2026 20:27 (UTC+7).
-- **Phiên bản nguồn:** [`6635d50`](https://github.com/duc2605/HMI/commit/6635d506a96e820952d0df08b113e4e892f6be86).
-- **Nội dung cập nhật:** Update WinCC Unified project and S01/S02 documentation.
-
-### 15 thay đổi gần nhất của người phát triển
-
-Nội dung dưới đây lấy từ thông điệp commit do người thực hiện ghi, chưa phải kết quả nghiệm thu tự động.
-
-| Ngày (UTC+7) | Commit | Nội dung | Ghi chú/kết quả do người thực hiện ghi |
+| Ngày (UTC+7) | Commit | Nội dung | Mô tả commit |
 |---|---|---|---|
-| 19/11/2026 | [`6635d50`](https://github.com/duc2605/HMI/commit/6635d506a96e820952d0df08b113e4e892f6be86) | Update WinCC Unified project and S01/S02 documentation | Replace legacy camera/Advanced instructions with the Unified workflow. Record four S02 timing parameters, recipe draft/apply behavior, timeout limits, and Factory I/O 2.5.10 startup. Mark S03 mode selection as instructed but not yet verified. Include saved native project changes and design assets; exclude local backups, generated Unified runtime context, locks, and private certificates. Documentation checks passed; TIA build/runtime were not rerun for this commit. |
-| 23/10/2026 | [`e080989`](https://github.com/duc2605/HMI/commit/e080989d6f29a68a43387660ecb7ead5eafeb62e) | Cap nhat toan bo du an HMI va bao cao tu dong | Cap nhat du lieu du an TIA, Runtime va script camera hien tai. |
-| 23/10/2026 | [`e51e7e2`](https://github.com/duc2605/HMI/commit/e51e7e220c2b8d4cc9e946160132175802b6aa3c) | Them tu dong cap nhat bao cao tien do | Chưa ghi thêm |
-| 21/10/2026 | [`7f00733`](https://github.com/duc2605/HMI/commit/7f0073394dc999ed2862ca05af9a3c852ab2d10c) | Update HMI project, portable runtime, AutoSync and README | Chưa ghi thêm |
-| 07/10/2026 | [`1c8c3f7`](https://github.com/duc2605/HMI/commit/1c8c3f70d177834d332e3389013822d5ffe482e3) | Clean up README content | Removed inappropriate text and cleaned up the README. |
-| 07/10/2026 | [`ed9cb5d`](https://github.com/duc2605/HMI/commit/ed9cb5deed55f8835219773946f842be6e6cceb9) | Update README.md | Chưa ghi thêm |
-| 29/09/2026 | [`304e817`](https://github.com/duc2605/HMI/commit/304e81744a6f8f9e0454962cbddc9d4b80932d59) | Update README.md | Chưa ghi thêm |
-| 29/09/2026 | [`eb07dc5`](https://github.com/duc2605/HMI/commit/eb07dc5dbff0d3bafab8da869473ff8f0c2857ac) | Format steps in README.md as bullet points | Chưa ghi thêm |
-| 29/09/2026 | [`ad4a7a1`](https://github.com/duc2605/HMI/commit/ad4a7a1c23df1b2764091ec9a075276090d3b223) | Update README.md | Chưa ghi thêm |
-| 29/09/2026 | [`16bfc4d`](https://github.com/duc2605/HMI/commit/16bfc4d48e66ad6cc76254866f9f9bd3e547b950) | Update README with monitoring instructions | Add instructions for monitoring in Factory IO. |
-| 29/09/2026 | [`a18a79f`](https://github.com/duc2605/HMI/commit/a18a79f80369fb2fab2851e06dd6f47805cc4591) | Add semicolons to file references in README | Chưa ghi thêm |
-| 29/09/2026 | [`3dabe29`](https://github.com/duc2605/HMI/commit/3dabe29522ffafbb568cc346c446da5c66b848d0) | Add usage instructions for Factory IO and TIA Portal | Added step-by-step instructions for using Factory IO and TIA Portal. |
-| 29/09/2026 | [`1cb971c`](https://github.com/duc2605/HMI/commit/1cb971c88c2c4c76541748848f95eabcc61192f2) | Upload dự án HMI | Chưa ghi thêm |
-| 25/09/2026 | [`307a108`](https://github.com/duc2605/HMI/commit/307a1089ab2997196b91dd25dcb82be052117dbf) | Upload dự án TIA | Chưa ghi thêm |
-
-Muốn bổ sung kết quả thử nghiệm vào mục này, ghi chúng trong phần mô tả commit. Cập nhật trực tiếp các phần đánh giá bên dưới khi đã xác nhận chức năng.
+| 03/12/2026 | [`c8d98c5`](https://github.com/macminhtuan131/HMI_Project/commit/c8d98c5df188681c8adb0741a9dd206f421103d8) | Redesign project README and move progress report | Chưa ghi thêm |
+| 03/12/2026 | [`4f00e5f`](https://github.com/macminhtuan131/HMI_Project/commit/4f00e5fc0e024428fbfcdd829ccdc5e0d4f8a069) | Follow the progress report move to README.md | Chưa ghi thêm |
+| 03/12/2026 | [`e88cb1f`](https://github.com/macminhtuan131/HMI_Project/commit/e88cb1f0bda2d78d2e3d5ac1c4e99b524ea9d4cd) | Xóa file README\_TIEN\_DO.md và cập nhật script update\_progress.py để cải thiện định dạng báo cáo tự động từ GitHub. Thêm file SVG mô tả quy trình từ nút Đặt lại đến scene Factory I/O. | Chưa ghi thêm |
+| 03/12/2026 | [`1132218`](https://github.com/macminhtuan131/HMI_Project/commit/1132218b8076e269017230a3277d15a77c4030ca) | Add SVG diagram for height-based classification of boxes | This commit introduces a new SVG file that visually represents the flow of box classification based on height. The diagram illustrates the conveyor system where shorter boxes are directed to the left and taller boxes to the right, along with a transfer point for height detection. |
+| 03/12/2026 | [`9823d8d`](https://github.com/macminhtuan131/HMI_Project/commit/9823d8dce2559726e33c21b328e94cc8519baebb) | Delete obsolete conversion logs and documentation files related to HMI project improvements, including ConversionLog, LICH\_SU\_CHAT\_HMI, and TIEP\_TUC\_HMI, to streamline project resources and focus on current development efforts. | Chưa ghi thêm |
+| 03/12/2026 | [`6b3cc9a`](https://github.com/macminhtuan131/HMI_Project/commit/6b3cc9a0f36e82a878ce2394bcca516eb76a478d) | Cap nhat README va bao cao tien do HMI \[skip ci\] | Chưa ghi thêm |
+| 03/12/2026 | [`f90c420`](https://github.com/macminhtuan131/HMI_Project/commit/f90c4200195cbc8cfa1ef6ecc7cc57da2c8b40c1) | Cap nhat HMI va xoa bo giao dien cu \[skip ci\] | Chưa ghi thêm |
+| 03/12/2026 | [`f629639`](https://github.com/macminhtuan131/HMI_Project/commit/f6296397a3327e9be18552b4408ade6c699b4e51) | Cap nhat du an TIA va giao dien HMI \[skip ci\] | Chưa ghi thêm |
+| 19/11/2026 | [`6635d50`](https://github.com/macminhtuan131/HMI_Project/commit/6635d506a96e820952d0df08b113e4e892f6be86) | Update WinCC Unified project and S01/S02 documentation | Replace legacy camera/Advanced instructions with the Unified workflow. Record four S02 timing parameters, recipe draft/apply behavior, timeout limits, and Factory I/O 2.5.10 startup. Mark S03 mode selection as instructed but not yet verified. Include saved native project changes and design assets; exclude local backups, generated Unified runtime context, locks, and private certificates. Documentation checks passed; TIA build/runtime were not rerun for this commit. |
+| 23/10/2026 | [`e080989`](https://github.com/macminhtuan131/HMI_Project/commit/e080989d6f29a68a43387660ecb7ead5eafeb62e) | Cap nhat toan bo du an HMI va bao cao tu dong | Cap nhat du lieu du an TIA, Runtime va script camera hien tai. |
+| 23/10/2026 | [`e51e7e2`](https://github.com/macminhtuan131/HMI_Project/commit/e51e7e220c2b8d4cc9e946160132175802b6aa3c) | Them tu dong cap nhat bao cao tien do | Chưa ghi thêm |
+| 21/10/2026 | [`7f00733`](https://github.com/macminhtuan131/HMI_Project/commit/7f0073394dc999ed2862ca05af9a3c852ab2d10c) | Update HMI project, portable runtime, AutoSync and README | Chưa ghi thêm |
+| 07/10/2026 | [`1c8c3f7`](https://github.com/macminhtuan131/HMI_Project/commit/1c8c3f70d177834d332e3389013822d5ffe482e3) | Clean up README content | Removed inappropriate text and cleaned up the README. |
+| 07/10/2026 | [`ed9cb5d`](https://github.com/macminhtuan131/HMI_Project/commit/ed9cb5deed55f8835219773946f842be6e6cceb9) | Update README.md | Chưa ghi thêm |
+| 29/09/2026 | [`304e817`](https://github.com/macminhtuan131/HMI_Project/commit/304e81744a6f8f9e0454962cbddc9d4b80932d59) | Update README.md | Chưa ghi thêm |
 <!-- AUTO-PROGRESS:END -->
+
+</details>

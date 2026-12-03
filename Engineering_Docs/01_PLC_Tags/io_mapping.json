@@ -1,0 +1,299 @@
+{
+  "project": "Nhom2_FactoryIO_Template_S7-1200_V20_Version1",
+  "scene_file": "Nhom2_FactoryIO_My Scenes_Version1/Nhom2_IOFactory_Version1.factoryio",
+  "driver": {
+    "name": "SiemensS7PLCSIM",
+    "instance_name": "factoryio",
+    "use_words": true,
+    "counts": {
+      "BitInputCount": 14,
+      "BitOutputCount": 16,
+      "NumericInputCount": 0,
+      "NumericOutputCount": 1
+    },
+    "offsets": {
+      "BitInputOffset": 0,
+      "BitOutputOffset": 0,
+      "NumericInputOffset": 30,
+      "NumericOutputOffset": 30
+    }
+  },
+  "scene_observations": [
+    {
+      "point": "Start",
+      "driver_channel": "BitInput8",
+      "plcsim_address": "%I1.0",
+      "plc_tag": "I_Start",
+      "short_circuit": true,
+      "use_forced_value": true,
+      "forced_value": true,
+      "impact": "I_Start luôn TRUE trong scene đã lưu; đây là nguyên nhân OB1 phải tách R_TRIG của I_Start và DB_HMI.Cmd_Start."
+    },
+    {
+      "point": "Counter",
+      "driver_channel": "NumericOutput0",
+      "plcsim_address": "%QW30",
+      "plc_tag": "Q_FIO_Counter",
+      "status": "Observed_Scene",
+      "impact": "Được ánh xạ tại NumericOutput0 offset 30 (UseWords=True) nhưng chưa khai báo trong Instance_1_Tags.JSON."
+    },
+    {
+      "point": "Emitter / Remover left / Remover right",
+      "driver_channel": "Unmapped (Scene-forced)",
+      "use_forced_value": true,
+      "forced_value": true,
+      "impact": "Ba đối tượng cấp và thu thùng được force TRUE cố định trong scene, không điều khiển qua PLC."
+    }
+  ],
+  "digital_inputs": [
+    {
+      "driver_point": "BitInput0",
+      "fio_name": "High sensor",
+      "plcsim_address": "%I0.0",
+      "plc_tag": "S_High",
+      "hmi_tags": [
+        "HMI_DI_High"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitInput1",
+      "fio_name": "Low sensor",
+      "plcsim_address": "%I0.1",
+      "plc_tag": "S_Low",
+      "hmi_tags": [
+        "HMI_DI_Low"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitInput2",
+      "fio_name": "Pallet sensor",
+      "plcsim_address": "%I0.2",
+      "plc_tag": "S_Pallet",
+      "hmi_tags": [
+        "HMI_DI_Pallet"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitInput3",
+      "fio_name": "Loaded",
+      "plcsim_address": "%I0.3",
+      "plc_tag": "S_Loaded",
+      "hmi_tags": [
+        "HMI_DI_Loaded"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitInput4",
+      "fio_name": "At left entry",
+      "plcsim_address": "%I0.4",
+      "plc_tag": "S_LeftEntry",
+      "hmi_tags": [
+        "HMI_DI_LeftEntry"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitInput5",
+      "fio_name": "At left exit",
+      "plcsim_address": "%I0.5",
+      "plc_tag": "S_LeftExit",
+      "hmi_tags": [],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitInput6",
+      "fio_name": "At right entry",
+      "plcsim_address": "%I0.6",
+      "plc_tag": "S_RightEntry",
+      "hmi_tags": [
+        "HMI_DI_RightEntry"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitInput7",
+      "fio_name": "At right exit",
+      "plcsim_address": "%I0.7",
+      "plc_tag": "S_RightExit",
+      "hmi_tags": [],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitInput8",
+      "fio_name": "Start",
+      "plcsim_address": "%I1.0",
+      "plc_tag": "I_Start",
+      "hmi_tags": [
+        "HMI_DI_Start"
+      ],
+      "status": "Verified",
+      "scene_note": "ShortCircuit=True, UseForcedValue=True, ForcedValue=True"
+    },
+    {
+      "driver_point": "BitInput9",
+      "fio_name": "Reset",
+      "plcsim_address": "%I1.1",
+      "plc_tag": "I_Reset",
+      "hmi_tags": [],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitInput10",
+      "fio_name": "Stop",
+      "plcsim_address": "%I1.2",
+      "plc_tag": "I_Stop",
+      "hmi_tags": [
+        "HMI_DI_Stop"
+      ],
+      "status": "Verified",
+      "logic": "NC (TRUE=Bình thường)"
+    },
+    {
+      "driver_point": "BitInput11",
+      "fio_name": "Emergency stop",
+      "plcsim_address": "%I1.3",
+      "plc_tag": "I_EStop",
+      "hmi_tags": [
+        "HMI_DI_EStop"
+      ],
+      "status": "Verified",
+      "logic": "NC (TRUE=Bình thường)"
+    },
+    {
+      "driver_point": "BitInput12",
+      "fio_name": "Auto",
+      "plcsim_address": "%I1.4",
+      "plc_tag": "I_Auto",
+      "hmi_tags": [],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitInput13",
+      "fio_name": "FACTORY I/O (RunInput)",
+      "plcsim_address": "%I1.5",
+      "plc_tag": "I_FIO_Running",
+      "hmi_tags": [
+        "HMI_DI_FIO_Running"
+      ],
+      "status": "Verified"
+    }
+  ],
+  "digital_outputs": [
+    {
+      "driver_point": "BitOutput0",
+      "fio_name": "Conveyor entry",
+      "plcsim_address": "%Q0.0",
+      "plc_tag": "Q_ConveyorEntry",
+      "hmi_tags": [
+        "HMI_Q_Entry"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitOutput1",
+      "fio_name": "Load",
+      "plcsim_address": "%Q0.1",
+      "plc_tag": "Q_Load",
+      "hmi_tags": [
+        "HMI_Q_Load"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitOutput2",
+      "fio_name": "Unload",
+      "plcsim_address": "%Q0.2",
+      "plc_tag": "Q_Unload",
+      "hmi_tags": [
+        "HMI_Q_Unload"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitOutput3",
+      "fio_name": "Transf. left",
+      "plcsim_address": "%Q0.3",
+      "plc_tag": "Q_TransferLeft",
+      "hmi_tags": [
+        "HMI_Q_TransferLeft"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitOutput4",
+      "fio_name": "Transf. right",
+      "plcsim_address": "%Q0.4",
+      "plc_tag": "Q_TransferRight",
+      "hmi_tags": [
+        "HMI_Q_TransferRight"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitOutput5",
+      "fio_name": "Conveyor left",
+      "plcsim_address": "%Q0.5",
+      "plc_tag": "Q_ConveyorLeft",
+      "hmi_tags": [
+        "HMI_Q_Left"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitOutput6",
+      "fio_name": "Conveyor right",
+      "plcsim_address": "%Q0.6",
+      "plc_tag": "Q_ConveyorRight",
+      "hmi_tags": [
+        "HMI_Q_Right"
+      ],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitOutput7",
+      "fio_name": "Start light",
+      "plcsim_address": "%Q0.7",
+      "plc_tag": "Q_StartLight",
+      "hmi_tags": [],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitOutput8",
+      "fio_name": "Reset light",
+      "plcsim_address": "%Q1.0",
+      "plc_tag": "Q_ResetLight",
+      "hmi_tags": [],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitOutput9",
+      "fio_name": "Stop light",
+      "plcsim_address": "%Q1.1",
+      "plc_tag": "Q_StopLight",
+      "hmi_tags": [],
+      "status": "Verified"
+    },
+    {
+      "driver_point": "BitOutput10",
+      "fio_name": "FACTORY I/O (ResetOutput)",
+      "plcsim_address": "%Q1.2",
+      "plc_tag": "Q_FIO_Reset",
+      "hmi_tags": [],
+      "status": "Verified"
+    }
+  ],
+  "numeric_outputs": [
+    {
+      "driver_point": "NumericOutput0",
+      "fio_name": "Counter",
+      "plcsim_address": "%QW30",
+      "plc_tag": "Q_FIO_Counter",
+      "hmi_tags": [],
+      "status": "Observed_Scene"
+    }
+  ]
+}
