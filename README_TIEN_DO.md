@@ -66,27 +66,27 @@ Các lượt thử đến nay đều trên máy phát triển. Nhóm còn phải
 <!-- AUTO-PROGRESS:START -->
 Các commit tại lần cập nhật tự động gần nhất.
 
-- **Thời điểm commit nguồn mới nhất:** 03/12/2026 19:56 (UTC+7).
-- **Phiên bản nguồn:** [`c8d98c5`](https://github.com/macminhtuan131/HMI_Project/commit/c8d98c5df188681c8adb0741a9dd206f421103d8).
-- **Nội dung cập nhật:** Redesign project README and move progress report.
+- **Thời điểm commit nguồn mới nhất:** 03/12/2026 20:09 (UTC+7).
+- **Phiên bản nguồn:** [`7bb62d4`](https://github.com/duc2605/HMI/commit/7bb62d40949b5c15aa2eb3339b7d18fb15579932).
+- **Nội dung cập nhật:** Merge pull request #1 from macminhtuan131/main.
 
 | Ngày (UTC+7) | Commit | Nội dung | Mô tả commit |
 |---|---|---|---|
-| 03/12/2026 | [`c8d98c5`](https://github.com/macminhtuan131/HMI_Project/commit/c8d98c5df188681c8adb0741a9dd206f421103d8) | Redesign project README and move progress report | Chưa ghi thêm |
-| 03/12/2026 | [`4f00e5f`](https://github.com/macminhtuan131/HMI_Project/commit/4f00e5fc0e024428fbfcdd829ccdc5e0d4f8a069) | Follow the progress report move to README.md | Chưa ghi thêm |
-| 03/12/2026 | [`e88cb1f`](https://github.com/macminhtuan131/HMI_Project/commit/e88cb1f0bda2d78d2e3d5ac1c4e99b524ea9d4cd) | Xóa file README\_TIEN\_DO.md và cập nhật script update\_progress.py để cải thiện định dạng báo cáo tự động từ GitHub. Thêm file SVG mô tả quy trình từ nút Đặt lại đến scene Factory I/O. | Chưa ghi thêm |
-| 03/12/2026 | [`1132218`](https://github.com/macminhtuan131/HMI_Project/commit/1132218b8076e269017230a3277d15a77c4030ca) | Add SVG diagram for height-based classification of boxes | This commit introduces a new SVG file that visually represents the flow of box classification based on height. The diagram illustrates the conveyor system where shorter boxes are directed to the left and taller boxes to the right, along with a transfer point for height detection. |
-| 03/12/2026 | [`9823d8d`](https://github.com/macminhtuan131/HMI_Project/commit/9823d8dce2559726e33c21b328e94cc8519baebb) | Delete obsolete conversion logs and documentation files related to HMI project improvements, including ConversionLog, LICH\_SU\_CHAT\_HMI, and TIEP\_TUC\_HMI, to streamline project resources and focus on current development efforts. | Chưa ghi thêm |
-| 03/12/2026 | [`6b3cc9a`](https://github.com/macminhtuan131/HMI_Project/commit/6b3cc9a0f36e82a878ce2394bcca516eb76a478d) | Cap nhat README va bao cao tien do HMI \[skip ci\] | Chưa ghi thêm |
-| 03/12/2026 | [`f90c420`](https://github.com/macminhtuan131/HMI_Project/commit/f90c4200195cbc8cfa1ef6ecc7cc57da2c8b40c1) | Cap nhat HMI va xoa bo giao dien cu \[skip ci\] | Chưa ghi thêm |
-| 03/12/2026 | [`f629639`](https://github.com/macminhtuan131/HMI_Project/commit/f6296397a3327e9be18552b4408ade6c699b4e51) | Cap nhat du an TIA va giao dien HMI \[skip ci\] | Chưa ghi thêm |
-| 19/11/2026 | [`6635d50`](https://github.com/macminhtuan131/HMI_Project/commit/6635d506a96e820952d0df08b113e4e892f6be86) | Update WinCC Unified project and S01/S02 documentation | Replace legacy camera/Advanced instructions with the Unified workflow. Record four S02 timing parameters, recipe draft/apply behavior, timeout limits, and Factory I/O 2.5.10 startup. Mark S03 mode selection as instructed but not yet verified. Include saved native project changes and design assets; exclude local backups, generated Unified runtime context, locks, and private certificates. Documentation checks passed; TIA build/runtime were not rerun for this commit. |
-| 23/10/2026 | [`e080989`](https://github.com/macminhtuan131/HMI_Project/commit/e080989d6f29a68a43387660ecb7ead5eafeb62e) | Cap nhat toan bo du an HMI va bao cao tu dong | Cap nhat du lieu du an TIA, Runtime va script camera hien tai. |
-| 23/10/2026 | [`e51e7e2`](https://github.com/macminhtuan131/HMI_Project/commit/e51e7e220c2b8d4cc9e946160132175802b6aa3c) | Them tu dong cap nhat bao cao tien do | Chưa ghi thêm |
-| 21/10/2026 | [`7f00733`](https://github.com/macminhtuan131/HMI_Project/commit/7f0073394dc999ed2862ca05af9a3c852ab2d10c) | Update HMI project, portable runtime, AutoSync and README | Chưa ghi thêm |
-| 07/10/2026 | [`1c8c3f7`](https://github.com/macminhtuan131/HMI_Project/commit/1c8c3f70d177834d332e3389013822d5ffe482e3) | Clean up README content | Removed inappropriate text and cleaned up the README. |
-| 07/10/2026 | [`ed9cb5d`](https://github.com/macminhtuan131/HMI_Project/commit/ed9cb5deed55f8835219773946f842be6e6cceb9) | Update README.md | Chưa ghi thêm |
-| 29/09/2026 | [`304e817`](https://github.com/macminhtuan131/HMI_Project/commit/304e81744a6f8f9e0454962cbddc9d4b80932d59) | Update README.md | Chưa ghi thêm |
+| 03/12/2026 | [`7bb62d4`](https://github.com/duc2605/HMI/commit/7bb62d40949b5c15aa2eb3339b7d18fb15579932) | Merge pull request #1 from macminhtuan131/main | Đéo có gì cả :) |
+| 03/12/2026 | [`c8d98c5`](https://github.com/duc2605/HMI/commit/c8d98c5df188681c8adb0741a9dd206f421103d8) | Redesign project README and move progress report | Chưa ghi thêm |
+| 03/12/2026 | [`4f00e5f`](https://github.com/duc2605/HMI/commit/4f00e5fc0e024428fbfcdd829ccdc5e0d4f8a069) | Follow the progress report move to README.md | Chưa ghi thêm |
+| 03/12/2026 | [`e88cb1f`](https://github.com/duc2605/HMI/commit/e88cb1f0bda2d78d2e3d5ac1c4e99b524ea9d4cd) | Xóa file README\_TIEN\_DO.md và cập nhật script update\_progress.py để cải thiện định dạng báo cáo tự động từ GitHub. Thêm file SVG mô tả quy trình từ nút Đặt lại đến scene Factory I/O. | Chưa ghi thêm |
+| 03/12/2026 | [`1132218`](https://github.com/duc2605/HMI/commit/1132218b8076e269017230a3277d15a77c4030ca) | Add SVG diagram for height-based classification of boxes | This commit introduces a new SVG file that visually represents the flow of box classification based on height. The diagram illustrates the conveyor system where shorter boxes are directed to the left and taller boxes to the right, along with a transfer point for height detection. |
+| 03/12/2026 | [`9823d8d`](https://github.com/duc2605/HMI/commit/9823d8dce2559726e33c21b328e94cc8519baebb) | Delete obsolete conversion logs and documentation files related to HMI project improvements, including ConversionLog, LICH\_SU\_CHAT\_HMI, and TIEP\_TUC\_HMI, to streamline project resources and focus on current development efforts. | Chưa ghi thêm |
+| 03/12/2026 | [`6b3cc9a`](https://github.com/duc2605/HMI/commit/6b3cc9a0f36e82a878ce2394bcca516eb76a478d) | Cap nhat README va bao cao tien do HMI \[skip ci\] | Chưa ghi thêm |
+| 03/12/2026 | [`f90c420`](https://github.com/duc2605/HMI/commit/f90c4200195cbc8cfa1ef6ecc7cc57da2c8b40c1) | Cap nhat HMI va xoa bo giao dien cu \[skip ci\] | Chưa ghi thêm |
+| 03/12/2026 | [`f629639`](https://github.com/duc2605/HMI/commit/f6296397a3327e9be18552b4408ade6c699b4e51) | Cap nhat du an TIA va giao dien HMI \[skip ci\] | Chưa ghi thêm |
+| 19/11/2026 | [`6635d50`](https://github.com/duc2605/HMI/commit/6635d506a96e820952d0df08b113e4e892f6be86) | Update WinCC Unified project and S01/S02 documentation | Replace legacy camera/Advanced instructions with the Unified workflow. Record four S02 timing parameters, recipe draft/apply behavior, timeout limits, and Factory I/O 2.5.10 startup. Mark S03 mode selection as instructed but not yet verified. Include saved native project changes and design assets; exclude local backups, generated Unified runtime context, locks, and private certificates. Documentation checks passed; TIA build/runtime were not rerun for this commit. |
+| 23/10/2026 | [`e080989`](https://github.com/duc2605/HMI/commit/e080989d6f29a68a43387660ecb7ead5eafeb62e) | Cap nhat toan bo du an HMI va bao cao tu dong | Cap nhat du lieu du an TIA, Runtime va script camera hien tai. |
+| 23/10/2026 | [`e51e7e2`](https://github.com/duc2605/HMI/commit/e51e7e220c2b8d4cc9e946160132175802b6aa3c) | Them tu dong cap nhat bao cao tien do | Chưa ghi thêm |
+| 21/10/2026 | [`7f00733`](https://github.com/duc2605/HMI/commit/7f0073394dc999ed2862ca05af9a3c852ab2d10c) | Update HMI project, portable runtime, AutoSync and README | Chưa ghi thêm |
+| 07/10/2026 | [`1c8c3f7`](https://github.com/duc2605/HMI/commit/1c8c3f70d177834d332e3389013822d5ffe482e3) | Clean up README content | Removed inappropriate text and cleaned up the README. |
+| 07/10/2026 | [`ed9cb5d`](https://github.com/duc2605/HMI/commit/ed9cb5deed55f8835219773946f842be6e6cceb9) | Update README.md | Chưa ghi thêm |
 <!-- AUTO-PROGRESS:END -->
 
 </details>
