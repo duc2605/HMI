@@ -1,10 +1,10 @@
 [
   {
     "PlcName": "PLC_1",
-    "InstanceName": "Instance_1",
-    "InstanceGuid": "30cbee9a-19b3-486a-a2d6-447f9024ac4a",
+    "InstanceName": "Instance_2",
+    "InstanceGuid": "941e0aa4-4897-4f2f-9353-5f997170f569",
     "PlcType": 1,
-    "PlcId": 0,
+    "PlcId": 1,
     "WasPoweredOnWhenSaved": true,
     "IsUsingRuntimeApi": false,
     "IsConfigured": true,

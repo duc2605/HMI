@@ -1,6 +1,6 @@
 [
   {
-    "IsSelectedSimModel": true,
+    "IsSelectedSimModel": false,
     "Label": "SimView_1",
     "Icon": "diagram-module",
     "IoContainerModel": {

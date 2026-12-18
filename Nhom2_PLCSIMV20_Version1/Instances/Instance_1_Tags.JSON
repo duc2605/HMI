@@ -274,6 +274,27 @@
   },
   {
     "ChildTags": [],
+    "Name": "I_FIO_Running",
+    "Address": {
+      "OffsetString": "1.5",
+      "BitOffset": 13,
+      "ByteOffset": 1,
+      "Area": 0,
+      "BitWidth": 1,
+      "IsPeripheral": true,
+      "DataBlockNumber": -1,
+      "IsOptimizedDb": false,
+      "DataBlockArea": 0,
+      "AddressUserInput": "%I1.5",
+      "DataType": 2,
+      "IsReadOnly": false
+    },
+    "IsStructContainer": false,
+    "IsDb": false,
+    "ArrayMember": false
+  },
+  {
+    "ChildTags": [],
     "Name": "Q_ConveyorEntry",
     "Address": {
       "OffsetString": "0.0",
@@ -475,6 +496,27 @@
       "IsOptimizedDb": false,
       "DataBlockArea": 0,
       "AddressUserInput": "%Q1.1",
+      "DataType": 2,
+      "IsReadOnly": false
+    },
+    "IsStructContainer": false,
+    "IsDb": false,
+    "ArrayMember": false
+  },
+  {
+    "ChildTags": [],
+    "Name": "Q_FIO_Reset",
+    "Address": {
+      "OffsetString": "1.2",
+      "BitOffset": 10,
+      "ByteOffset": 1,
+      "Area": 1,
+      "BitWidth": 1,
+      "IsPeripheral": false,
+      "DataBlockNumber": -1,
+      "IsOptimizedDb": false,
+      "DataBlockArea": 0,
+      "AddressUserInput": "%Q1.2",
       "DataType": 2,
       "IsReadOnly": false
     },

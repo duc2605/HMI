@@ -1,0 +1,67 @@
+FUNCTION "FC_RejectOutput_Post" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+   // 0a. Tu dong phanh & keo lui Q_Unload can giua pallet truoc khi nang xich Trai/Phai
+   IF "M_Run" AND "DB_RouteAndReject".o_Q_UnloadCenter THEN
+      "Q_ConveyorEntry" := FALSE;
+      "Q_Load" := FALSE;
+      "Q_Unload" := TRUE;
+   END_IF;
+
+   // 0b. Khoa lien dong an toan ChainTransfer o che do Tu dong:
+   //     Khong bao gio chay Q_ConveyorEntry hoac Q_Load khi xich chuyen nhanh dang nang/chay
+   //     hoac chua ha phang xong (o_ChainBusy = TOF_Left/Right + 400ms settle) -> chong xoan pallet 100%!
+   IF "M_Run" AND ("Q_TransferLeft" OR "Q_TransferRight" OR "TOF_Left".Q OR "TOF_Right".Q OR "DB_RouteAndReject".o_ChainBusy) THEN
+      "Q_ConveyorEntry" := FALSE;
+      "Q_Load" := FALSE;
+   END_IF;
+
+   // 1. Bo sung bang tai nhanh hang loi vao trang thai may tong hop
+   "DB_HMI".Sts_MachineRunning := "DB_HMI".Sts_MachineRunning OR "Q_ConveyorReject";
+
+   // 2. Chay khoi giam sat loi he thong (Heartbeat, Jam 3 nhanh, Sensor, FIO Run)
+   "DB_FaultMonitor"(
+      i_Run := "M_Run",
+      i_ResetSystem := "DB_HMI".ResetSystemActive,
+      i_FIO_Running := "I_FIO_Running",
+      i_S_High := "S_High",
+      i_S_Low := "S_Low",
+      i_S_LeftEntry_NC := "S_LeftEntry",
+      i_S_LeftExit_NC := "S_LeftExit",
+      i_S_RightEntry_NC := "S_RightEntry",
+      i_S_RightExit_NC := "S_RightExit",
+      i_S_RejectEntry_NC := "S_RejectEntry",
+      i_S_RejectExit_NC := "S_RejectExit",
+      i_HMI_Heartbeat := "DB_HMI".HMI_Heartbeat
+   );
+
+   "DB_HMI".PLC_Heartbeat := "DB_FaultMonitor".o_PLC_Heartbeat;
+   "DB_HMI".CommFault := "DB_FaultMonitor".o_CommFault;
+   "DB_HMI".JamFault := "DB_FaultMonitor".o_JamFault;
+   "DB_HMI".SensorFault := "DB_FaultMonitor".o_SensorFault;
+
+   // 3. An toan cong nghiep: mat nhip song HMI > 4s -> tu dong nha toan bo lenh chay tay
+   IF "DB_HMI".CommFault THEN
+      "DB_HMI".Cmd_Load := FALSE;
+      "DB_HMI".Cmd_Unload := FALSE;
+      "DB_HMI".Cmd_TransferLeft := FALSE;
+      "DB_HMI".Cmd_TransferRight := FALSE;
+      "DB_HMI".Cmd_EntryJog := FALSE;
+      "DB_HMI".Cmd_LeftJog := FALSE;
+      "DB_HMI".Cmd_RightJog := FALSE;
+      "DB_HMI".Cmd_RejectJog := FALSE;
+      "DB_HMI".ManualEntryLatched := FALSE;
+      "DB_HMI".ManualLeftLatched := FALSE;
+      "DB_HMI".ManualRightLatched := FALSE;
+      "DB_HMI".ManualRejectLatched := FALSE;
+   END_IF;
+
+   // 4. Cap nhat AlarmWord 7 bit & FaultWord
+   // Bit 0: E-Stop (NW20), Bit 1: CycleTimeout (FB_CycleTiming), Bit 2: SensorFault, Bit 3: RejectAlert
+   "DB_HMI".AlarmWord.%X4 := "DB_HMI".JamFault;
+   "DB_HMI".AlarmWord.%X5 := "DB_FaultMonitor".o_FioStopped;
+   "DB_HMI".AlarmWord.%X6 := "DB_HMI".CommFault;
+   "DB_HMI".FaultWord := "DB_HMI".AlarmWord;
+END_FUNCTION
