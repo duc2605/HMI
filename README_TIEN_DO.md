@@ -66,12 +66,13 @@ Các lượt thử đến nay đều trên máy phát triển. Nhóm còn phải
 <!-- AUTO-PROGRESS:START -->
 Các commit tại lần cập nhật tự động gần nhất.
 
-- **Thời điểm commit nguồn mới nhất:** 03/12/2026 20:09 (UTC+7).
-- **Phiên bản nguồn:** [`7bb62d4`](https://github.com/duc2605/HMI/commit/7bb62d40949b5c15aa2eb3339b7d18fb15579932).
-- **Nội dung cập nhật:** Merge pull request #1 from macminhtuan131/main.
+- **Thời điểm commit nguồn mới nhất:** 19/12/2026 06:06 (UTC+7).
+- **Phiên bản nguồn:** [`31b07ea`](https://github.com/duc2605/HMI/commit/31b07ea3acb887d024f034613b719ffa70cee460).
+- **Nội dung cập nhật:** Hoan thien he thong phan loai 3 nhanh linh hoat (Thap / Trung binh / Cao), can giua Q\_Unload, UMAC 3 cap va popup cong thuc.
 
 | Ngày (UTC+7) | Commit | Nội dung | Mô tả commit |
 |---|---|---|---|
+| 19/12/2026 | [`31b07ea`](https://github.com/duc2605/HMI/commit/31b07ea3acb887d024f034613b719ffa70cee460) | Hoan thien he thong phan loai 3 nhanh linh hoat (Thap / Trung binh / Cao), can giua Q\_Unload, UMAC 3 cap va popup cong thuc | Chưa ghi thêm |
 | 03/12/2026 | [`7bb62d4`](https://github.com/duc2605/HMI/commit/7bb62d40949b5c15aa2eb3339b7d18fb15579932) | Merge pull request #1 from macminhtuan131/main | Đéo có gì cả :) |
 | 03/12/2026 | [`c8d98c5`](https://github.com/duc2605/HMI/commit/c8d98c5df188681c8adb0741a9dd206f421103d8) | Redesign project README and move progress report | Chưa ghi thêm |
 | 03/12/2026 | [`4f00e5f`](https://github.com/duc2605/HMI/commit/4f00e5fc0e024428fbfcdd829ccdc5e0d4f8a069) | Follow the progress report move to README.md | Chưa ghi thêm |
@@ -86,7 +87,6 @@ Các commit tại lần cập nhật tự động gần nhất.
 | 23/10/2026 | [`e51e7e2`](https://github.com/duc2605/HMI/commit/e51e7e220c2b8d4cc9e946160132175802b6aa3c) | Them tu dong cap nhat bao cao tien do | Chưa ghi thêm |
 | 21/10/2026 | [`7f00733`](https://github.com/duc2605/HMI/commit/7f0073394dc999ed2862ca05af9a3c852ab2d10c) | Update HMI project, portable runtime, AutoSync and README | Chưa ghi thêm |
 | 07/10/2026 | [`1c8c3f7`](https://github.com/duc2605/HMI/commit/1c8c3f70d177834d332e3389013822d5ffe482e3) | Clean up README content | Removed inappropriate text and cleaned up the README. |
-| 07/10/2026 | [`ed9cb5d`](https://github.com/duc2605/HMI/commit/ed9cb5deed55f8835219773946f842be6e6cceb9) | Update README.md | Chưa ghi thêm |
 <!-- AUTO-PROGRESS:END -->
 
 </details>
