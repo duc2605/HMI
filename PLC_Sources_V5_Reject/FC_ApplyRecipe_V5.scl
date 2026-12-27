@@ -33,6 +33,11 @@ BEGIN
          "DB_HMI".LowRoute_Active := "DB_HMI".Edit_LowRoute;
          "DB_HMI".HighRoute_Active := "DB_HMI".Edit_HighRoute;
          "DB_HMI".TooHighRoute_Active := "DB_HMI".Edit_TooHighRoute;
+         IF ("DB_HMI".Edit_RecipeID >= 1) AND ("DB_HMI".Edit_RecipeID <= 4) THEN
+            "DB_HMI".Active_RecipeID := "DB_HMI".Edit_RecipeID;
+         ELSE
+            "DB_HMI".Active_RecipeID := 0;
+         END_IF;
 
          "DB_HMI".RecipeApplyState := 1;
       END_IF;
