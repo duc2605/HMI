@@ -27,10 +27,6 @@ HMI/
 ├── Nhom2_FactoryIO_My Scenes_Version1/              # Scene mô phỏng 3D Factory I/O 2.5.10
 │   └── Nhom2_IOFactory_Version1.factoryio
 ├── Nhom2_PLCSIMV20_Version1/                        # Dự án máy ảo S7-PLCSIM V20
-├── PLC_Sources_V5_Reject/                           # Mã nguồn SCL tham khảo cho các khối phân loại 3 nhánh
-├── HMI_Unified_ScreenWindow_2026-11-27/             # Ảnh nền gốc và tài liệu dựng màn hình WinCC Unified
-├── Engineering_Docs/                                # Tài liệu kỹ thuật PLC Tags, HMI Tags, hàm PLC, phân tích lỗi
-├── scripts/Repair-UnifiedWebRH.ps1                  # Script sửa nhanh lỗi dịch vụ WebRH trên Windows
 └── README.md                                        # Hướng dẫn cài đặt và vận hành hệ thống
 ```
 

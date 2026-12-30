@@ -1,8 +1,0 @@
-Name,Path,Data Type,Logical Address,Comment
-S_TooHigh,Default tag table,Bool,%I1.6,"Light Curtain beam4 - Cảm biến phát hiện thùng quá cao (hàng lỗi)"
-S_RejectEntry,Default tag table,Bool,%I1.7,"Cảm biến quang phản xạ đầu nhánh hàng lỗi (NC: FALSE khi có pallet)"
-S_RejectExit,Default tag table,Bool,%I2.0,"Cảm biến quang phản xạ cuối nhánh hàng lỗi (NC: FALSE khi có pallet)"
-Q_ConveyorReject,Default tag table,Bool,%Q1.3,"Lệnh chạy băng tải nhánh hàng lỗi (đi thẳng qua ChainTransfer)"
-M_Loaded,Default tag table,Bool,%M10.5,"Trạng thái đã nạp trên ChainTransfer (TRUE khi có pallet, = NOT S_Loaded)"
-M_GoReject,Default tag table,Bool,%M10.6,"Cờ đang đẩy hàng lỗi đi thẳng sang nhánh loại"
-M_RejectBox,Default tag table,Bool,%M10.7,"Cờ kiện hiện tại là hàng lỗi"
